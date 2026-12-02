@@ -1468,7 +1468,7 @@ async function loadPrices(){
 function uParts(u){ if(typeof u==='string'){ const t=u.split(' · '); const br=t.filter(x=>/brandvertragend/i.test(x)); const rest=t.filter(x=>!/brandvertragend/i.test(x)); u=[rest[0]||'',rest.slice(1).join(' · '),br[0]||'']; } u=u||['','','']; const out=[]; if(u[0]) out.push([/\d{3}\s*[xX]|Ø|^\d+X\d+/.test(u[0])?'Maat':'Frame',u[0]]); if(u[1]) out.push(['Afwerking',u[1]]); if(u[2]) out.push(['Stof',u[2].toLowerCase()]); return out; }
 function uText(u){ const p=uParts(u); return p.length?p.map(([a,b])=>a+': '+b).join(' · '):'standaard'; }
 // COM-koppeling per leverancier: alleen 'Eigen stof / COM' noemen als bevestigd (Brees: stofgroep A = COM nog te bevestigen door JE of WH)
-const COM_OK={piaval:true,brees:true,blues:true,infiniti:true};   // Brees stofgroep A = COM: bevestigd door de gebruiker (28-10-2026); Blues: kolom C.O.M. in de prijslijst zelf
+const COM_OK={piaval:true,brees:true,blues:true,infiniti:true,jms:true,fenabel:true,havee:true};   // Brees stofgroep A = COM: bevestigd door de gebruiker (28-10-2026); Blues: kolom C.O.M. in de prijslijst zelf; JMS en Fenabel: C.O.M., Havee: Eigen stof, +30 euro p/m (2 december 2026)
 const comOk=()=>!!(SUP&&COM_OK[SUP.id]);
 function sgTag(n,c){ return '<span class="sg"><span class="sgb" title="Stofgroep Blom">'+(EIGEN(c)?eigenNaam(c):n===0?'Eigen stof / COM':'Blom '+n)+'</span><span class="sgs" title="Stofgroep '+esc(SUP?SUP.name:'leverancier')+'">'+esc(SUP?(SUP.short||SUP.name):'')+' '+esc(catNaam(c))+'</span></span>'; }
 function supCat(code,n){ if(!PR||!PR.bc) return null; const cs=[...new Set(priceRows(code).map(r=>r[0]))].filter(c=>PR.bc[c]===n); return cs.find(c=>!/OUTDOOR/.test(c))||cs[0]||null; }
@@ -1827,7 +1827,11 @@ function cardSoortHTML(m){
   // brandvertragend: alle uitvoeringen = label op de foto; een deel = op die tegels, en op de foto als de getoonde het is
   const frT=t=>!!frLabel(t.ids.map(id=>mvOf(m,id)).filter(Boolean)), frN=T.filter(frT).length, frAlle=frN>0&&frN===T.length, frDeel=frN>0&&!frAlle;
   const fz=frameRegels(m,g), fkop=kopKenm(g,fz)||(fz.kop||'').replace(/^Alle [^:]+:\s*/,'');
-  const pv=tegelFoto(m,ct,v), fm=fotoMelding(m,art,pv), zs=sidesOf(pv), z=sideKey(pv), src=sideImg(pv), st=tegelStand(m,ct);
+  // geen foto van deze uitvoering: dan de foto van een andere uitvoering van hetzelfde model, met een melding (2 december 2026)
+  let pv=tegelFoto(m,ct,v), leen=null;
+  if(!fotoVan(m,pv)){ const tb=T.map(t=>({t,f:tegelFoto(m,t,mvOf(m,t.main))})).find(x=>fotoVan(m,x.f)); if(tb){ pv=tb.f; leen=(g.tl&&g.tl[tb.t.main])||tb.f.uitv||tb.f.code; } }
+  const fm=leen?{code:art.code, html:'<div class="fmeld" role="note">'+FMELD_ICO+'<span><b>Let op:</b> dit is de foto van uitvoering '+esc(leen)+'. Van deze uitvoering is nog geen foto.</span></div>'}:fotoMelding(m,art,pv);
+  const zs=sidesOf(pv), z=sideKey(pv), src=sideImg(pv), st=tegelStand(m,ct);
   const ht=T.find(t=>t.ids.includes(g.hoofd.id))||T[0], rh=modelPrijs(m,tegelArt(m,ht)||g.hoofd);
   const dots=s2=>'<span class="s2d">'+LABELS.map(([n,c],i)=>s2.lab[i]===1?'<i style="--lc:'+c+'" title="'+esc(n)+'"></i>':'').join('')+'</span>';
   const foto='<div class="s1k"><div class="s1foto'+((frAlle||(frDeel&&frT(ct)))?' fr':'')+(fm.html?' fm':'')+(zs.length>1?' zij':'')+'" id="sfoto">'
