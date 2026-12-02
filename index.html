@@ -2055,7 +2055,7 @@ function belowHTML(m,v,full,opt){
   const spec='<details class="box"><summary>Specificaties <span>'+esc(v.code)+' · stand '+dstr()+'</span></summary><div class="kv">'+kv.map(([a,b])=>'<div><span>'+a+'</span><span>'+b+'</span></div>').join('')+'</div></details>';
   if(opt.alleenSpec) return spec;
   return `<div class="below">
-    ${opt.zonderOmschrijving?'':v.desc?'<section class="sdesc"><span class="eye">Omschrijving</span><p>'+esc(v.desc)+'</p><p class="note" style="margin-top:6px">Bron: '+esc(v.dsrc||DATA.descSrc||'piaval.it, vertaald')+(v.descOf?', <b style="font-weight:500;color:var(--ink)">tekst van artikel '+esc(v.descOf)+'</b> (geen eigen pagina voor '+esc(v.code)+')':'')+(DATA.descSrc?'':'. Namen van houtsoorten en afwerkingen zoals Piaval ze noemt')+'.</p></section>':'<section class="sdesc"><span class="eye">Omschrijving</span><p class="note">Omschrijving ontbreekt. '+(v.dwrong?'De tekst op piaval.it bij '+esc(v.code)+' beschrijft artikel '+esc(v.dwrong)+' (waarschijnlijk een fout op de site van Piaval) en is daarom niet overgenomen.':(DATA.descSrc?'De prijslijst geeft geen omschrijving voor '+esc(v.code)+'.':'Piaval.it heeft geen tekst voor precies artikel '+esc(v.code)+'.'))+'</p></section>'}
+    ${opt.zonderOmschrijving?'':v.desc?'<section class="sdesc"><span class="eye">Omschrijving</span><p>'+esc(v.desc)+'</p><p class="note" style="margin-top:6px">Bron: '+esc(v.dsrc||DATA.descSrc||'piaval.it, vertaald')+(v.descOf?', <b style="font-weight:500;color:var(--ink)">tekst van artikel '+esc(v.descOf)+'</b> (geen eigen pagina voor '+esc(v.code)+')':'')+(DATA.descSrc?'':'. Namen van houtsoorten en afwerkingen zoals Piaval ze noemt')+'.</p></section>':'<section class="sdesc"><span class="eye">Omschrijving</span><p class="note">Omschrijving ontbreekt. '+(v.dwrong?'De tekst op piaval.it bij '+esc(v.code)+' beschrijft artikel '+esc(v.dwrong)+' (waarschijnlijk een fout op de site van Piaval) en is daarom niet overgenomen.':(DATA.descSrc?'De prijslijst geeft geen omschrijving voor '+esc(v.code)+'.':(SUP&&SUP.id!=='piaval'?'Er is nog geen omschrijving van '+esc(SUP.name)+' voor artikel '+esc(v.code)+'.':'Piaval.it heeft geen tekst voor precies artikel '+esc(v.code)+'.')))+'</p></section>'}
     ${opt.prijsBox||''}
     ${opt.prijsBox?spec:''}
     ${full?'<details class="box" id="hbBox"'+(prOpen?' open':'')+'><summary>Hele berekening <span>bruto · condities · transport</span></summary>'+full+'</details>':''}
@@ -2393,7 +2393,7 @@ const modelTegel=(mu,id)=>mu.tiles.find(t=>t.main===id)||{main:id,ids:[id],ook:[
 /* ---------------- modellen op basiscode ---------------- */
 // model = de leverancierscode vóór de slash (32-61); hoofdartikel = het laagste nummer na de slash (32-61/3);
 // elke code met dezelfde basis is een uitvoering en blijft een eigen artikel (eigen code, prijzen, foto's, AFAS). Geen extra kolommen nodig.
-const MODEL_SUPS={piaval:1,brees:1};   // leveranciers met modelkaarten (één kaart per soort binnen de serie)
+const MODEL_SUPS={piaval:1,brees:1,jms:1,fenabel:1,havee:1,artinox:1};   // leveranciers met modelkaarten (één kaart per soort binnen de serie); de nieuwe leveranciers hebben model en uitvoering uit scripts/uitvoeringen.js
 const HOUTCODE_SUPS={piaval:1};        // leveranciers met een houtletter achter het artikelnummer (R, N, F)
 const modelAan=()=>!!(SUP&&MODEL_SUPS[SUP.id]);
 // basis en toevoeging; zonder slash hoort een lettertoevoeging achter een nummer (124N, 72B) bij dezelfde basis
