@@ -2393,9 +2393,11 @@ const modelTegel=(mu,id)=>mu.tiles.find(t=>t.main===id)||{main:id,ids:[id],ook:[
 /* ---------------- modellen op basiscode ---------------- */
 // model = de leverancierscode vóór de slash (32-61); hoofdartikel = het laagste nummer na de slash (32-61/3);
 // elke code met dezelfde basis is een uitvoering en blijft een eigen artikel (eigen code, prijzen, foto's, AFAS). Geen extra kolommen nodig.
-const MODEL_SUPS={piaval:1,brees:1,jms:1,fenabel:1,havee:1,artinox:1};   // leveranciers met modelkaarten (één kaart per soort binnen de serie); de nieuwe leveranciers hebben model en uitvoering uit scripts/uitvoeringen.js
+// Modelkaarten (één kaart per soort binnen de serie) staan standaard aan. Alleen een leverancier waarvan niet elk artikel
+// een model en uitvoering heeft (scripts/uitvoeringen.js in collectiekeuze-data), valt terug op de seriekaart.
+const modelKlaar=()=>!!(M&&M.length&&M.every(m=>(m.v||[]).every(v=>v.mod&&v.uitv)));
 const HOUTCODE_SUPS={piaval:1};        // leveranciers met een houtletter achter het artikelnummer (R, N, F)
-const modelAan=()=>!!(SUP&&MODEL_SUPS[SUP.id]);
+const modelAan=()=>!!(SUP&&modelKlaar());
 // basis en toevoeging; zonder slash hoort een lettertoevoeging achter een nummer (124N, 72B) bij dezelfde basis
 const codeDelen=c=>{ c=String(c); const i=c.indexOf('/'); if(i>=0) return [c.slice(0,i),c.slice(i+1)]; const x=c.match(/^(\d+)([A-Z]+)$/); return x?[x[1],x[2]]:[c,'']; };
 const sufKey=s=>{ const n=s.match(/\d+/), l=s.replace(/\d+/g,''); return [n?+n[0]:-1,l.length,l]; };
