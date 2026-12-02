@@ -1461,6 +1461,8 @@ async function loadPrices(){
       for(let i=1;i<=pr.parts;i++){ const d=await read('prijzen/'+sup+'-'+i); if(!SUP||SUP.id!==sup) return;
         if(!d.exists){ prErr='prijsdeel '+i+' van '+pr.parts+' ontbreekt'; pr=null; break; }
         Object.assign(pr.r,(d.data()||{}).r||{}); } }
+    // prijsregels met prijs 0 (bruto of verkoop) niet tonen: de prijslijst geeft daar geen prijs (besluit gebruiker 2 december 2026)
+    if(pr&&pr.r) pr.r=Object.fromEntries(Object.entries(pr.r).map(([c,rs])=>[c,(rs||[]).filter(x=>!(x&&(x[2]===0||x[5]===0)))]));
     PR=pr; prState=PR?'ok':'none'; }
   catch(e){ prState='locked'; prErr=((e&&(e.code||e.message))||'onbekende fout')+(e&&e.part?' bij '+e.part:''); try{ console.warn('[prijzen]',e); }catch(_){} }
   if(view==='swipe') renderCard(true);
@@ -1665,7 +1667,7 @@ function renderHome(){
 }
 
 /* ---------------- card ---------------- */
-const PL={Hocker:'hockers',Kussen:'kussens',Kamerscherm:'kamerschermen',Stoel:'stoelen',Armstoel:'armstoelen',Fauteuil:'fauteuils',Loungefauteuil:'loungefauteuils',Bank:'banken',Barkruk:'barkrukken',Poef:'poefs',Tafel:'tafels','':'overige'};
+const PL={Hocker:'hockers',Kussen:'kussens',Kamerscherm:'kamerschermen',Stoel:'stoelen',Armstoel:'armstoelen',Fauteuil:'fauteuils',Loungefauteuil:'loungefauteuils',Bank:'banken',Barkruk:'barkrukken',Poef:'poefs',Tafel:'tafels',Lamp:'lampen',Wandlamp:'wandlampen',Hanglamp:'hanglampen',Tafellamp:'tafellampen',Vloerlamp:'vloerlampen',Plafondlamp:'plafondlampen',Kroonluchter:'kroonluchters',Spiegel:'spiegels',Tafelblad:'tafelbladen',Onderstel:'onderstellen',Salontafel:'salontafels',Bijzettafel:'bijzettafels',Eetkamerbank:'eetkamerbanken',Voetenbank:'voetenbanken',Kast:'kasten','':'overige'};
 const plural=(t,n)=>n===1?(t?t.toLowerCase():'artikel'):(PL[t]||'artikelen');
 // laagste verkoopprijs (Excel) van een product; COM-regels alleen als er niets anders is
 // eigen materiaal van de klant, geen stofgroep van de leverancier: COM en COF (eigen stof), COL (eigen leer). Nooit de goedkoopste.
