@@ -3492,7 +3492,7 @@ window.__blomBoot=async function boot(){
   document.body.classList.toggle('beoordelaar',!BEH()); document.body.classList.toggle('zonderprijzen',!PRIJS()); $('mUsers').hidden=!BEH(); $('mReset').hidden=!BEH();
   me=meVanAccount();
   if(!me){ const n=ls.get('blom-ck-naam')||ls.get('blom-swipe-naam'); if(n) me={key:keyOf(n),name:n}; }
-  try{ const s=await dfetch('data/suppliers.json').then(r=>r.json()); SUPS=s.suppliers.filter(x=>!x.verborgen); LATER=s.later||[];   // verborgen: bijvoorbeeld de oude Piaval na het splitsen per prijslijst (3 december 2026) }catch(e){ $('supList').innerHTML='<p class="note">De leverancierslijst kon niet worden geladen. Herlaad de pagina.</p>'; return; }
+  try{ const s=await dfetch('data/suppliers.json').then(r=>r.json()); SUPS=s.suppliers.filter(x=>!x.verborgen); /* verborgen: bijvoorbeeld de oude Piaval na het splitsen per prijslijst (3 december 2026) */ LATER=s.later||[]; }catch(e){ $('supList').innerHTML='<p class="note">De leverancierslijst kon niet worden geladen. Herlaad de pagina.</p>'; return; }
   await loadSup(ls.get('blom-ck-sup')||SUPS[0].id);
   chunk(0);
   show('home');
