@@ -1143,6 +1143,7 @@ body.swv #what{display:none}
 .mus{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin-top:4px;padding-top:7px;border-top:1px solid var(--n300);justify-self:stretch}
 .mtc{font-size:11px;color:var(--g400);display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-variant-numeric:tabular-nums}
 .mtf{font-size:11px;color:var(--g400)}
+.mgf{display:inline-block;align-self:flex-start;font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;border:1px solid currentColor;padding:1px 5px;margin:2px 0 3px}
 .mtile.on .mtc,.mtile.on .mtf{color:#cfcfcf}
 .mus .sst{height:20px;padding:0 6px;font-size:11.5px}
 .smods .mtik{margin:0 0 2px}
@@ -1461,6 +1462,8 @@ async function loadPrices(){
       for(let i=1;i<=pr.parts;i++){ const d=await read('prijzen/'+sup+'-'+i); if(!SUP||SUP.id!==sup) return;
         if(!d.exists){ prErr='prijsdeel '+i+' van '+pr.parts+' ontbreekt'; pr=null; break; }
         Object.assign(pr.r,(d.data()||{}).r||{}); } }
+    // prijsregels met prijs 0 (bruto of verkoop) niet tonen: de prijslijst geeft daar geen prijs (besluit gebruiker 2 december 2026)
+    if(pr&&pr.r) pr.r=Object.fromEntries(Object.entries(pr.r).map(([c,rs])=>[c,(rs||[]).filter(x=>!(x&&(x[2]===0||x[5]===0)))]));
     PR=pr; prState=PR?'ok':'none'; }
   catch(e){ prState='locked'; prErr=((e&&(e.code||e.message))||'onbekende fout')+(e&&e.part?' bij '+e.part:''); try{ console.warn('[prijzen]',e); }catch(_){} }
   if(view==='swipe') renderCard(true);
@@ -1468,7 +1471,7 @@ async function loadPrices(){
 function uParts(u){ if(typeof u==='string'){ const t=u.split(' · '); const br=t.filter(x=>/brandvertragend/i.test(x)); const rest=t.filter(x=>!/brandvertragend/i.test(x)); u=[rest[0]||'',rest.slice(1).join(' · '),br[0]||'']; } u=u||['','','']; const out=[]; if(u[0]) out.push([/\d{3}\s*[xX]|Ø|^\d+X\d+/.test(u[0])?'Maat':'Frame',u[0]]); if(u[1]) out.push(['Afwerking',u[1]]); if(u[2]) out.push(['Stof',u[2].toLowerCase()]); return out; }
 function uText(u){ const p=uParts(u); return p.length?p.map(([a,b])=>a+': '+b).join(' · '):'standaard'; }
 // COM-koppeling per leverancier: alleen 'Eigen stof / COM' noemen als bevestigd (Brees: stofgroep A = COM nog te bevestigen door JE of WH)
-const COM_OK={piaval:true,brees:true,blues:true,infiniti:true};   // Brees stofgroep A = COM: bevestigd door de gebruiker (28-10-2026); Blues: kolom C.O.M. in de prijslijst zelf
+const COM_OK={piaval:true,brees:true,blues:true,infiniti:true,jms:true,fenabel:true,havee:true};   // Brees stofgroep A = COM: bevestigd door de gebruiker (28-10-2026); Blues: kolom C.O.M. in de prijslijst zelf; JMS en Fenabel: C.O.M., Havee: Eigen stof, +30 euro p/m (2 december 2026)
 const comOk=()=>!!(SUP&&COM_OK[SUP.id]);
 function sgTag(n,c){ return '<span class="sg"><span class="sgb" title="Stofgroep Blom">'+(EIGEN(c)?eigenNaam(c):n===0?'Eigen stof / COM':'Blom '+n)+'</span><span class="sgs" title="Stofgroep '+esc(SUP?SUP.name:'leverancier')+'">'+esc(SUP?(SUP.short||SUP.name):'')+' '+esc(catNaam(c))+'</span></span>'; }
 function supCat(code,n){ if(!PR||!PR.bc) return null; const cs=[...new Set(priceRows(code).map(r=>r[0]))].filter(c=>PR.bc[c]===n); return cs.find(c=>!/OUTDOOR/.test(c))||cs[0]||null; }
@@ -1665,7 +1668,7 @@ function renderHome(){
 }
 
 /* ---------------- card ---------------- */
-const PL={Hocker:'hockers',Kussen:'kussens',Kamerscherm:'kamerschermen',Stoel:'stoelen',Armstoel:'armstoelen',Fauteuil:'fauteuils',Loungefauteuil:'loungefauteuils',Bank:'banken',Barkruk:'barkrukken',Poef:'poefs',Tafel:'tafels','':'overige'};
+const PL={Hocker:'hockers',Kussen:'kussens',Kamerscherm:'kamerschermen',Stoel:'stoelen',Armstoel:'armstoelen',Fauteuil:'fauteuils',Loungefauteuil:'loungefauteuils',Bank:'banken',Barkruk:'barkrukken',Poef:'poefs',Tafel:'tafels',Lamp:'lampen',Wandlamp:'wandlampen',Hanglamp:'hanglampen',Tafellamp:'tafellampen',Vloerlamp:'vloerlampen',Plafondlamp:'plafondlampen',Kroonluchter:'kroonluchters',Spiegel:'spiegels',Tafelblad:'tafelbladen',Onderstel:'onderstellen',Salontafel:'salontafels',Bijzettafel:'bijzettafels',Eetkamerbank:'eetkamerbanken',Voetenbank:'voetenbanken',Kast:'kasten','':'overige'};
 const plural=(t,n)=>n===1?(t?t.toLowerCase():'artikel'):(PL[t]||'artikelen');
 // laagste verkoopprijs (Excel) van een product; COM-regels alleen als er niets anders is
 // eigen materiaal van de klant, geen stofgroep van de leverancier: COM en COF (eigen stof), COL (eigen leer). Nooit de goedkoopste.
@@ -1827,7 +1830,13 @@ function cardSoortHTML(m){
   // brandvertragend: alle uitvoeringen = label op de foto; een deel = op die tegels, en op de foto als de getoonde het is
   const frT=t=>!!frLabel(t.ids.map(id=>mvOf(m,id)).filter(Boolean)), frN=T.filter(frT).length, frAlle=frN>0&&frN===T.length, frDeel=frN>0&&!frAlle;
   const fz=frameRegels(m,g), fkop=kopKenm(g,fz)||(fz.kop||'').replace(/^Alle [^:]+:\s*/,'');
-  const pv=tegelFoto(m,ct,v), fm=fotoMelding(m,art,pv), zs=sidesOf(pv), z=sideKey(pv), src=sideImg(pv), st=tegelStand(m,ct);
+  // geen foto van deze uitvoering: scherm 'uitgesteld'. De foto van een andere uitvoering lenen (2 december 2026) is uitgezet
+  // op 3 december 2026: de gebruiker vertrouwt die foto niet. LEEN_FOTO op true zet het terug.
+  const LEEN_FOTO=false;
+  let pv=tegelFoto(m,ct,v), leen=null;
+  if(LEEN_FOTO&&!fotoVan(m,pv)){ const tb=T.map(t=>({t,f:tegelFoto(m,t,mvOf(m,t.main))})).find(x=>fotoVan(m,x.f)); if(tb){ pv=tb.f; leen=(g.tl&&g.tl[tb.t.main])||tb.f.uitv||tb.f.code; } }
+  const fm=leen?{code:art.code, html:'<div class="fmeld" role="note">'+FMELD_ICO+'<span><b>Let op:</b> dit is de foto van uitvoering '+esc(leen)+'. Van deze uitvoering is nog geen foto.</span></div>'}:fotoMelding(m,art,pv);
+  const zs=sidesOf(pv), z=sideKey(pv), src=sideImg(pv), st=tegelStand(m,ct);
   const ht=T.find(t=>t.ids.includes(g.hoofd.id))||T[0], rh=modelPrijs(m,tegelArt(m,ht)||g.hoofd);
   const dots=s2=>'<span class="s2d">'+LABELS.map(([n,c],i)=>s2.lab[i]===1?'<i style="--lc:'+c+'" title="'+esc(n)+'"></i>':'').join('')+'</span>';
   const foto='<div class="s1k"><div class="s1foto'+((frAlle||(frDeel&&frT(ct)))?' fr':'')+(fm.html?' fm':'')+(zs.length>1?' zij':'')+'" id="sfoto">'
@@ -2055,7 +2064,7 @@ function belowHTML(m,v,full,opt){
   const spec='<details class="box"><summary>Specificaties <span>'+esc(v.code)+' · stand '+dstr()+'</span></summary><div class="kv">'+kv.map(([a,b])=>'<div><span>'+a+'</span><span>'+b+'</span></div>').join('')+'</div></details>';
   if(opt.alleenSpec) return spec;
   return `<div class="below">
-    ${opt.zonderOmschrijving?'':v.desc?'<section class="sdesc"><span class="eye">Omschrijving</span><p>'+esc(v.desc)+'</p><p class="note" style="margin-top:6px">Bron: '+esc(v.dsrc||DATA.descSrc||'piaval.it, vertaald')+(v.descOf?', <b style="font-weight:500;color:var(--ink)">tekst van artikel '+esc(v.descOf)+'</b> (geen eigen pagina voor '+esc(v.code)+')':'')+(DATA.descSrc?'':'. Namen van houtsoorten en afwerkingen zoals Piaval ze noemt')+'.</p></section>':'<section class="sdesc"><span class="eye">Omschrijving</span><p class="note">Omschrijving ontbreekt. '+(v.dwrong?'De tekst op piaval.it bij '+esc(v.code)+' beschrijft artikel '+esc(v.dwrong)+' (waarschijnlijk een fout op de site van Piaval) en is daarom niet overgenomen.':(DATA.descSrc?'De prijslijst geeft geen omschrijving voor '+esc(v.code)+'.':'Piaval.it heeft geen tekst voor precies artikel '+esc(v.code)+'.'))+'</p></section>'}
+    ${opt.zonderOmschrijving?'':v.desc?'<section class="sdesc"><span class="eye">Omschrijving</span><p>'+esc(v.desc)+'</p><p class="note" style="margin-top:6px">Bron: '+esc(v.dsrc||DATA.descSrc||'piaval.it, vertaald')+(v.descOf?', <b style="font-weight:500;color:var(--ink)">tekst van artikel '+esc(v.descOf)+'</b> (geen eigen pagina voor '+esc(v.code)+')':'')+(DATA.descSrc?'':'. Namen van houtsoorten en afwerkingen zoals Piaval ze noemt')+'.</p></section>':'<section class="sdesc"><span class="eye">Omschrijving</span><p class="note">Omschrijving ontbreekt. '+(v.dwrong?'De tekst op piaval.it bij '+esc(v.code)+' beschrijft artikel '+esc(v.dwrong)+' (waarschijnlijk een fout op de site van Piaval) en is daarom niet overgenomen.':(DATA.descSrc?'De prijslijst geeft geen omschrijving voor '+esc(v.code)+'.':(SUP&&SUP.id!=='piaval'?'Er is nog geen omschrijving van '+esc(SUP.name)+' voor artikel '+esc(v.code)+'.':'Piaval.it heeft geen tekst voor precies artikel '+esc(v.code)+'.')))+'</p></section>'}
     ${opt.prijsBox||''}
     ${opt.prijsBox?spec:''}
     ${full?'<details class="box" id="hbBox"'+(prOpen?' open':'')+'><summary>Hele berekening <span>bruto · condities · transport</span></summary>'+full+'</details>':''}
@@ -2393,9 +2402,11 @@ const modelTegel=(mu,id)=>mu.tiles.find(t=>t.main===id)||{main:id,ids:[id],ook:[
 /* ---------------- modellen op basiscode ---------------- */
 // model = de leverancierscode vóór de slash (32-61); hoofdartikel = het laagste nummer na de slash (32-61/3);
 // elke code met dezelfde basis is een uitvoering en blijft een eigen artikel (eigen code, prijzen, foto's, AFAS). Geen extra kolommen nodig.
-const MODEL_SUPS={piaval:1,brees:1};   // leveranciers met modelkaarten (één kaart per soort binnen de serie)
-const HOUTCODE_SUPS={piaval:1};        // leveranciers met een houtletter achter het artikelnummer (R, N, F)
-const modelAan=()=>!!(SUP&&MODEL_SUPS[SUP.id]);
+// Modelkaarten (één kaart per soort binnen de serie) staan standaard aan. Alleen een leverancier waarvan niet elk artikel
+// een model en uitvoering heeft (scripts/uitvoeringen.js in collectiekeuze-data), valt terug op de seriekaart.
+const modelKlaar=()=>!!(M&&M.length&&M.every(m=>(m.v||[]).every(v=>v.mod&&v.uitv)));
+const HOUTCODE_SUPS={piaval:1,'piaval-contract':1,'piaval-care':1,'piaval-promo':1};        // leveranciers met een houtletter achter het artikelnummer (R, N, F)
+const modelAan=()=>!!(SUP&&modelKlaar());
 // basis en toevoeging; zonder slash hoort een lettertoevoeging achter een nummer (124N, 72B) bij dezelfde basis
 const codeDelen=c=>{ c=String(c); const i=c.indexOf('/'); if(i>=0) return [c.slice(0,i),c.slice(i+1)]; const x=c.match(/^(\d+)([A-Z]+)$/); return x?[x[1],x[2]]:[c,'']; };
 const sufKey=s=>{ const n=s.match(/\d+/), l=s.replace(/\d+/g,''); return [n?+n[0]:-1,l.length,l]; };
@@ -2502,7 +2513,8 @@ function tegelFoto(m,t,cur){ const rk=v=>fotoVan(m,v)?(FOTO_RANK[v.imgq]||0):-1;
 const FMELD_ICO='<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5 15 14H1L8 1.5Z" fill="none" stroke="#c98a1a" stroke-width="1.5" stroke-linejoin="round"/><path d="M8 6v4" stroke="#4d3300" stroke-width="1.5"/><circle cx="8" cy="12" r=".9" fill="#4d3300"/></svg>';
 // Fotomelding: alleen op basis van Supabase (herkomst_foto per artikel, met foto_klopt_pct); de eigen markering van de app telt niet.
 // Eén melding tegelijk, in deze volgorde (nooit op de tegels, geen melding bij alleen stofkleur of afwerking = dezelfde tegel):
-// a. 'Foto is van artikel X, niet van Y': andere uitvoering op de foto (korte naam van X)
+// a. 'Foto is van artikel X, niet van Y' of een algemene seriefoto van een ander artikel: geen melding meer
+//    (de melding 'andere uitvoering op de foto (...)' is op 27 november 2026 vervallen)
 // b. zelfde foto (zelfde beeld) bij een andere uitvoering van hetzelfde model, en de foto hoort niet aantoonbaar bij deze uitvoering:
 //    dezelfde foto als [code waar de foto bij hoort, of de eerste in de reeks]
 // c. foto uit de prijslijst of algemene seriefoto, bij een model met meer uitvoeringen: foto toont het model, niet deze uitvoering
@@ -2519,13 +2531,10 @@ function fotoMelding(m,cur,pv){ const geen={html:'',code:cur.code}; if(!pv||!fot
   const meld=t=>({code:cur.code, html:'<div class="fmeld" role="note">'+FMELD_ICO+'<span><b>Let op:</b> '+t+'</span></div>'});
   const kortVan=x=>{ if(x.kort) return x.kort; const e=tv(x); return e?(e.g.tl[e.t.main]||x.code):x.code; };
   const ra=hf.match(/^Foto is van artikel ([^,\s]+),? niet van/);
-  if(ra){ const x=m.v.find(y=>y.code===ra[1]), tx=tv(x); if(x&&tx&&tc&&tx.t===tc.t) return geen;
-    const naam=x&&tx&&tc&&tx.g===tc.g?kortVan(x):(((x&&x.type)||typeVan(ra[1])||'').toLowerCase()+' '+ra[1]).trim();
-    return meld('andere uitvoering op de foto ('+esc(naam)+')'); }
+  if(ra) return geen;   // 'andere uitvoering op de foto (...)' is vervallen (27 november 2026)
   const ral=hf.match(/^Algemene foto van de serie \(([^)]+)\)/), alc=ral&&!/onbekend/i.test(ral[1])?ral[1].trim():null;
   if(alc&&alc!==cur.code){ const x=m.v.find(y=>y.code===alc), tx=tv(x);
-    if(!(x&&tx&&tc&&tx.t===tc.t)){ const naam=x&&tx&&tc&&tx.g===tc.g?kortVan(x):((typeVan(alc)||'').toLowerCase()+' '+alc).trim();
-      return meld('andere uitvoering op de foto ('+esc(naam)+')'); } }
+    if(!(x&&tx&&tc&&tx.t===tc.t)) return geen; }
   const precies=/^Foto hoort bij precies dit artikelnummer|^Foto staat op \S+ bij dit artikelnummer/.test(hf);
   // prijslijstfoto uit de kolom van het eigen artikelnummer hoort bij de uitvoering zelf (zoals 'precies dit artikel')
   const kolom=(hf.match(/in de kolom van (.+?)\s*$/)||[])[1], eigenKolom=!!kolom&&kolom.trim()===String(pv.code).trim();
@@ -2553,12 +2562,13 @@ const ofLijst=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' of '+a[a.lengt
 function tegelRegels(m,v,t,hoofd,mp,frame){ const al=[{id:v.id,code:v.code,fin:v.fin||''}].concat(t.ook||[]), codes=al.map(o=>o.code);
   const code=tegelCode(m,t)||v.code;
   const fins=[...new Set(al.map(o=>o.fin).filter(Boolean))], hout=fins.every(x=>HOUT_NL[x]);
-  return '<span class="mtc">'+esc(code)+(hoofd?' · Hoofdartikel':mp!=null&&PRIJS()?'<em class="mmp">'+mpTxt2(mp)+'</em>':'')+'</span>'
-    +(frame!==undefined?(frame?'<span class="mtf">'+esc(frame)+'</span>':''):fins.length>1?'<span class="mtf">'+(hout?'Frame':'Afwerking')+': '+esc(ofLijst(fins.map(x=>HOUT_NL[x]||x)))+'</span>':''); }
+  const geenF=!fotoVan(m,tegelFoto(m,t,v));   // gebruiker 3 december 2026: op het kaartje zichtbaar als er geen foto is
+  return (geenF?'<span class="mgf">Geen foto</span>':'')+'<span class="mtc">'+esc(code)+(hoofd?' · Hoofdartikel':mp!=null&&PRIJS()?'<em class="mmp">'+mpTxt2(mp)+'</em>':'')+'</span>'
+    +(frame!==undefined?(frame?'<span class="mtf">'+esc(frame)+'</span>':''):fins.length>1&&hout?'<span class="mtf">'+(hout?'Frame':'Afwerking')+': '+esc(ofLijst(fins.map(x=>HOUT_NL[x]||x)))+'</span>':''); }
 // framezin per soort: alle tegels gelijk = één zin boven de tegels; minstens de helft gelijk = zin met 'tenzij anders vermeld' en de afwijkers
 // op hun tegel; geen meerderheid = elke tegel zijn eigen regel. Houtsoorten in het Nederlands, vaste volgorde.
 const HOUT_RANG=['walnoot','beuken','eiken','essen'];
-function frameRegels(m,g){ const fr=t=>{ const ns=[...new Set(t.ids.map(id=>mvOf(m,id)).map(x=>x&&x.fin).filter(Boolean))].map(x=>HOUT_NL[x]?{n:HOUT_NL[x],h:1}:{n:x,h:0});
+function frameRegels(m,g){ const fr=t=>{ const ns=[...new Set(t.ids.map(id=>mvOf(m,id)).map(x=>x&&x.fin).filter(Boolean))].map(x=>HOUT_NL[x]?{n:HOUT_NL[x],h:1}:{n:x,h:0}).filter(x=>x.h);   // alleen houtsoorten; vrije afwerkingen (kleur stof en hout) niet op de kaartjes (gebruiker 3 december 2026)
     ns.sort((a,b)=>{ const ia=HOUT_RANG.indexOf(a.n), ib=HOUT_RANG.indexOf(b.n); return (ia<0?99:ia)-(ib<0?99:ib)||a.n.localeCompare(b.n); }); return ns; };
   const per=g.tiles.map(t=>{ const ns=fr(t); return {t, ns, sig:ns.map(x=>x.n).join('|')}; }), n=per.length, tegel={};
   const txt=ns=>(ns.every(x=>x.h)?'frame ':'afwerking ')+ofLijst(ns.map(x=>x.n)), lab=ns=>ns.every(x=>x.h)?'Frame':'Afwerking';
@@ -3482,7 +3492,7 @@ window.__blomBoot=async function boot(){
   document.body.classList.toggle('beoordelaar',!BEH()); document.body.classList.toggle('zonderprijzen',!PRIJS()); $('mUsers').hidden=!BEH(); $('mReset').hidden=!BEH();
   me=meVanAccount();
   if(!me){ const n=ls.get('blom-ck-naam')||ls.get('blom-swipe-naam'); if(n) me={key:keyOf(n),name:n}; }
-  try{ const s=await dfetch('data/suppliers.json').then(r=>r.json()); SUPS=s.suppliers; LATER=s.later||[]; }catch(e){ $('supList').innerHTML='<p class="note">De leverancierslijst kon niet worden geladen. Herlaad de pagina.</p>'; return; }
+  try{ const s=await dfetch('data/suppliers.json').then(r=>r.json()); SUPS=s.suppliers.filter(x=>!x.verborgen); /* verborgen: bijvoorbeeld de oude Piaval na het splitsen per prijslijst (3 december 2026) */ LATER=s.later||[]; }catch(e){ $('supList').innerHTML='<p class="note">De leverancierslijst kon niet worden geladen. Herlaad de pagina.</p>'; return; }
   await loadSup(ls.get('blom-ck-sup')||SUPS[0].id);
   chunk(0);
   show('home');
