@@ -2560,11 +2560,11 @@ function tegelRegels(m,v,t,hoofd,mp,frame){ const al=[{id:v.id,code:v.code,fin:v
   const code=tegelCode(m,t)||v.code;
   const fins=[...new Set(al.map(o=>o.fin).filter(Boolean))], hout=fins.every(x=>HOUT_NL[x]);
   return '<span class="mtc">'+esc(code)+(hoofd?' · Hoofdartikel':mp!=null&&PRIJS()?'<em class="mmp">'+mpTxt2(mp)+'</em>':'')+'</span>'
-    +(frame!==undefined?(frame?'<span class="mtf">'+esc(frame)+'</span>':''):fins.length>1?'<span class="mtf">'+(hout?'Frame':'Afwerking')+': '+esc(ofLijst(fins.map(x=>HOUT_NL[x]||x)))+'</span>':''); }
+    +(frame!==undefined?(frame?'<span class="mtf">'+esc(frame)+'</span>':''):fins.length>1&&hout?'<span class="mtf">'+(hout?'Frame':'Afwerking')+': '+esc(ofLijst(fins.map(x=>HOUT_NL[x]||x)))+'</span>':''); }
 // framezin per soort: alle tegels gelijk = één zin boven de tegels; minstens de helft gelijk = zin met 'tenzij anders vermeld' en de afwijkers
 // op hun tegel; geen meerderheid = elke tegel zijn eigen regel. Houtsoorten in het Nederlands, vaste volgorde.
 const HOUT_RANG=['walnoot','beuken','eiken','essen'];
-function frameRegels(m,g){ const fr=t=>{ const ns=[...new Set(t.ids.map(id=>mvOf(m,id)).map(x=>x&&x.fin).filter(Boolean))].map(x=>HOUT_NL[x]?{n:HOUT_NL[x],h:1}:{n:x,h:0});
+function frameRegels(m,g){ const fr=t=>{ const ns=[...new Set(t.ids.map(id=>mvOf(m,id)).map(x=>x&&x.fin).filter(Boolean))].map(x=>HOUT_NL[x]?{n:HOUT_NL[x],h:1}:{n:x,h:0}).filter(x=>x.h);   // alleen houtsoorten; vrije afwerkingen (kleur stof en hout) niet op de kaartjes (gebruiker 3 december 2026)
     ns.sort((a,b)=>{ const ia=HOUT_RANG.indexOf(a.n), ib=HOUT_RANG.indexOf(b.n); return (ia<0?99:ia)-(ib<0?99:ib)||a.n.localeCompare(b.n); }); return ns; };
   const per=g.tiles.map(t=>{ const ns=fr(t); return {t, ns, sig:ns.map(x=>x.n).join('|')}; }), n=per.length, tegel={};
   const txt=ns=>(ns.every(x=>x.h)?'frame ':'afwerking ')+ofLijst(ns.map(x=>x.n)), lab=ns=>ns.every(x=>x.h)?'Frame':'Afwerking';
