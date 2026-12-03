@@ -1829,9 +1829,11 @@ function cardSoortHTML(m){
   // brandvertragend: alle uitvoeringen = label op de foto; een deel = op die tegels, en op de foto als de getoonde het is
   const frT=t=>!!frLabel(t.ids.map(id=>mvOf(m,id)).filter(Boolean)), frN=T.filter(frT).length, frAlle=frN>0&&frN===T.length, frDeel=frN>0&&!frAlle;
   const fz=frameRegels(m,g), fkop=kopKenm(g,fz)||(fz.kop||'').replace(/^Alle [^:]+:\s*/,'');
-  // geen foto van deze uitvoering: dan de foto van een andere uitvoering van hetzelfde model, met een melding (2 december 2026)
+  // geen foto van deze uitvoering: scherm 'uitgesteld'. De foto van een andere uitvoering lenen (2 december 2026) is uitgezet
+  // op 3 december 2026: de gebruiker vertrouwt die foto niet. LEEN_FOTO op true zet het terug.
+  const LEEN_FOTO=false;
   let pv=tegelFoto(m,ct,v), leen=null;
-  if(!fotoVan(m,pv)){ const tb=T.map(t=>({t,f:tegelFoto(m,t,mvOf(m,t.main))})).find(x=>fotoVan(m,x.f)); if(tb){ pv=tb.f; leen=(g.tl&&g.tl[tb.t.main])||tb.f.uitv||tb.f.code; } }
+  if(LEEN_FOTO&&!fotoVan(m,pv)){ const tb=T.map(t=>({t,f:tegelFoto(m,t,mvOf(m,t.main))})).find(x=>fotoVan(m,x.f)); if(tb){ pv=tb.f; leen=(g.tl&&g.tl[tb.t.main])||tb.f.uitv||tb.f.code; } }
   const fm=leen?{code:art.code, html:'<div class="fmeld" role="note">'+FMELD_ICO+'<span><b>Let op:</b> dit is de foto van uitvoering '+esc(leen)+'. Van deze uitvoering is nog geen foto.</span></div>'}:fotoMelding(m,art,pv);
   const zs=sidesOf(pv), z=sideKey(pv), src=sideImg(pv), st=tegelStand(m,ct);
   const ht=T.find(t=>t.ids.includes(g.hoofd.id))||T[0], rh=modelPrijs(m,tegelArt(m,ht)||g.hoofd);
