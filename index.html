@@ -2405,7 +2405,7 @@ const modelTegel=(mu,id)=>mu.tiles.find(t=>t.main===id)||{main:id,ids:[id],ook:[
 // Modelkaarten (één kaart per soort binnen de serie) staan standaard aan. Alleen een leverancier waarvan niet elk artikel
 // een model en uitvoering heeft (scripts/uitvoeringen.js in collectiekeuze-data), valt terug op de seriekaart.
 const modelKlaar=()=>!!(M&&M.length&&M.every(m=>(m.v||[]).every(v=>v.mod&&v.uitv)));
-const HOUTCODE_SUPS={piaval:1};        // leveranciers met een houtletter achter het artikelnummer (R, N, F)
+const HOUTCODE_SUPS={piaval:1,'piaval-contract':1,'piaval-care':1,'piaval-promo':1};        // leveranciers met een houtletter achter het artikelnummer (R, N, F)
 const modelAan=()=>!!(SUP&&modelKlaar());
 // basis en toevoeging; zonder slash hoort een lettertoevoeging achter een nummer (124N, 72B) bij dezelfde basis
 const codeDelen=c=>{ c=String(c); const i=c.indexOf('/'); if(i>=0) return [c.slice(0,i),c.slice(i+1)]; const x=c.match(/^(\d+)([A-Z]+)$/); return x?[x[1],x[2]]:[c,'']; };
@@ -3492,7 +3492,7 @@ window.__blomBoot=async function boot(){
   document.body.classList.toggle('beoordelaar',!BEH()); document.body.classList.toggle('zonderprijzen',!PRIJS()); $('mUsers').hidden=!BEH(); $('mReset').hidden=!BEH();
   me=meVanAccount();
   if(!me){ const n=ls.get('blom-ck-naam')||ls.get('blom-swipe-naam'); if(n) me={key:keyOf(n),name:n}; }
-  try{ const s=await dfetch('data/suppliers.json').then(r=>r.json()); SUPS=s.suppliers; LATER=s.later||[]; }catch(e){ $('supList').innerHTML='<p class="note">De leverancierslijst kon niet worden geladen. Herlaad de pagina.</p>'; return; }
+  try{ const s=await dfetch('data/suppliers.json').then(r=>r.json()); SUPS=s.suppliers.filter(x=>!x.verborgen); LATER=s.later||[];   // verborgen: bijvoorbeeld de oude Piaval na het splitsen per prijslijst (3 december 2026) }catch(e){ $('supList').innerHTML='<p class="note">De leverancierslijst kon niet worden geladen. Herlaad de pagina.</p>'; return; }
   await loadSup(ls.get('blom-ck-sup')||SUPS[0].id);
   chunk(0);
   show('home');
