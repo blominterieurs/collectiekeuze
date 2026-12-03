@@ -51,6 +51,7 @@ main{overflow-y:auto;-webkit-overflow-scrolling:touch;min-height:0}
 .supcard .mt{font-size:12px;color:var(--g400)}
 /* kruis: leverancier die vervangen is (Piaval OUD na Piaval NIEUW, 3 december 2026); blijft te openen */
 .supcard.kruis{position:relative}
+.suplabel{display:inline-block;align-self:center;font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;background:var(--ink);color:var(--wit);padding:2px 6px}
 .supcard.kruis .x{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .supcard.kruis .x line{stroke:var(--rood);stroke-width:2;stroke-linecap:round;opacity:.55;vector-effect:non-scaling-stroke}
 .supgroep{border:1px solid var(--ink)}
@@ -1673,13 +1674,14 @@ function renderHome(){
   if(me) SUPS.forEach(x=>{ if(!(SUP&&x.id===SUP.id)&&!PROG[x.id]) progOther(x); });
   const kaart=s=>{
     const isCur=SUP&&s.id===SUP.id; const mine=isCur?counts(D,M):null;
-    return `<div class="supcard${s.kruis?' kruis':''}">${s.kruis?'<svg class="x" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="2" y1="2" x2="98" y2="98"/><line x1="98" y1="2" x2="2" y2="98"/></svg>':''}<span style="display:flex;align-items:baseline;flex-wrap:wrap;gap:0 10px"><span class="nm">${esc(s.name)}</span><span title="Momentopname: data geïmporteerd op ${new Date(s.date).toLocaleDateString('nl-NL')}" style="font-size:10px;font-weight:400;color:var(--g400);letter-spacing:.01em">geïmporteerd op ${new Date(s.date).toLocaleDateString('nl-NL',{day:'2-digit',month:'2-digit',year:'numeric'})}</span></span>
+    return `<div class="supcard${s.kruis?' kruis':''}">${s.kruis?'<svg class="x" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="2" y1="2" x2="98" y2="98"/><line x1="98" y1="2" x2="2" y2="98"/></svg>':''}<span style="display:flex;align-items:baseline;flex-wrap:wrap;gap:0 10px"><span class="nm">${esc(s.name)}</span>${s.label?`<span class="suplabel">${esc(s.label)}</span>`:''}<span title="Momentopname: data geïmporteerd op ${new Date(s.date).toLocaleDateString('nl-NL')}" style="font-size:10px;font-weight:400;color:var(--g400);letter-spacing:.01em">geïmporteerd op ${new Date(s.date).toLocaleDateString('nl-NL',{day:'2-digit',month:'2-digit',year:'numeric'})}</span></span>
       <span class="mt">${fmt(s.models)} series · ${fmt(s.variants)} artikelen · ${fmt(s.inAfas||0)} in AFAS · ${esc(s.land||'')} </span>
       ${progHtml(s,isCur,mine)}
       <div class="row2"><button type="button" class="cta" data-go="swipe" data-sup="${esc(s.id)}">Beoordelen</button><button type="button" class="ghost" data-go="res" data-sup="${esc(s.id)}">Resultaten</button></div></div>`};
   // leveranciers met hetzelfde veld 'groep' (bijvoorbeeld Piaval NIEUW: drie prijslijsten) staan samen in één uitklapbaar vak (3 december 2026)
   const gezien=new Set();   // OPEN_GROEP: welke groepen open staan, zodat een nieuwe weergave (voortgang laden) ze niet dichtklapt
-  $('supList').innerHTML=SUPS.map(s=>{
+  // leveranciers met een kruis (vervangen, bijvoorbeeld Piaval OUD) onderaan (3 december 2026)
+  $('supList').innerHTML=[...SUPS.filter(x=>!x.kruis),...SUPS.filter(x=>x.kruis)].map(s=>{
     if(!s.groep) return kaart(s);
     if(gezien.has(s.groep)) return '';
     gezien.add(s.groep); const leden=SUPS.filter(x=>x.groep===s.groep), open=OPEN_GROEP.has(s.groep);
