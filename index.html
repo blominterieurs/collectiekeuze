@@ -1143,6 +1143,7 @@ body.swv #what{display:none}
 .mus{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin-top:4px;padding-top:7px;border-top:1px solid var(--n300);justify-self:stretch}
 .mtc{font-size:11px;color:var(--g400);display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-variant-numeric:tabular-nums}
 .mtf{font-size:11px;color:var(--g400)}
+.mgf{display:inline-block;align-self:flex-start;font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;border:1px solid currentColor;padding:1px 5px;margin:2px 0 3px}
 .mtile.on .mtc,.mtile.on .mtf{color:#cfcfcf}
 .mus .sst{height:20px;padding:0 6px;font-size:11.5px}
 .smods .mtik{margin:0 0 2px}
@@ -2561,7 +2562,8 @@ const ofLijst=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' of '+a[a.lengt
 function tegelRegels(m,v,t,hoofd,mp,frame){ const al=[{id:v.id,code:v.code,fin:v.fin||''}].concat(t.ook||[]), codes=al.map(o=>o.code);
   const code=tegelCode(m,t)||v.code;
   const fins=[...new Set(al.map(o=>o.fin).filter(Boolean))], hout=fins.every(x=>HOUT_NL[x]);
-  return '<span class="mtc">'+esc(code)+(hoofd?' · Hoofdartikel':mp!=null&&PRIJS()?'<em class="mmp">'+mpTxt2(mp)+'</em>':'')+'</span>'
+  const geenF=!fotoVan(m,tegelFoto(m,t,v));   // gebruiker 3 december 2026: op het kaartje zichtbaar als er geen foto is
+  return (geenF?'<span class="mgf">Geen foto</span>':'')+'<span class="mtc">'+esc(code)+(hoofd?' · Hoofdartikel':mp!=null&&PRIJS()?'<em class="mmp">'+mpTxt2(mp)+'</em>':'')+'</span>'
     +(frame!==undefined?(frame?'<span class="mtf">'+esc(frame)+'</span>':''):fins.length>1&&hout?'<span class="mtf">'+(hout?'Frame':'Afwerking')+': '+esc(ofLijst(fins.map(x=>HOUT_NL[x]||x)))+'</span>':''); }
 // framezin per soort: alle tegels gelijk = één zin boven de tegels; minstens de helft gelijk = zin met 'tenzij anders vermeld' en de afwijkers
 // op hun tegel; geen meerderheid = elke tegel zijn eigen regel. Houtsoorten in het Nederlands, vaste volgorde.
