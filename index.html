@@ -49,6 +49,14 @@ main{overflow-y:auto;-webkit-overflow-scrolling:touch;min-height:0}
 .supcard{border:1px solid var(--ink);padding:14px;display:grid;gap:8px}
 .supcard .nm{font-family:var(--display);font-weight:500;font-size:22px}
 .supcard .mt{font-size:12px;color:var(--g400)}
+.supgroep{border:1px solid var(--ink)}
+.supgroep>summary{list-style:none;cursor:pointer;padding:14px;display:grid;gap:4px;position:relative}
+.supgroep>summary::-webkit-details-marker{display:none}
+.supgroep>summary::after{content:'+';position:absolute;right:14px;top:12px;font-size:22px;line-height:1}
+.supgroep[open]>summary::after{content:'2'}
+.supgroep>summary .nm{font-family:var(--display);font-weight:500;font-size:22px}
+.supgroep>summary .mt{font-size:12px;color:var(--g400)}
+.supleden{display:grid;gap:10px;padding:0 14px 14px}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .cta{min-height:46px;line-height:1.15;border:0;background:var(--ink);color:#fff;font-family:var(--display);font-weight:500;font-size:15px;padding:0 16px}
 .ghost{min-height:46px;line-height:1.15;border:1.5px solid var(--ink);background:#fff;font-family:var(--display);font-weight:500;font-size:15px;padding:0 16px}
@@ -1657,12 +1665,20 @@ async function progOther(s){ const k=s.id; PROG[k]={busy:1};
   if(view==='home') renderHome(); }
 function renderHome(){
   if(me) SUPS.forEach(x=>{ if(!(SUP&&x.id===SUP.id)&&!PROG[x.id]) progOther(x); });
-  $('supList').innerHTML=SUPS.map(s=>{
+  const kaart=s=>{
     const isCur=SUP&&s.id===SUP.id; const mine=isCur?counts(D,M):null;
     return `<div class="supcard"><span style="display:flex;align-items:baseline;flex-wrap:wrap;gap:0 10px"><span class="nm">${esc(s.name)}</span><span title="Momentopname: data geïmporteerd op ${new Date(s.date).toLocaleDateString('nl-NL')}" style="font-size:10px;font-weight:400;color:var(--g400);letter-spacing:.01em">geïmporteerd op ${new Date(s.date).toLocaleDateString('nl-NL',{day:'2-digit',month:'2-digit',year:'numeric'})}</span></span>
       <span class="mt">${fmt(s.models)} series · ${fmt(s.variants)} artikelen · ${fmt(s.inAfas||0)} in AFAS · ${esc(s.land||'')} </span>
       ${progHtml(s,isCur,mine)}
-      <div class="row2"><button type="button" class="cta" data-go="swipe" data-sup="${esc(s.id)}">Beoordelen</button><button type="button" class="ghost" data-go="res" data-sup="${esc(s.id)}">Resultaten</button></div></div>`}).join('');
+      <div class="row2"><button type="button" class="cta" data-go="swipe" data-sup="${esc(s.id)}">Beoordelen</button><button type="button" class="ghost" data-go="res" data-sup="${esc(s.id)}">Resultaten</button></div></div>`};
+  // leveranciers met hetzelfde veld 'groep' (bijvoorbeeld Piaval NIEUW: drie prijslijsten) staan samen in één uitklapbaar vak (3 december 2026)
+  const gezien=new Set();
+  $('supList').innerHTML=SUPS.map(s=>{
+    if(!s.groep) return kaart(s);
+    if(gezien.has(s.groep)) return '';
+    gezien.add(s.groep); const leden=SUPS.filter(x=>x.groep===s.groep), open=leden.some(x=>SUP&&x.id===SUP.id);
+    const som=k=>leden.reduce((t,x)=>t+(+x[k]||0),0);
+    return `<details class="supgroep"${open?' open':''}><summary><span class="nm">${esc(s.groep)}</span><span class="mt">${leden.length} prijslijsten · ${fmt(som('models'))} series · ${fmt(som('variants'))} artikelen</span></summary><div class="supleden">${leden.map(kaart).join('')}</div></details>`; }).join('');
   $('supList').querySelectorAll('[data-go]').forEach(b=>b.onclick=async()=>{ await loadSup(b.dataset.sup); go(b.dataset.go); });
   $('later').hidden=!LATER.length; $('later').textContent=LATER.length?'Volgt later: '+LATER.join(', ')+'. De data daarvan wordt nog aangeleverd.':'';
 }
