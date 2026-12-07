@@ -1439,7 +1439,12 @@ async function loadSup(id){
   M.forEach(m=>m.v.forEach(v=>{ delete v.nv; delete v.nvw; delete v.nvc; if(!(v.inA&&v.blom&&v.blom===v.pkn)) delete v.pkn; }));
   loadedChunks={}; for(const k in IMG) delete IMG[k]; for(const k in FK) delete FK[k];
   // één fotoplek: staat er een lijst 'fotos' in de collectie, dan komen de foto's als webadres uit bucket fotos (geen fotodelen)
-  if(DATA.fotos){ for(const k in DATA.fotos) IMG[k]=FOTOBASIS+DATA.fotos[k]; for(let n=0;n<(DATA.chunks||0);n++) loadedChunks[n]=Promise.resolve(true); M.forEach(m=>(m.ch||[]).forEach(c=>{ loadedChunks[c]=Promise.resolve(true); })); }
+  // ontbreekt een getoonde foto in de lijst (bijvoorbeeld net geplaatst in een nieuw fotodeel), dan laadt de app de fotodelen er ook bij
+  FOTOS_VOL=false;
+  if(DATA.fotos){ for(const k in DATA.fotos) IMG[k]=FOTOBASIS+DATA.fotos[k];
+    const nodig=new Set(); M.forEach(m=>m.v.forEach(v=>{ if(v.img!=null) nodig.add(v.img); const z=v.zijden||{}; for(const s in z) if(z[s]&&z[s].img!=null) nodig.add(z[s].img); }));
+    FOTOS_VOL=[...nodig].every(i=>DATA.fotos[i]!=null);
+    if(FOTOS_VOL){ for(let n=0;n<(DATA.chunks||0);n++) loadedChunks[n]=Promise.resolve(true); M.forEach(m=>(m.ch||[]).forEach(c=>{ loadedChunks[c]=Promise.resolve(true); })); } }
   forced=null; hist=[]; cur=null; PR=null; prState='wait';
   $('hSup').textContent=SUP.short||SUP.name; $('hDate').textContent='geïmporteerd op '+dstr(); $('hDate').title='Momentopname: data geïmporteerd op '+dstr();
   D=loadLocal(); TEAM={}; subscribe(); loadPrices();
@@ -1449,7 +1454,8 @@ async function loadSup(id){
   try{ DR=JSON.parse(ls.get('blom-ck-draft-'+LSV+(me?me.key:'anon')+'-'+SUP.id)||'{}')||{} }catch(e){ DR={} }
 }
 const FOTOBASIS=((window.BLOM_CONFIG&&window.BLOM_CONFIG.url)||'https://vvvsvgtmslsjegbxppjf.supabase.co')+'/storage/v1/object/public/fotos/';
-function chunk(n){ if(loadedChunks[n]) return loadedChunks[n]; if(DATA&&DATA.fotos) return loadedChunks[n]=Promise.resolve(true); const sup=SUP.id, lc=loadedChunks;
+let FOTOS_VOL=false;
+function chunk(n){ if(loadedChunks[n]) return loadedChunks[n]; if(FOTOS_VOL) return loadedChunks[n]=Promise.resolve(true); const sup=SUP.id, lc=loadedChunks;
   return lc[n]=dfetch('data/'+sup+'-img-'+n+'.json').then(r=>r.json()).then(o=>{ if(SUP.id===sup) Object.assign(IMG,o); return true}).catch(()=>{delete lc[n]}); }
 async function ensureImgs(ms){ await Promise.all([...new Set(ms.flatMap(m=>m.ch))].map(chunk)); }
 const img=i=>i==null?null:IMG[i];
