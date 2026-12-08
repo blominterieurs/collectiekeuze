@@ -1410,6 +1410,11 @@ let DR={};   // concept-keuzes per serie vanaf het beginscherm: {v:{id:0|1}, vs:
 // daarom onder een eigen sleutel: keuzes van live verschijnen niet op test (en andersom), en een reset in Supabase blijft een reset.
 const LSV=OP_LIVE?'':'test-';
 const saveDr=()=>{ if(SUP) ls.set('blom-ck-draft-'+LSV+(me?me.key:'anon')+'-'+SUP.id,JSON.stringify(DR)); };
+// vinkjes in stap 2 (houden per soort) als concept bewaren als je teruggaat zonder op te slaan; weg na opslaan (8 december 2026)
+let S2C={};
+const s2cKey=(m,b)=>m.id+'|'+b;
+const saveS2c=()=>{ if(SUP) ls.set('blom-ck-s2c-'+LSV+(me?me.key:'anon')+'-'+SUP.id,JSON.stringify(S2C)); };
+const s2Stand=()=>JSON.stringify({sel:S2.sel,oc:S2.oc,lab:S2.lab,uz:S2.uz||[]});
 // huidige waarde per artikel: concept-keuze, anders AFAS
 function drOf(m,v){ const d=DR[m.id]||{}, k=d.v&&d.v[v.id], s=d.vs&&d.vs[v.id];
   return {keep:k==null?(v.inA?1:0):k, keepSet:k!=null, oc:s?s.oc:afasOc(v), lab:s?s.lab.slice():labOf(v), setSet:!!s}; }
@@ -1458,6 +1463,7 @@ async function loadSup(id){
   BRAND=null; if(window.blomBrandvertragend){ const sid=SUP.id; window.blomBrandvertragend(SUP.id,SUP.name).then(b=>{ if(!SUP||SUP.id!==sid) return; BRAND=b;
     if(view==='swipe'&&cur){ if(F&&F.view==='deck'&&!$('form').hidden){ try{ renderDeck(); }catch(_){} } else renderCard(true); } }).catch(()=>{}); }
   try{ DR=JSON.parse(ls.get('blom-ck-draft-'+LSV+(me?me.key:'anon')+'-'+SUP.id)||'{}')||{} }catch(e){ DR={} }
+  try{ S2C=JSON.parse(ls.get('blom-ck-s2c-'+LSV+(me?me.key:'anon')+'-'+SUP.id)||'{}')||{} }catch(e){ S2C={} }
 }
 const FOTOBASIS=((window.BLOM_CONFIG&&window.BLOM_CONFIG.url)||'https://vvvsvgtmslsjegbxppjf.supabase.co')+'/storage/v1/object/public/fotos/';
 let FOTOS_VOL=false;
@@ -3113,8 +3119,11 @@ function openS2(m,b){ const g=alleModellen(m).find(x=>x.basis===b); if(!g) retur
   if(prev){ const k=g.tiles.flatMap(t=>t.ids).find(id=>vStatus(prev,{id})==='wel'), e=prev.oc?{oc:prev.oc,lab:prev.lab}:(k?effOf(prev,k):{}); oc=e.oc||null; if(e.lab) lab=e.lab.map(x=>x?1:0); }
   else { const cnt={}; g.vs.filter(v=>v.inA).forEach(v=>{ const k=sigOf(afasOc(v),labOf(v)); cnt[k]=(cnt[k]||0)+1; }); const top=Object.keys(cnt).sort((a,c)=>cnt[c]-cnt[a])[0]; if(top){ const [o,l]=top.split('|'); oc=o; lab=[...l].map(Number); } }
   const t0=g.tiles.find(t=>t.ids.includes((m.v[curVi]||{}).id))||g.tiles[0];
-  const uz=(prev&&prev.g||[]).map(x=>({oc:x.oc,lab:(x.lab||[0,0,0,0,0]).map(y=>y?1:0),tiles:g.tiles.filter(t=>sel[t.main]&&t.ids.some(id=>x.ids.includes(id))).map(t=>t.main)})).filter(u=>u.tiles.length);
-  S2={m,b,g,sel,oc,lab,cur:t0.main,hist:[],eerder:!!prev,spec:false,uz,um:null}; updPbar(null);
+  let uz=(prev&&prev.g||[]).map(x=>({oc:x.oc,lab:(x.lab||[0,0,0,0,0]).map(y=>y?1:0),tiles:g.tiles.filter(t=>sel[t.main]&&t.ids.some(id=>x.ids.includes(id))).map(t=>t.main)})).filter(u=>u.tiles.length);
+  const start={sel:Object.assign({},sel),oc,lab:lab.slice(),uz}, c=S2C[s2cKey(m,b)];
+  if(c&&c.sel){ const ok=new Set(g.tiles.map(t=>t.main)); g.tiles.forEach(t=>{ if(t.main in c.sel) sel[t.main]=!!c.sel[t.main]; });
+    oc=c.oc; lab=(c.lab||lab).slice(); uz=(c.uz||[]).map(u=>({oc:u.oc,lab:u.lab.slice(),tiles:u.tiles.filter(x=>ok.has(x)&&sel[x])})).filter(u=>u.tiles.length); }
+  S2={m,b,g,sel,oc,lab,cur:t0.main,hist:[],eerder:!!prev,spec:false,uz,um:null,start:JSON.stringify({sel:start.sel,oc:start.oc,lab:start.lab,uz:start.uz})}; updPbar(null);
   $('s2').hidden=false; renderS2(); }
 // raster: elke tegeltitel heeft precies twee kenmerken, elke combinatie hoogstens één keer, minstens 2×2 en minstens de helft gevuld
 function s2Koppen(hs){ const T=hs.map(h=>h.split(/\s+/)), zelfde=(a,b)=>{ a=a.toLowerCase(); b=b.toLowerCase(); const [k,l]=a.length<=b.length?[a,b]:[b,a]; return k.length>=4&&l.startsWith(k)&&l.length-k.length<=2; };
@@ -3217,8 +3226,9 @@ function s2UzNee(){ S2.um=null; renderS2(); }
 function s2UzOk(){ const u=S2.um, tiles=S2.g.tiles.filter(t=>S2.sel[t.main]&&u.sel[t.main]).map(t=>t.main); if(!tiles.length) return;
   if(!u.oc){ toast('Kies eerst de zichtbaarheid van de uitzondering (Niet online, Intern of Klanten)'); return; }
   s2Snap(); s2UzWeg(tiles); S2.uz.push({tiles,oc:u.oc,lab:u.lab.slice()}); S2.um=null; renderS2(); }
-function s2Sluit(){ $('s2').hidden=true; S2=null; render(); }
-function s2Opslaan(niet){ if(!S2) return; const {m,b,g}=S2, prev=D[m.id], t=new Date().toISOString();
+function s2Sluit(){ if(S2&&S2.start){ const k=s2cKey(S2.m,S2.b), nu=s2Stand(); if(nu!==S2.start) S2C[k]=Object.assign(JSON.parse(nu),{t:new Date().toISOString()}); else delete S2C[k]; saveS2c(); }
+  $('s2').hidden=true; S2=null; render(); }
+function s2Opslaan(niet){ if(!S2) return; const {m,b,g}=S2, prev=D[m.id], t=new Date().toISOString(); if(S2C[s2cKey(m,b)]){ delete S2C[s2cKey(m,b)]; saveS2c(); }
   if(!niet){ if(!g.tiles.some(x=>S2.sel[x.main])) return; if(!S2.oc){ toast('Kies eerst de zichtbaarheid (Niet online, Intern of Klanten)'); return; } }
   if(niet) zetSoort(m,b,{s:'niet',t});
   else { const v={}; g.tiles.forEach(x=>x.ids.forEach(id=>{ v[id]=S2.sel[x.main]?1:0; })); soortIds(m,b).forEach(id=>{ if(v[id]==null) v[id]=0; });
@@ -3501,7 +3511,7 @@ async function wisMijnKeuzes(sups){
     try{ localStorage.removeItem('blom-ck-'+LSV+me.key+'-'+sid); localStorage.removeItem('blom-ck-draft-'+LSV+me.key+'-'+sid); if(!LSV) localStorage.removeItem('blom-ck-'+me.key+'-'+sid); }catch(e){}
     delete PROG[sid];
   }
-  if(SUP&&sups.includes(SUP.id)&&!fout.includes(SUP.id)){ D={}; DR={}; hist=[]; forced=null; forcedB=null; cur=null; if(TEAM[docId()]) TEAM[docId()]=Object.assign({},TEAM[docId()],{c:{[GEWIST]:{t:now}}}); }
+  if(SUP&&sups.includes(SUP.id)&&!fout.includes(SUP.id)){ D={}; DR={}; S2C={}; hist=[]; forced=null; forcedB=null; cur=null; if(TEAM[docId()]) TEAM[docId()]=Object.assign({},TEAM[docId()],{c:{[GEWIST]:{t:now}}}); }
   ['resetSup','resetAll','resetNo'].forEach(i=>$(i).disabled=false);
   if(fout.length){ msg.textContent='Wissen is niet gelukt voor '+fout.map(id=>(SUPS.find(x=>x.id===id)||{name:id}).name).join(', ')+'. Herlaad de pagina en probeer het opnieuw.'; render(); return; }
   $('resetModal').hidden=true; msg.hidden=true;
