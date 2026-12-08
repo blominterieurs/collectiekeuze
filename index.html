@@ -374,6 +374,12 @@ details.box .tablewrap{border:0}
 .hbr b{font-weight:400;white-space:nowrap;text-align:right}
 .hbr.vet span:first-child,.hbr.vet b{font-weight:600}
 .hbn{margin:6px 0 0;font-size:10.5px;line-height:1.35;color:var(--g400)}
+/* Artinox: lamp met of zonder kap in de prijsstrook (8 december 2026) */
+.kapk{display:flex;flex:none;border:1px solid var(--n500)}
+.kapk button{height:26px;min-height:26px;padding:0 8px;border:0;border-left:1px solid var(--n500);background:#fff;font-family:inherit;font-size:11px;color:var(--ink);white-space:nowrap}
+.kapk button:first-child{border-left:0}
+.kapk button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.pbk .kapi{flex:none;font-size:11px;color:var(--g400);white-space:nowrap}
 
 /* deck feedback */
 .flyer{transition:transform .25s ease-out,opacity .25s}
@@ -2155,10 +2161,23 @@ function fitFold(fo){ const mh=$('main').clientHeight; fo.style.minHeight=''; co
 window.addEventListener('resize',()=>{ const fo=view==='swipe'&&$('sSwipe').querySelector('.fold'); if(fo){ klapReset(k1()); fitFold(fo); klapStap1(); } });
 // vaste prijsregel boven de knoppen (seriekaart met modellen): zelfde rij als stap 2 (modelPrijs = vanaf-prijs, goedkoopste stofgroep)
 let hbOpen=false;
+// Artinox: de kap staat los van de lamp (zoals in AFAS). De bedragen komen uit 'Opties en meerprijzen' van het artikel:
+// "Meerprijs kap Chintz: € 30,- verkoop, € 12,30 inkoop" (kap komt erbij) of "Inclusief kap Premium: € 46,20 inkoop, zit in de bruto prijs."
+let kapKeus={};
+const kapNum=x=>Number(String(x).replace(/\./g,'').replace(',','.'));
+function kappenVan(m,v){ if(!m||m.sup!=='artinox'||!v||!Array.isArray(v.opts)) return {los:[],incl:null};
+  const los=[]; let incl=null;
+  v.opts.forEach(t=>{ let a=/^Meerprijs kap (.+?): € ([\d.,]+),- verkoop, € ([\d.,]+) inkoop/.exec(t); if(a){ los.push({naam:a[1],ink:kapNum(a[3])}); return; }
+    a=/^Inclusief kap (.+?): € ([\d.,]+) inkoop/.exec(t); if(a) incl={naam:a[1],ink:kapNum(a[2])}; });
+  return {los,incl}; }
+const op5=x=>Math.ceil(Math.round(x*1e6)/1e6/5)*5;
+function metKap(r,kap){ // dezelfde berekening als de prijslijst: (lamp + kap) − korting, + transport, × opslag, afgerond op € 5
+  const b=Math.round((r[2]+kap)*100)/100, n=Math.round(b*(1-(PR.k||0))*100)/100, ve=Math.round(n*(1+(PR.t||0))*100)/100;
+  return [r[0],r[1],b,n,ve,PR.o!=null?op5(ve*PR.o):null,r[6],r[7]!=null&&PR.oc!=null?op5(ve*PR.oc):r[7]]; }
 // prijslint van de uitvoering op de foto (stap 1 en stap 2): kopregel met code en stofgroep, vier vakken, en de hele berekening als paneel erboven
 // tekst bij een vanaf-prijs (prijslint, productkaart, oude formulier): geen stofcode van de leverancier; die staat alleen in Hele berekening bij Bruto
 const vanafTxt=r=>r&&String(r[0]||'').trim()?'vanaf goedkoopste stof':'vanaf-prijs';
-function lintHTML(m,v){ const r=prState==='ok'?modelPrijs(m,v):null, care=r&&careOn()&&r[7]!=null, leeg=prState==='wait'?'laden…':'–';
+function lintHTML(m,v){ const r0=prState==='ok'?modelPrijs(m,v):null, kp=kappenVan(m,v), ki=r0&&kp.los.length?(kapKeus[v.code]??-1):-1, kapL=ki>=0?kp.los[ki]:null, r=kapL?metKap(r0,kapL.ink):r0, care=r&&careOn()&&r[7]!=null, leeg=prState==='wait'?'laden…':'–';
   const vak=(lbl,x,cls)=>'<div'+(cls?' class="'+cls+'"':'')+'><span>'+lbl+'</span><b>'+(r?x:leeg)+'</b></div>';
   // boven het lint geen stofcode van de leverancier: 'vanaf goedkoopste stof' als de vanaf-regel een stofgroep heeft, anders (niet gestoffeerd) 'vanaf-prijs';
   // de stofcode staat in Hele berekening bij Bruto
@@ -2166,15 +2185,18 @@ function lintHTML(m,v){ const r=prState==='ok'?modelPrijs(m,v):null, care=r&&car
   const rij=(a,b,x,vet)=>'<div class="hbr'+(vet?' vet':'')+'"><span>'+a+'</span><span>'+b+'</span><b>'+(x!=null?eur(x):'–')+'</b></div>';
   const open=hbOpen&&!!r;
   return (open?'<div class="hbp" id="hbp" role="region" aria-label="Hele berekening '+esc(v.code)+'"><div class="hbk"><span class="eye">Hele berekening · '+esc(v.code)+'</span><button type="button" class="hbx" id="hbx" aria-label="Berekening sluiten">×</button></div>'
-      +rij('Bruto','prijslijst'+(cat?' · stof cat. '+esc(catNaam(r[0])):''),r[2])
+      +(kapL?rij('Lamp','prijslijst, zonder kap',r0[2])+rij('Kap '+esc(kapL.naam),'prijslijst, losse kap',kapL.ink)+rij('Bruto','lamp + kap',r[2],1)
+        :kp.incl?rij('Lamp','prijslijst, zonder kap',Math.round((r[2]-kp.incl.ink)*100)/100)+rij('Kap '+esc(kp.incl.naam),'zit in de prijs (zoals AFAS)',kp.incl.ink)+rij('Bruto','lamp + kap',r[2],1)
+        :rij('Bruto','prijslijst'+(cat?' · stof cat. '+esc(catNaam(r[0])):'')+(kp.los.length?', zonder kap':''),r[2]))
       +rij('Netto inkoop',PR.k!=null?'− korting '+pct(PR.k):'',r[3])
       +rij('Verreken',PR.t!=null?'+ transport '+pct(PR.t):'',r[4])
       +rij('Verkoop',(PR.o!=null?'× '+fmt(PR.o)+', ':'')+'afgerond op € 5',r[5],1)
       +(care?rij('Blom Care',PR.oc!=null?'× '+fmt(PR.oc):'',r[7],1):'')
-      +'<p class="hbn">Bron: prijslijst (Excel), bedragen ongewijzigd. Andere stofgroepen onder Alle prijzen.</p></div>':'')
-    +'<div class="pbk"><span class="pbl" title="'+esc(v.code)+kop0+'">'+kop+'</span><button type="button" class="pbt" id="pbt" aria-expanded="'+open+'"'+(r?'':' disabled')+'>'+(open?'Berekening sluiten':'Hele berekening ›')+'</button></div>'
+      +(kp.los.length&&!kapL?'<p class="hbn">Exclusief kap. '+kp.los.map(k=>'Kap '+esc(k.naam)+': '+eur(k.ink)+' inkoop').join(' · ')+'. Kies Met kap voor de prijs inclusief kap.</p>':'')
+      +'<p class="hbn">Bron: prijslijst (Excel)'+(kapL?', lamp en kap opgeteld en opnieuw doorgerekend':', bedragen ongewijzigd')+'. Andere stofgroepen onder Alle prijzen.</p></div>':'')
+    +'<div class="pbk"><span class="pbl" title="'+esc(v.code)+kop0+'">'+kop+'</span>'+(r0&&kp.los.length?'<span class="kapk" role="group" aria-label="Lamp met of zonder kap"><button type="button" data-kap="-1" aria-pressed="'+(ki<0)+'">Zonder kap</button>'+kp.los.map((k,i)=>'<button type="button" data-kap="'+i+'" aria-pressed="'+(ki===i)+'">Met kap'+(kp.los.length>1?' '+esc(k.naam):'')+'</button>').join('')+'</span>':(r0&&kp.incl?'<span class="kapi">incl. kap</span>':''))+'<button type="button" class="pbt" id="pbt" aria-expanded="'+open+'"'+(r?'':' disabled')+'>'+(open?'Berekening sluiten':'Hele berekening ›')+'</button></div>'
     +'<div class="pbv">'+vak('Inkoop',r&&r[3]!=null?eur(r[3]):'–')+vak('Verkoop',r&&r[5]!=null?eur(r[5]):'–','vk')+vak('Blom Care',care?eur(r[7]):'–','vk care')+vak('Marge',r&&r[5]&&r[4]!=null?pct((r[5]-r[4])/r[5]):'–')+'</div>'; }
-function bindLint(root,opnieuw){ const pt=root.querySelector('#pbt'); if(pt) pt.onclick=()=>{ hbOpen=pt.getAttribute('aria-expanded')!=='true'; opnieuw(); }; const x=root.querySelector('#hbx'); if(x) x.onclick=()=>{ hbOpen=false; opnieuw(); }; }
+function bindLint(root,opnieuw){ root.querySelectorAll('.kapk [data-kap]').forEach(b=>b.onclick=()=>{ const code=(root.querySelector('.pbl b')||{}).textContent; if(code) kapKeus[code]=Number(b.dataset.kap); opnieuw(); }); const pt=root.querySelector('#pbt'); if(pt) pt.onclick=()=>{ hbOpen=pt.getAttribute('aria-expanded')!=='true'; opnieuw(); }; const x=root.querySelector('#hbx'); if(x) x.onclick=()=>{ hbOpen=false; opnieuw(); }; }
 function updPbar(m){ const pb=$('pbar'), ac=$('actions'); if(!pb) return;
   const aan=!!m&&modelAan()&&PRIJS()&&view==='swipe'&&!(S2&&!$('s2').hidden);
   pb.hidden=!aan; ac.classList.toggle('metprijs',aan); if(!aan){ pb.innerHTML=''; return; }
