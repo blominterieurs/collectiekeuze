@@ -67,6 +67,28 @@ main{overflow-y:auto;-webkit-overflow-scrolling:touch;min-height:0}
 .ghost{min-height:46px;line-height:1.15;border:1.5px solid var(--ink);background:#fff;font-family:var(--display);font-weight:500;font-size:15px;padding:0 16px}
 .cta:disabled{background:var(--grijs);color:var(--g400);border:1px dashed var(--g300);cursor:not-allowed}
 .later{border:1px dashed var(--g300);padding:12px 14px;font-size:13px;color:var(--g400)}
+/* binnenkomst en verdeling per leverancier (9 december 2026) */
+.vchips{display:flex;flex-wrap:wrap;gap:6px}
+.vchips button{min-height:34px;padding:0 12px;border:1px solid var(--ink);background:#fff;font-size:12.5px;font-weight:500;cursor:pointer}
+.vchips button.on{background:var(--ink);color:#fff}
+.vchips small{font-weight:400;opacity:.75;margin-left:4px}
+.supcard.vklaar{border-color:var(--n500)}
+.vbinnen{font-size:12px;display:flex;flex-wrap:wrap;gap:0 8px}.vbinnen b{font-weight:500}.vbinnen .w{color:var(--g400)}
+.vwie{display:grid;border-top:1px solid var(--n300)}
+.vp{display:grid;grid-template-columns:62px minmax(0,1fr) auto;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid var(--n300);font-size:12.5px}
+.vp .n{font-weight:500}.vp .s{color:var(--g400)}
+.vp.ik{background:linear-gradient(90deg,var(--grijs),#fff)}
+.vbar{height:3px;background:var(--n300);margin-top:4px}.vbar i{display:block;height:3px;background:var(--ink)}
+.vtag{font-size:11px;font-weight:600;padding:2px 7px;white-space:nowrap}
+.vtag.af{background:var(--groen)}.vtag.bz{background:var(--geel)}.vtag.nb{border:1px solid var(--g300);color:var(--g400);font-weight:500}
+.vleeg{border:1px dashed var(--g300);padding:9px 10px;font-size:12.5px;color:var(--g400)}
+.vleegl{border:1px dashed var(--g300);padding:18px 14px;text-align:center;color:var(--g400)}
+#sVerd table{border-collapse:collapse;width:100%;font-size:12.5px}
+#sVerd th{font-weight:500;text-align:left;font-size:11px;color:var(--g400);padding:6px 4px;border-bottom:1px solid var(--ink)}
+#sVerd td{padding:8px 4px;border-bottom:1px solid var(--n300);vertical-align:middle}
+#sVerd td.k{font-weight:500}
+#sVerd select{min-height:34px;font-size:13px;border:1px solid var(--ink);background:#fff;padding:0 6px;width:100%;font-family:inherit;color:var(--ink)}
+body.metverd .tabs{grid-template-columns:repeat(3,1fr)}
 
 /* card: fold */
 .fold{display:flex;flex-direction:column;padding-bottom:12px}
@@ -1229,6 +1251,7 @@ body.swv #what{display:none}
     <nav class="tabs" aria-label="Hoofdmenu">
       <button type="button" data-view="home">Beoordelen</button>
       <button type="button" data-view="res">Resultaten</button>
+      <button type="button" data-view="verd" id="tabVerd" hidden>Verdeling</button>
     </nav>
     <div class="supbar" id="supbar"><span><span class="eye">Leverancier</span><b id="hSup">—</b><span id="hDate" style="font-size:9.5px;font-weight:400;color:var(--g400);margin-left:8px;letter-spacing:.01em"></span></span><span class="num" id="count" style="font-size:11px"></span></div>
     <div class="prog" id="prog"><i></i></div>
@@ -1240,11 +1263,13 @@ body.swv #what{display:none}
     <section id="sHome" class="page">
       <h1>Collectie&shy;keuze</h1>
       <p class="intro">Hier zie je de complete, actuele collectie zoals de leverancier die zelf aanbiedt. Je beoordeelt per <b style="font-weight:500">serie</b> (bijvoorbeeld Mamy), met alle artikelen van die serie bij elkaar. Je ziet meteen wat al in AFAS staat en kiest of Blom de serie houdt of opneemt.</p>
-      <div class="eye">Kies een leverancier</div>
+      <div class="vchips" id="vChips" hidden></div>
+      <div class="eye" id="supEye">Kies een leverancier</div>
       <div id="supList" style="display:grid;gap:10px"></div>
       <div class="later" id="later"></div>
     </section>
     <section id="sSwipe" hidden></section>
+    <section id="sVerd" class="page" hidden></section>
     <section id="sRes" class="page" hidden>
       <h1>Resultaten</h1>
       <div class="supswitch" id="resSup"></div>
@@ -1669,7 +1694,8 @@ function render(soft){
 }
 function show(v){
   if(v==='res'&&!BEH()) v='home';
-  view=v; document.body.classList.toggle('swv',v==='swipe'); updMini(); $('sHome').hidden=v!=='home'; $('sSwipe').hidden=v!=='swipe'; $('sRes').hidden=v!=='res';
+  if(v==='verd'&&!BEH()) v='home';
+  view=v; $('sVerd').hidden=v!=='verd'; if(v==='verd') renderVerd(); document.body.classList.toggle('swv',v==='swipe'); updMini(); $('sHome').hidden=v!=='home'; $('sSwipe').hidden=v!=='swipe'; $('sRes').hidden=v!=='res';
   $('main').scrollTop=0; cur=null; render();
 }
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>go(b.dataset.view));
@@ -1690,22 +1716,89 @@ async function progOther(s){ const k=s.id; PROG[k]={busy:1};
   catch(e){ PROG[k]={err:1}; }
   if(view==='home') renderHome(); }
 const OPEN_GROEP=new Set();
+/* ---------------- binnenkomst en verdeling per leverancier (9 december 2026) ----------------
+   Uit Supabase (leverancier_overzicht): binnen = eerste plaatsing van collectie/<lev>.json in de opslag,
+   verdeling = wie beoordeelt (jan, johan, beide; in te stellen door een beheerder op het tabblad Verdeling),
+   status = per beoordelaar afgerond en aantal series gehad (uit de keuzes). ik = jan of johan als je dat bent. */
+let OVZ=null, VFILT=null;
+const VP={jan:'Jan',johan:'Johan'}, VMND=['jan','feb','mrt','apr','mei','jun','jul','aug','sep','okt','nov','dec'];
+const vDat=t=>{ const d=new Date(t); return d.getDate()+' '+VMND[d.getMonth()]; };
+const vBinnen=s=>OVZ&&OVZ.binnen?OVZ.binnen[s.id]:null;
+const vWie=s=>{ const v=OVZ&&OVZ.verdeling?OVZ.verdeling[s.id]:null; return v==='beide'?['jan','johan']:v?[v]:[]; };
+const vSt=(s,p)=>{ const x=(OVZ&&OVZ.status&&OVZ.status[s.id]||{})[p]||{}; return x.af?'af':x.d?'bz':'nb'; };
+const vOpen=(s,p)=>vWie(s).includes(p)&&vSt(s,p)!=='af';
+const vKlaar=s=>!!OVZ&&vWie(s).length>0&&vWie(s).every(p=>vSt(s,p)==='af');
+const vIk=()=>OVZ&&OVZ.ik||null;
+async function laadOvz(){
+  try{ const {data,error}=await window.blomRpc('leverancier_overzicht',{p_versie:window.BLOM_CONFIG.versie}); if(error) throw error; OVZ=data||null; }
+  catch(e){ OVZ=null; }
+  if(view==='home') renderHome(); if(view==='verd') renderVerd();
+}
+function vLijst(){
+  let l=[...SUPS.filter(x=>!x.kruis),...SUPS.filter(x=>x.kruis)];
+  if(!OVZ){ $('vChips').hidden=true; return l; }
+  // oudste binnenkomst bovenaan; zonder datum achteraan; doorgekruiste altijd onderaan
+  const tb=s=>vBinnen(s)?new Date(vBinnen(s)).getTime():Infinity;
+  l=l.map((s,i)=>({s,i})).sort((a,b)=>((a.s.kruis?1:0)-(b.s.kruis?1:0))||(tb(a.s)-tb(b.s))||(a.i-b.i)).map(x=>x.s);
+  const ik=vIk(), open=s=>ik?vOpen(s,ik):!vKlaar(s), af=s=>ik?vWie(s).includes(ik)&&vSt(s,ik)==='af':vKlaar(s);
+  const chips=[['open',ik?'Open voor mij':'Nog open',l.filter(open).length],['alles','Alles',l.length],['af',ik?'Door mij afgerond':'Helemaal klaar',l.filter(af).length]];
+  if(!VFILT) VFILT=ik?'open':'alles';
+  $('vChips').hidden=false;
+  $('vChips').innerHTML=chips.map(([k,t,n])=>'<button type="button" data-vf="'+k+'" class="'+(VFILT===k?'on':'')+'">'+t+'<small>'+fmt(n)+'</small></button>').join('');
+  $('vChips').querySelectorAll('[data-vf]').forEach(b=>b.onclick=()=>{ VFILT=b.dataset.vf; renderHome(); });
+  $('supEye').textContent='Op volgorde van binnenkomst';
+  return VFILT==='open'?l.filter(open):VFILT==='af'?l.filter(af):l;
+}
+function vHtml(s){
+  if(!OVZ) return '';
+  const b=vBinnen(s), w=vWie(s), ik=vIk();
+  const open=w.filter(p=>vSt(s,p)!=='af');
+  const dagen=b?Math.max(0,Math.floor((Date.now()-new Date(b).getTime())/864e5)):null;
+  const regel=b?'<div class="vbinnen"><span>In de app sinds <b>'+vDat(b)+'</b></span>'+(w.length&&open.length?'<span class="w">· '+dagen+' dagen open voor '+open.map(p=>VP[p]).join(' en ')+'</span>':'')+'</div>':'';
+  if(!w.length) return regel+'<div class="vleeg">Nog niet verdeeld. Een beheerder kiest wie deze leverancier beoordeelt.</div>';
+  const rij=p=>{ const st=vSt(s,p), x=(OVZ.status[s.id]||{})[p]||{}, t=+s.models||0;
+    const tekst=st==='af'?'Afgerond '+vDat(x.af):st==='bz'?fmt(Math.min(x.d,t||x.d))+' van '+fmt(t)+' series gehad':'Nog niet begonnen';
+    const tag=st==='af'?'<span class="vtag af">Klaar</span>':st==='bz'?'<span class="vtag bz">Bezig</span>':'<span class="vtag nb">Open</span>';
+    const bar=st==='bz'&&t?'<div class="vbar"><i style="width:'+Math.min(100,Math.round(x.d/t*100))+'%"></i></div>':'';
+    return '<div class="vp'+(p===ik?' ik':'')+'"><span class="n">'+VP[p]+(p===ik?' (jij)':'')+'</span><span class="s">'+tekst+bar+'</span>'+tag+'</div>'; };
+  return regel+'<div class="vwie">'+w.map(rij).join('')+'</div>';
+}
+function renderVerd(){
+  const sec=$('sVerd');
+  if(!OVZ){ sec.innerHTML='<h1>Verdeling</h1><p class="note">Het overzicht kon niet worden geladen. Herlaad de pagina.</p>'; return; }
+  const opt=v=>[['','Nog niet verdeeld'],['jan','Jan'],['johan','Johan'],['beide','Jan en Johan']].map(([k,t])=>'<option value="'+k+'"'+((v||'')===k?' selected':'')+'>'+t+'</option>').join('');
+  const nm=s=>esc(s.name)+(s.label?' '+esc(s.label):'');
+  const st=(s,p)=>!vWie(s).includes(p)?'<span class="note">n.v.t.</span>':vSt(s,p)==='af'?'<span class="vtag af">'+vDat(OVZ.status[s.id][p].af)+'</span>':vSt(s,p)==='bz'?'<span class="vtag bz">Bezig</span>':'<span class="vtag nb">Open</span>';
+  const tb=s=>vBinnen(s)?new Date(vBinnen(s)).getTime():Infinity;
+  const l=SUPS.filter(x=>!x.kruis).slice().sort((a,b)=>tb(a)-tb(b));
+  sec.innerHTML='<h1>Verdeling</h1><p class="intro">Kies per leverancier wie hem beoordeelt. De startpagina van Jan en Johan past zich direct aan.</p>'
+   +'<div style="overflow-x:auto"><table><thead><tr><th>Leverancier</th><th>Sinds</th><th style="min-width:118px">Beoordelen</th><th>Jan</th><th>Johan</th></tr></thead><tbody>'
+   +l.map(s=>'<tr><td class="k">'+nm(s)+'</td><td>'+(vBinnen(s)?vDat(vBinnen(s)):'')+'</td><td><select data-vs="'+esc(s.id)+'" aria-label="Beoordelaar '+nm(s)+'">'+opt(OVZ.verdeling[s.id])+'</select></td><td>'+st(s,'jan')+'</td><td>'+st(s,'johan')+'</td></tr>').join('')
+   +'</tbody></table></div><p class="note" id="vMsg"></p>';
+  sec.querySelectorAll('select[data-vs]').forEach(el=>el.onchange=async()=>{
+    const id=el.dataset.vs, waarde=el.value, oud=OVZ.verdeling[id]; el.disabled=true;
+    try{ const {error}=await window.blomRpc('verdeling_zet',{p_versie:window.BLOM_CONFIG.versie,p_sup:id,p_beoordelaar:waarde}); if(error) throw error;
+      if(waarde) OVZ.verdeling[id]=waarde; else delete OVZ.verdeling[id]; renderVerd(); toast('Opgeslagen',1600); }
+    catch(e){ el.value=oud||''; el.disabled=false; $('vMsg').textContent='Opslaan is niet gelukt. Probeer het opnieuw.'; }
+  });
+}
 function renderHome(){
   if(SUP&&SUP.groep) OPEN_GROEP.add(SUP.groep);
   if(me) SUPS.forEach(x=>{ if(!(SUP&&x.id===SUP.id)&&!PROG[x.id]) progOther(x); });
   const kaart=s=>{
     const isCur=SUP&&s.id===SUP.id; const mine=isCur?counts(D,M):null;
-    return `<div class="supcard${s.kruis?' kruis':''}">${s.kruis?'<svg class="x" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="2" y1="2" x2="98" y2="98"/><line x1="98" y1="2" x2="2" y2="98"/></svg>':''}<span style="display:flex;align-items:baseline;flex-wrap:wrap;gap:0 10px"><span class="nm">${esc(s.name)}</span>${s.label?`<span class="suplabel">${esc(s.label)}</span>`:''}<span title="Momentopname: data geïmporteerd op ${new Date(s.date).toLocaleDateString('nl-NL')}" style="font-size:10px;font-weight:400;color:var(--g400);letter-spacing:.01em">geïmporteerd op ${new Date(s.date).toLocaleDateString('nl-NL',{day:'2-digit',month:'2-digit',year:'numeric'})}</span></span>
+    return `<div class="supcard${s.kruis?' kruis':''}${vKlaar(s)?' vklaar':''}">${s.kruis?'<svg class="x" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="2" y1="2" x2="98" y2="98"/><line x1="98" y1="2" x2="2" y2="98"/></svg>':''}<span style="display:flex;align-items:baseline;flex-wrap:wrap;gap:0 10px"><span class="nm">${esc(s.name)}</span>${s.label?`<span class="suplabel">${esc(s.label)}</span>`:''}${vBinnen(s)?'':`<span title="Momentopname: data geïmporteerd op ${new Date(s.date).toLocaleDateString('nl-NL')}" style="font-size:10px;font-weight:400;color:var(--g400);letter-spacing:.01em">geïmporteerd op ${new Date(s.date).toLocaleDateString('nl-NL',{day:'2-digit',month:'2-digit',year:'numeric'})}</span>`}</span>
       <span class="mt">${fmt(s.models)} series · ${fmt(s.variants)} artikelen · ${fmt(s.inAfas||0)} in AFAS · ${esc(s.land||'')} </span>
-      ${progHtml(s,isCur,mine)}
+      ${vHtml(s)}${vWie(s).length?'':progHtml(s,isCur,mine)}
       <div class="row2"><button type="button" class="cta" data-go="swipe" data-sup="${esc(s.id)}">Beoordelen</button><button type="button" class="ghost" data-go="res" data-sup="${esc(s.id)}">Resultaten</button></div></div>`};
   // leveranciers met hetzelfde veld 'groep' (bijvoorbeeld Piaval NIEUW: drie prijslijsten) staan samen in één uitklapbaar vak (3 december 2026)
   const gezien=new Set();   // OPEN_GROEP: welke groepen open staan, zodat een nieuwe weergave (voortgang laden) ze niet dichtklapt
   // leveranciers met een kruis (vervangen, bijvoorbeeld Piaval OUD) onderaan (3 december 2026)
-  $('supList').innerHTML=[...SUPS.filter(x=>!x.kruis),...SUPS.filter(x=>x.kruis)].map(s=>{
+  const LIJST=vLijst();
+  $('supList').innerHTML=(LIJST.length?'':'<div class="vleegl">Niets in deze lijst.</div>')+LIJST.map(s=>{
     if(!s.groep) return kaart(s);
     if(gezien.has(s.groep)) return '';
-    gezien.add(s.groep); const leden=SUPS.filter(x=>x.groep===s.groep), open=OPEN_GROEP.has(s.groep);
+    gezien.add(s.groep); const leden=LIJST.filter(x=>x.groep===s.groep), open=OPEN_GROEP.has(s.groep)||(OVZ&&VFILT==='open');
     const som=k=>leden.reduce((t,x)=>t+(+x[k]||0),0);
     return `<details class="supgroep" data-groep="${esc(s.groep)}"${open?' open':''}><summary><span class="nm">${esc(s.groep)}</span><span class="mt">${leden.length} prijslijsten · ${fmt(som('models'))} series · ${fmt(som('variants'))} artikelen</span></summary><div class="supleden">${leden.map(kaart).join('')}</div></details>`; }).join('');
   $('supList').querySelectorAll('[data-go]').forEach(b=>b.onclick=async()=>{ await loadSup(b.dataset.sup); go(b.dataset.go); });
@@ -3563,10 +3656,11 @@ function wisLokaleKeuzesPersoon(){
 }
 window.__blomBoot=async function boot(){
   wisLokaleKeuzes(); wisLokaleKeuzesPersoon();
-  document.body.classList.toggle('beoordelaar',!BEH()); document.body.classList.toggle('zonderprijzen',!PRIJS()); $('mUsers').hidden=!BEH(); $('mReset').hidden=!BEH();
+  document.body.classList.toggle('beoordelaar',!BEH()); document.body.classList.toggle('metverd',BEH()); $('tabVerd').hidden=!BEH(); document.body.classList.toggle('zonderprijzen',!PRIJS()); $('mUsers').hidden=!BEH(); $('mReset').hidden=!BEH();
   me=meVanAccount();
   if(!me){ const n=ls.get('blom-ck-naam')||ls.get('blom-swipe-naam'); if(n) me={key:keyOf(n),name:n}; }
   try{ const s=await dfetch('data/suppliers.json').then(r=>r.json()); SUPS=s.suppliers.filter(x=>!x.verborgen); /* verborgen: bijvoorbeeld de oude Piaval na het splitsen per prijslijst (3 december 2026) */ LATER=s.later||[]; }catch(e){ $('supList').innerHTML='<p class="note">De leverancierslijst kon niet worden geladen. Herlaad de pagina.</p>'; return; }
+  laadOvz();
   await loadSup(ls.get('blom-ck-sup')||SUPS[0].id);
   chunk(0);
   show('home');
