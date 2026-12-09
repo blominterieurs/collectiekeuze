@@ -1103,6 +1103,9 @@ body.swv #what{display:none}
 .s2c1{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;font-size:12px;color:var(--g400);min-width:0}
 .s2c1>span:first-child{min-width:0;overflow-wrap:anywhere}
 .s2c1 b{color:var(--ink);font-weight:600}
+.s2bk{font-family:var(--display);font-weight:500;font-size:19px;line-height:1.15;color:var(--ink);min-width:0;overflow-wrap:anywhere}
+.s2c0{font-size:12px;color:var(--g400);overflow-wrap:anywhere}.s2c0 b{color:var(--ink);font-weight:600}.s2c0 i{font-style:italic}
+.s2bn{font-size:11.5px;font-weight:600;color:var(--ink);line-height:1.25}
 .s2c1 .sst{flex:none;height:20px;padding:0 6px;font-size:11px}
 .s2c2{font-size:11.5px;color:var(--ink)}.s2c2 .eye{margin-right:4px}
 .s2kies{padding:6px 8px 2px}
@@ -1978,6 +1981,12 @@ const tegelArtikelen=(m,v)=>{ const e=serieTegels(m).find(x=>x.t.ids.includes(v.
 // het artikel waarvan de zichtbaarheid en labels getoond worden: het getoonde artikel, of een afwerking uit dezelfde tegel die al in AFAS staat
 const statusArtikel=(m,v)=>v.inA?v:(tegelArtikelen(m,v).find(x=>x.inA)||v);
 // stap 1 per soort: kop op één regel, foto met de uitvoeringen van deze soort, tegels, Specificaties en Alle prijzen
+/* onderschrift fotokaart (versie A, Sietze 9 december 2026): Blom-naam uit AFAS groot bovenaan, daaronder leverancier en
+   artikel; zonder Blom-naam de artikelnaam bovenaan en 'Nog geen Blom-naam' eronder. Er wordt niets verzonnen. */
+const blomNaam=v=>v&&v.inA&&v.blom?v.blom:'';
+function capKop(art,tl,z,st){ const bn=blomNaam(art), lev=SUP?(SUP.short||SUP.name):'';
+  return '<div class="s2c1"><span class="s2bk">'+esc(bn||art.code)+'</span><span class="sst '+st.k+'">'+STAND[st.k]+'</span></div>'
+    +'<div class="s2c0">'+(bn?(lev?esc(lev)+' · ':'')+'<b>'+esc(art.code)+'</b>':'<i>Nog geen Blom-naam</i>')+(tl?' · '+esc(tl):'')+(z?' · '+ZK[z]:'')+'</div>'; }
 function cardSoortHTML(m){
   const v=m.v[curVi], G=soortModellen(m), g=G.find(x=>x.vs.includes(v))||G[0], S=soortenVan(m), si=S.indexOf(curB);
   const c0=counts(D,M), done=c0.w+c0.n, pctd=Math.floor(done/(M.length||1)*100);
@@ -2003,12 +2012,12 @@ function cardSoortHTML(m){
       +(zs.length>1?'<div class="s1zij" role="group" aria-label="Zijde">'+zs.map(x=>'<button type="button" class="'+(x===z?'on':'')+'" data-czz="'+x+'" aria-pressed="'+(x===z)+'">'+ZK[x]+'</button>').join('')+'</div>':'')
       +fm.html
     +'</div>'
-    +'<div class="s2cap"><div class="s2c1"><span><b>'+esc(art.code)+'</b>'+(art.inA&&art.blom?' · Blom-naam <b>'+esc(art.blom)+'</b>':'')+' · '+esc(g.tl[ct.main]||'')+(z?' · '+ZK[z]:'')+'</span><span class="sst '+st.k+'">'+STAND[st.k]+'</span></div>'
+    +'<div class="s2cap">'+capKop(art,g.tl[ct.main]||'',z,st)
       +'<div class="s2c2"><span class="eye">Labels nu</span>'+labelsNu(st.lab)+'</div></div></div>';
   const its=T.map(t=>{ const s2=tegelStand(m,t), fr=fz.tegel[t.main], x=mvOf(m,t.main);
     const mpx=inkTag(m,t);
     return '<button type="button" class="s2c s1c'+(t===ct?' nu':'')+'" data-vi="'+m.v.indexOf(x)+'" aria-pressed="'+(t===ct)+'" title="Toon deze uitvoering op de foto">'
-      +'<b class="s2tt">'+esc(g.tl[t.main]||'')+'</b>'
+      +'<b class="s2tt">'+esc(g.tl[t.main]||'')+'</b>'+(blomNaam(x)?'<span class="s2bn">'+esc(blomNaam(x))+'</span>':'')
       +(T.length>4?'<span class="s1cr"><span class="s2code">'+esc(tegelCodeMaat(m,t))+(t===ht?' · Hoofdartikel':'')+'</span>'+mpx+'</span>':'<span class="s2code">'+esc(tegelCodeMaat(m,t))+(t===ht?' · Hoofdartikel':'')+'</span>'+mpx)
       +(fr?'<span class="s2fr">'+esc(fr)+'</span>':'')
       +(frDeel&&frT(t)?'<span class="frb st">'+FLAM+'Brandvertragend</span>':'')
@@ -3269,7 +3278,7 @@ function renderS2(alleenHtml){ if(!S2) return; if(!S2.uz) S2.uz=[]; const {m,b,g
     return '<div class="s2c'+(t===ct?' nu':'')+(um&&!on?' uzx':'')+(inU?' uzk':'')+'" data-s2t="'+esc(t.main)+'" role="button" tabindex="0" aria-pressed="'+(t===ct)+'" title="Op de foto: '+esc(tl2)+'">'
       +(um?'<button type="button" class="s2kb uzb" data-s2k="'+esc(t.main)+'" role="checkbox" aria-checked="'+inU+'"'+(on?'':' disabled')+' aria-label="'+esc(tl2+' '+tegelCode(m,t))+' in de uitzondering"><i class="s2k">'+(inU?'U':'')+'</i></button>'
         :'<button type="button" class="s2kb" data-s2k="'+esc(t.main)+'" role="checkbox" aria-checked="'+on+'" aria-label="'+esc(tl2+' '+tegelCode(m,t))+' houden"><i class="s2k">'+(on?CK:'')+'</i></button>')
-      +(titel?'<b class="s2tt">'+esc(tl2)+'</b><span class="s2code">'+esc(tegelCodeMaat(m,t))+(t===ht?' · Hoofdartikel':'')+'</span>'
+      +(titel?'<b class="s2tt">'+esc(tl2)+'</b>'+(blomNaam(mvOf(m,t.main))?'<span class="s2bn">'+esc(blomNaam(mvOf(m,t.main)))+'</span>':'')+'<span class="s2code">'+esc(tegelCodeMaat(m,t))+(t===ht?' · Hoofdartikel':'')+'</span>'
         :'<span class="s2code">'+esc(tegelCode(m,t))+'</span>'+(tegelMaat(m,t)?'<span class="s2mt">'+esc(tegelMaat(m,t))+'</span>':'')+(t===ht?'<span class="s2hf">Hoofdartikel</span>':''))
       +inkTag(m,t)
       +(fr&&(titel||R)?'<span class="s2fr">'+esc(fr)+'</span>':'')
@@ -3294,7 +3303,7 @@ function renderS2(alleenHtml){ if(!S2) return; if(!S2.uz) S2.uz=[]; const {m,b,g
       +'<div class="s1k"><div class="s2foto'+((frAlle||(frDeel&&frT(ct)))?' fr':'')+(fm.html?' fm':'')+'" id="s2foto">'+(!fotoVan(m,pv)?NOFOTO_K:src?'<img src="'+src+'" alt="'+esc(m.fam+' '+art.code)+'" draggable="false">':'<span class="wait">foto laden…</span>')+kapKnop(m)
         +((frAlle||(frDeel&&frT(ct)))?'<span class="frb">'+FLAM+'Brandvertragend</span>':'')
         +(T.length>1?'<button type="button" class="mar l" data-s2n="-1" aria-label="Vorige uitvoering">‹</button><button type="button" class="mar r" data-s2n="1" aria-label="Volgende uitvoering">›</button>':'')+fm.html+'</div>'
-      +'<div class="s2cap"><div class="s2c1"><span><b>'+esc(art.code)+'</b>'+(art.inA&&art.blom?' · Blom-naam <b>'+esc(art.blom)+'</b>':'')+' · '+esc(g.tl[ct.main]||'')+(z?' · '+ZK[z]:'')+'</span><span class="sst '+st.k+'">'+STAND[st.k]+'</span></div>'
+      +'<div class="s2cap">'+capKop(art,g.tl[ct.main]||'',z,st)
         +'<div class="s2c2"><span class="eye">Labels nu</span>'+(labNu.length?esc(labNu.join(', ')):'geen')+'</div></div></div>'
       +'<div class="s2kies"><div class="mlh"><span class="eye">'+(S2.um?'Kies de '+esc(plk)+' voor de uitzondering':'Kies de '+esc(plk)+' die je houdt')+'</span>'+((kopKenm(g,fz)||fz.kop)?'<span class="sfz">'+esc(kopKenm(g,fz)||fz.kop)+'</span>':'')+'</div>'+keuze
         +'<p class="mcap">Vink rechtsboven aan wat je houdt; tik op een tegel om die '+esc(soortNaam(b))+' op de foto te zien.</p></div>'
