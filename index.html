@@ -1088,7 +1088,7 @@ body.swv #what{display:none}
 .s1k .s2cap{border-bottom:0}
 .s2b>.s1k{flex:1 0 auto;display:flex;flex-direction:column;position:sticky;top:0;z-index:4;box-shadow:0 0 0 12px #fff;clip-path:inset(-14px -14px 0 -14px)}
 @media (min-width:700px){.s2foto{min-height:240px}}
-.s2b>.s1k>*{flex:none}.s2b>.s1k>.s2foto{flex:1 1 auto}
+.s2b>.s1k>*{flex:none}.s2b>.s1k>.s2foto{flex:1 1 auto;max-height:none}  /* fotokaart rekt uit bij weinig uitvoeringen: de foto groeit dan mee, anders bleef er wit onder de foto (9 december 2026) */
 .s2lint{padding-bottom:5px;border-bottom:1px solid var(--n300)}
 .s2f .pbk{margin-top:0}
 .s2foto .nofoto,.s2foto .wait{position:absolute;inset:0;display:grid;place-items:center}
