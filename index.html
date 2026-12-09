@@ -83,6 +83,7 @@ main{overflow-y:auto;-webkit-overflow-scrolling:touch;min-height:0}
 /* status in zwart en grijs: labelkleuren alleen voor labels (huisstijl) */
 .vtag.af{background:var(--ink);color:#fff}.vtag.bz{border:1px solid var(--ink)}.vtag.nb{border:1px dashed var(--g300);color:var(--g400);font-weight:500}
 .vleeg{border:1px dashed var(--g300);padding:9px 10px;font-size:12.5px;color:var(--g400)}
+.suplabel.live{background:var(--wit);color:var(--ink);border:1px solid var(--ink);padding:1px 5px}
 .vleegl{border:1px dashed var(--g300);padding:18px 14px;text-align:center;color:var(--g400)}
 #sVerd table{border-collapse:collapse;width:100%;font-size:12.5px}
 #sVerd th{font-weight:500;text-align:left;font-size:11px;color:var(--g400);padding:6px 4px;border-bottom:1px solid var(--ink)}
@@ -1722,6 +1723,15 @@ const OPEN_GROEP=new Set();
    verdeling = wie beoordeelt (jan, johan, beide; in te stellen door een beheerder op het tabblad Verdeling),
    status = per beoordelaar afgerond en aantal series gehad (uit de keuzes). ik = jan of johan als je dat bent. */
 let OVZ=null, VFILT=null;
+/* alleen in test: welke leveranciers ook in de live-app staan (suppliers.json van live, zonder verborgen) (Sietze 9 december 2026) */
+let LIVE=null;
+async function laadLive(){
+  if(!window.BLOM_CONFIG||window.BLOM_CONFIG.versie==='v1'||!window.sb) return;
+  try{ const {data,error}=await window.sb.storage.from('v1').download('collectie/suppliers.json'); if(error) throw error;
+    const s=JSON.parse(await data.text()); LIVE=new Set((s.suppliers||[]).filter(x=>!x.verborgen).map(x=>x.id)); }
+  catch(e){ LIVE=null; }
+  if(view==='home') renderHome();
+}
 const VP={jan:'Jan',johan:'Johan'}, VMND=['jan','feb','mrt','apr','mei','jun','jul','aug','sep','okt','nov','dec'];
 const vDat=t=>{ const d=new Date(t); return d.getDate()+' '+VMND[d.getMonth()]; };
 const vBinnen=s=>OVZ&&OVZ.binnen?OVZ.binnen[s.id]:null;
@@ -1792,7 +1802,7 @@ function renderHome(){
   if(me) SUPS.forEach(x=>{ if(!(SUP&&x.id===SUP.id)&&!PROG[x.id]) progOther(x); });
   const kaart=s=>{
     const isCur=SUP&&s.id===SUP.id; const mine=isCur?counts(D,M):null;
-    return `<div class="supcard${s.kruis?' kruis':''}${vKlaar(s)?' vklaar':''}">${s.kruis?'<svg class="x" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="2" y1="2" x2="98" y2="98"/><line x1="98" y1="2" x2="2" y2="98"/></svg>':''}<span style="display:flex;align-items:baseline;flex-wrap:wrap;gap:0 10px"><span class="nm">${esc(s.name)}</span>${s.label?`<span class="suplabel">${esc(s.label)}</span>`:''}${vBinnen(s)?'':`<span title="Momentopname: data geïmporteerd op ${new Date(s.date).toLocaleDateString('nl-NL')}" style="font-size:10px;font-weight:400;color:var(--g400);letter-spacing:.01em">geïmporteerd op ${new Date(s.date).toLocaleDateString('nl-NL',{day:'2-digit',month:'2-digit',year:'numeric'})}</span>`}</span>
+    return `<div class="supcard${s.kruis?' kruis':''}${vKlaar(s)?' vklaar':''}">${s.kruis?'<svg class="x" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="2" y1="2" x2="98" y2="98"/><line x1="98" y1="2" x2="2" y2="98"/></svg>':''}<span style="display:flex;align-items:baseline;flex-wrap:wrap;gap:0 10px"><span class="nm">${esc(s.name)}</span>${s.label?`<span class="suplabel">${esc(s.label)}</span>`:''}${LIVE&&LIVE.has(s.id)?'<span class="suplabel live" title="Staat ook in de live-app">Live</span>':''}${vBinnen(s)?'':`<span title="Momentopname: data geïmporteerd op ${new Date(s.date).toLocaleDateString('nl-NL')}" style="font-size:10px;font-weight:400;color:var(--g400);letter-spacing:.01em">geïmporteerd op ${new Date(s.date).toLocaleDateString('nl-NL',{day:'2-digit',month:'2-digit',year:'numeric'})}</span>`}</span>
       <span class="mt">${fmt(s.models)} series · ${fmt(s.variants)} artikelen · ${fmt(s.inAfas||0)} in AFAS · ${esc(s.land||'')} </span>
       ${vHtml(s)}${vWie(s).length?'':progHtml(s,isCur,mine)}
       <div class="row2"><button type="button" class="${vNiet(s)?'ghost':'cta'}" data-go="swipe" data-sup="${esc(s.id)}">${vNiet(s)?'Bekijken':'Beoordelen'}</button><button type="button" class="ghost" data-go="res" data-sup="${esc(s.id)}">Resultaten</button></div></div>`};
@@ -3665,7 +3675,7 @@ window.__blomBoot=async function boot(){
   me=meVanAccount();
   if(!me){ const n=ls.get('blom-ck-naam')||ls.get('blom-swipe-naam'); if(n) me={key:keyOf(n),name:n}; }
   try{ const s=await dfetch('data/suppliers.json').then(r=>r.json()); SUPS=s.suppliers.filter(x=>!x.verborgen); /* verborgen: bijvoorbeeld de oude Piaval na het splitsen per prijslijst (3 december 2026) */ LATER=s.later||[]; }catch(e){ $('supList').innerHTML='<p class="note">De leverancierslijst kon niet worden geladen. Herlaad de pagina.</p>'; return; }
-  laadOvz();
+  laadOvz(); laadLive();
   await loadSup(ls.get('blom-ck-sup')||SUPS[0].id);
   chunk(0);
   show('home');
