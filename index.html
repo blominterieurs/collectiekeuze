@@ -1757,7 +1757,8 @@ function vHtml(s){
   const open=w.filter(p=>vSt(s,p)!=='af');
   const dagen=b?Math.max(0,Math.floor((Date.now()-new Date(b).getTime())/864e5)):null;
   const regel=b?'<div class="vbinnen"><span>In de app sinds <b>'+vDat(b)+'</b></span>'+(w.length&&open.length?'<span class="w">· '+dagen+' dagen open voor '+open.map(p=>VP[p]).join(' en ')+'</span>':'')+'</div>':'';
-  if(!w.length) return regel+'<div class="vleeg">Nog niet verdeeld. Een beheerder kiest wie deze leverancier beoordeelt.</div>';
+  // niet verdeeld in de planning: niets over beoordelen zeggen, alleen de binnenkomst (Sietze 9 december 2026)
+  if(!w.length) return regel;
   const rij=p=>{ const st=vSt(s,p), x=(OVZ.status[s.id]||{})[p]||{}, t=+s.models||0;
     const tekst=st==='af'?'Afgerond '+vDat(x.af):st==='bz'?fmt(Math.min(x.d,t||x.d))+' van '+fmt(t)+' series gehad':'Nog niet begonnen';
     const tag=st==='af'?'<span class="vtag af">Klaar</span>':st==='bz'?'<span class="vtag bz">Bezig</span>':'<span class="vtag nb">Open</span>';
