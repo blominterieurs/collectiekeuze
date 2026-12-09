@@ -2003,7 +2003,7 @@ function cardSoortHTML(m){
       +(zs.length>1?'<div class="s1zij" role="group" aria-label="Zijde">'+zs.map(x=>'<button type="button" class="'+(x===z?'on':'')+'" data-czz="'+x+'" aria-pressed="'+(x===z)+'">'+ZK[x]+'</button>').join('')+'</div>':'')
       +fm.html
     +'</div>'
-    +'<div class="s2cap"><div class="s2c1"><span><b>'+esc(art.code)+'</b> · '+esc(g.tl[ct.main]||'')+(z?' · '+ZK[z]:'')+'</span><span class="sst '+st.k+'">'+STAND[st.k]+'</span></div>'
+    +'<div class="s2cap"><div class="s2c1"><span><b>'+esc(art.code)+'</b>'+(art.inA&&art.blom?' · Blom-naam <b>'+esc(art.blom)+'</b>':'')+' · '+esc(g.tl[ct.main]||'')+(z?' · '+ZK[z]:'')+'</span><span class="sst '+st.k+'">'+STAND[st.k]+'</span></div>'
       +'<div class="s2c2"><span class="eye">Labels nu</span>'+labelsNu(st.lab)+'</div></div></div>';
   const its=T.map(t=>{ const s2=tegelStand(m,t), fr=fz.tegel[t.main], x=mvOf(m,t.main);
     const mpx=inkTag(m,t);
@@ -3294,7 +3294,7 @@ function renderS2(alleenHtml){ if(!S2) return; if(!S2.uz) S2.uz=[]; const {m,b,g
       +'<div class="s1k"><div class="s2foto'+((frAlle||(frDeel&&frT(ct)))?' fr':'')+(fm.html?' fm':'')+'" id="s2foto">'+(!fotoVan(m,pv)?NOFOTO_K:src?'<img src="'+src+'" alt="'+esc(m.fam+' '+art.code)+'" draggable="false">':'<span class="wait">foto laden…</span>')+kapKnop(m)
         +((frAlle||(frDeel&&frT(ct)))?'<span class="frb">'+FLAM+'Brandvertragend</span>':'')
         +(T.length>1?'<button type="button" class="mar l" data-s2n="-1" aria-label="Vorige uitvoering">‹</button><button type="button" class="mar r" data-s2n="1" aria-label="Volgende uitvoering">›</button>':'')+fm.html+'</div>'
-      +'<div class="s2cap"><div class="s2c1"><span><b>'+esc(art.code)+'</b> · '+esc(g.tl[ct.main]||'')+(z?' · '+ZK[z]:'')+'</span><span class="sst '+st.k+'">'+STAND[st.k]+'</span></div>'
+      +'<div class="s2cap"><div class="s2c1"><span><b>'+esc(art.code)+'</b>'+(art.inA&&art.blom?' · Blom-naam <b>'+esc(art.blom)+'</b>':'')+' · '+esc(g.tl[ct.main]||'')+(z?' · '+ZK[z]:'')+'</span><span class="sst '+st.k+'">'+STAND[st.k]+'</span></div>'
         +'<div class="s2c2"><span class="eye">Labels nu</span>'+(labNu.length?esc(labNu.join(', ')):'geen')+'</div></div></div>'
       +'<div class="s2kies"><div class="mlh"><span class="eye">'+(S2.um?'Kies de '+esc(plk)+' voor de uitzondering':'Kies de '+esc(plk)+' die je houdt')+'</span>'+((kopKenm(g,fz)||fz.kop)?'<span class="sfz">'+esc(kopKenm(g,fz)||fz.kop)+'</span>':'')+'</div>'+keuze
         +'<p class="mcap">Vink rechtsboven aan wat je houdt; tik op een tegel om die '+esc(soortNaam(b))+' op de foto te zien.</p></div>'
