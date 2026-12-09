@@ -1753,13 +1753,14 @@ function vLijst(){
   const tb=s=>vBinnen(s)?new Date(vBinnen(s)).getTime():Infinity;
   l=l.map((s,i)=>({s,i})).sort((a,b)=>((a.s.kruis?1:0)-(b.s.kruis?1:0))||(tb(a.s)-tb(b.s))||(a.i-b.i)).map(x=>x.s);
   const ik=vIk(), open=s=>ik?vOpen(s,ik):!vKlaar(s), af=s=>ik?vWie(s).includes(ik)&&vSt(s,ik)==='af':vKlaar(s);
-  const chips=[['open',ik?'Open voor mij':'Nog open',l.filter(open).length],['alles','Alles',l.length],['af',ik?'Door mij afgerond':'Helemaal klaar',l.filter(af).length]];
+  const chips=[['open',ik?'Open voor mij':'Nog open',l.filter(open).length],['alles','Alles',l.length],['af',ik?'Door mij afgerond':'Helemaal klaar',l.filter(af).length]].concat(LIVE?[['live','Al live',l.filter(s=>LIVE.has(s.id)).length]]:[]);
   if(!VFILT) VFILT=ik?'open':'alles';
   $('vChips').hidden=false;
   $('vChips').innerHTML=chips.map(([k,t,n])=>'<button type="button" data-vf="'+k+'" class="'+(VFILT===k?'on':'')+'">'+t+'<small>'+fmt(n)+'</small></button>').join('');
   $('vChips').querySelectorAll('[data-vf]').forEach(b=>b.onclick=()=>{ VFILT=b.dataset.vf; renderHome(); });
   $('supEye').textContent='Op volgorde van binnenkomst';
-  return VFILT==='open'?l.filter(open):VFILT==='af'?l.filter(af):l;
+  if(VFILT==='live'&&!LIVE) VFILT='alles';
+  return VFILT==='open'?l.filter(open):VFILT==='af'?l.filter(af):VFILT==='live'?l.filter(s=>LIVE.has(s.id)):l;
 }
 function vHtml(s){
   if(!OVZ) return '';
