@@ -1729,6 +1729,7 @@ const vSt=(s,p)=>{ const x=(OVZ&&OVZ.status&&OVZ.status[s.id]||{})[p]||{}; retur
 const vOpen=(s,p)=>vWie(s).includes(p)&&vSt(s,p)!=='af';
 const vKlaar=s=>!!OVZ&&vWie(s).length>0&&vWie(s).every(p=>vSt(s,p)==='af');
 const vIk=()=>OVZ&&OVZ.ik||null;
+const vNiet=s=>!!vIk()&&vWie(s).length>0&&!vWie(s).includes(vIk());
 async function laadOvz(){
   try{ const {data,error}=await window.blomRpc('leverancier_overzicht',{p_versie:window.BLOM_CONFIG.versie}); if(error) throw error; OVZ=data||null; }
   catch(e){ OVZ=null; }
@@ -1761,7 +1762,9 @@ function vHtml(s){
     const tag=st==='af'?'<span class="vtag af">Klaar</span>':st==='bz'?'<span class="vtag bz">Bezig</span>':'<span class="vtag nb">Open</span>';
     const bar=st==='bz'&&t?'<div class="vbar"><i style="width:'+Math.min(100,Math.round(x.d/t*100))+'%"></i></div>':'';
     return '<div class="vp'+(p===ik?' ik':'')+'"><span class="n">'+VP[p]+(p===ik?' (jij)':'')+'</span><span class="s">'+tekst+bar+'</span>'+tag+'</div>'; };
-  return regel+'<div class="vwie">'+w.map(rij).join('')+'</div>';
+  // wie niet is ingedeeld, ziet bij zichzelf of de ander: geen keuze nodig (Sietze 9 december 2026)
+  const nodig=p=>'<div class="vp'+(p===ik?' ik':'')+'"><span class="n">'+VP[p]+(p===ik?' (jij)':'')+'</span><span class="s">Geen keuze nodig van '+VP[p]+'</span><span class="vtag nb">n.v.t.</span></div>';
+  return regel+'<div class="vwie">'+['jan','johan'].map(p=>w.includes(p)?rij(p):nodig(p)).join('')+'</div>';
 }
 function renderVerd(){
   const sec=$('sVerd');
@@ -1790,7 +1793,7 @@ function renderHome(){
     return `<div class="supcard${s.kruis?' kruis':''}${vKlaar(s)?' vklaar':''}">${s.kruis?'<svg class="x" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="2" y1="2" x2="98" y2="98"/><line x1="98" y1="2" x2="2" y2="98"/></svg>':''}<span style="display:flex;align-items:baseline;flex-wrap:wrap;gap:0 10px"><span class="nm">${esc(s.name)}</span>${s.label?`<span class="suplabel">${esc(s.label)}</span>`:''}${vBinnen(s)?'':`<span title="Momentopname: data geïmporteerd op ${new Date(s.date).toLocaleDateString('nl-NL')}" style="font-size:10px;font-weight:400;color:var(--g400);letter-spacing:.01em">geïmporteerd op ${new Date(s.date).toLocaleDateString('nl-NL',{day:'2-digit',month:'2-digit',year:'numeric'})}</span>`}</span>
       <span class="mt">${fmt(s.models)} series · ${fmt(s.variants)} artikelen · ${fmt(s.inAfas||0)} in AFAS · ${esc(s.land||'')} </span>
       ${vHtml(s)}${vWie(s).length?'':progHtml(s,isCur,mine)}
-      <div class="row2"><button type="button" class="cta" data-go="swipe" data-sup="${esc(s.id)}">Beoordelen</button><button type="button" class="ghost" data-go="res" data-sup="${esc(s.id)}">Resultaten</button></div></div>`};
+      <div class="row2"><button type="button" class="${vNiet(s)?'ghost':'cta'}" data-go="swipe" data-sup="${esc(s.id)}">${vNiet(s)?'Bekijken':'Beoordelen'}</button><button type="button" class="ghost" data-go="res" data-sup="${esc(s.id)}">Resultaten</button></div></div>`};
   // leveranciers met hetzelfde veld 'groep' (bijvoorbeeld Piaval NIEUW: drie prijslijsten) staan samen in één uitklapbaar vak (3 december 2026)
   const gezien=new Set();   // OPEN_GROEP: welke groepen open staan, zodat een nieuwe weergave (voortgang laden) ze niet dichtklapt
   // leveranciers met een kruis (vervangen, bijvoorbeeld Piaval OUD) onderaan (3 december 2026)
