@@ -49,6 +49,7 @@ main{overflow-y:auto;-webkit-overflow-scrolling:touch;min-height:0}
 .supcard{border:1px solid var(--ink);padding:14px;display:grid;gap:8px}
 .supcard .nm{font-family:var(--display);font-weight:500;font-size:22px}
 .supcard .mt{font-size:12px;color:var(--g400)}
+.supcard .mt .inpl{color:var(--ink)}
 /* kruis: leverancier die vervangen is (Piaval OUD na Piaval NIEUW, 3 december 2026); blijft te openen */
 .supcard.kruis{position:relative}
 .suplabel{display:inline-block;align-self:center;font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;background:var(--ink);color:var(--wit);padding:2px 6px}
@@ -1808,7 +1809,7 @@ function renderHome(){
   const kaart=s=>{
     const isCur=SUP&&s.id===SUP.id; const mine=isCur?counts(D,M):null;
     return `<div class="supcard${s.kruis?' kruis':''}${vKlaar(s)?' vklaar':''}">${s.kruis?'<svg class="x" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="2" y1="2" x2="98" y2="98"/><line x1="98" y1="2" x2="2" y2="98"/></svg>':''}<span style="display:flex;align-items:baseline;flex-wrap:wrap;gap:0 10px"><span class="nm">${esc(s.name)}</span>${s.label?`<span class="suplabel">${esc(s.label)}</span>`:''}${LIVE&&LIVE.has(s.id)?'<span class="suplabel live" title="Staat ook in de live-app">Live</span>':''}${vBinnen(s)?'':`<span title="Momentopname: data geïmporteerd op ${new Date(s.date).toLocaleDateString('nl-NL')}" style="font-size:10px;font-weight:400;color:var(--g400);letter-spacing:.01em">geïmporteerd op ${new Date(s.date).toLocaleDateString('nl-NL',{day:'2-digit',month:'2-digit',year:'numeric'})}</span>`}</span>
-      <span class="mt">${fmt(s.models)} series · ${fmt(s.variants)} artikelen · ${fmt(s.inAfas||0)} in AFAS · ${esc(s.land||'')} </span>
+      <span class="mt">${fmt(s.models)} series · ${fmt(s.variants)} artikelen · ${s.inPrijslijst!=null?`<span class="inpl" title="Artikelen in de complete prijslijst van de leverancier">${fmt(s.inPrijslijst)} in prijslijst</span> · `:''}${fmt(s.inAfas||0)} in AFAS · ${esc(s.land||'')} </span>
       ${vHtml(s)}${vWie(s).length?'':progHtml(s,isCur,mine)}
       <div class="row2"><button type="button" class="${vNiet(s)?'ghost':'cta'}" data-go="swipe" data-sup="${esc(s.id)}">${vNiet(s)?'Bekijken':'Beoordelen'}</button><button type="button" class="ghost" data-go="res" data-sup="${esc(s.id)}">Resultaten</button></div></div>`};
   // leveranciers met hetzelfde veld 'groep' (bijvoorbeeld Piaval NIEUW: drie prijslijsten) staan samen in één uitklapbaar vak (3 december 2026)
