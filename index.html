@@ -342,6 +342,9 @@ details.box>summary::after{content:'+';font-family:var(--body);font-weight:300;f
 details.box[open]>summary::after{content:'−'}
 details.box>*:not(summary){margin:0 12px 12px}
 details.box .tablewrap{border:0}
+/* Prijslijst tegen app: vaste regel bovenaan het beoordeelscherm */
+.vgl{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 10px;padding:9px 16px;border-bottom:1px solid var(--ink);background:var(--wit)}
+.vgt{font-size:12px;color:var(--g400)}.vgt b{color:var(--ink);font-weight:500}.vgt i{font-style:normal;margin:0 6px}
 .frsel{display:grid;gap:5px;margin-bottom:10px!important}
 .frsel small{font-size:10.5px;color:var(--g400)}
 .frseg{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--ink)}
@@ -1496,6 +1499,12 @@ async function loadSup(id){
   try{ DR=JSON.parse(ls.get('blom-ck-draft-'+LSV+(me?me.key:'anon')+'-'+SUP.id)||'{}')||{} }catch(e){ DR={} }
   try{ S2C=JSON.parse(ls.get('blom-ck-s2c-'+LSV+(me?me.key:'anon')+'-'+SUP.id)||'{}')||{} }catch(e){ S2C={} }
 }
+/* Prijslijst tegen app: vaste regel bovenaan het beoordeelscherm, uit suppliers.json van de versie.
+   inPrijslijst = artikelen in de complete prijslijst, variants = artikelen ter beoordeling, nietOpgenomen = artikelen uit de prijslijst
+   die niet zijn opgenomen (alleen als het geteld is; nooit zelf uitrekenen, want de app kan ook artikelen hebben die niet in de prijslijst staan).
+   Geen inPrijslijst, dan geen regel. Zichtbaar voor alle rollen, zonder prijzen. */
+function vergelijkHTML(){ const x=SUP; if(!x||x.inPrijslijst==null) return ''; const n=v=>'<b class="num">'+fmt(v)+'</b>';
+  return '<div class="vgl"><span class="eye">Prijslijst tegen app</span><span class="vgt">'+n(x.inPrijslijst)+' in prijslijst<i>·</i>'+n(x.variants||0)+' ter beoordeling'+(x.nietOpgenomen!=null?'<i>·</i>'+n(x.nietOpgenomen)+' niet opgenomen':'')+'</span></div>'; }
 const FOTOBASIS=((window.BLOM_CONFIG&&window.BLOM_CONFIG.url)||'https://vvvsvgtmslsjegbxppjf.supabase.co')+'/storage/v1/object/public/fotos/';
 let FOTOS_VOL=false;
 function chunk(n){ if(loadedChunks[n]) return loadedChunks[n]; if(FOTOS_VOL) return loadedChunks[n]=Promise.resolve(true); const sup=SUP.id, lc=loadedChunks;
@@ -1809,7 +1818,7 @@ function renderHome(){
   const kaart=s=>{
     const isCur=SUP&&s.id===SUP.id; const mine=isCur?counts(D,M):null;
     return `<div class="supcard${s.kruis?' kruis':''}${vKlaar(s)?' vklaar':''}">${s.kruis?'<svg class="x" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="2" y1="2" x2="98" y2="98"/><line x1="98" y1="2" x2="2" y2="98"/></svg>':''}<span style="display:flex;align-items:baseline;flex-wrap:wrap;gap:0 10px"><span class="nm">${esc(s.name)}</span>${s.label?`<span class="suplabel">${esc(s.label)}</span>`:''}${LIVE&&LIVE.has(s.id)?'<span class="suplabel live" title="Staat ook in de live-app">Live</span>':''}${vBinnen(s)?'':`<span title="Momentopname: data geïmporteerd op ${new Date(s.date).toLocaleDateString('nl-NL')}" style="font-size:10px;font-weight:400;color:var(--g400);letter-spacing:.01em">geïmporteerd op ${new Date(s.date).toLocaleDateString('nl-NL',{day:'2-digit',month:'2-digit',year:'numeric'})}</span>`}</span>
-      <span class="mt">${fmt(s.models)} series · ${fmt(s.variants)} artikelen · ${s.inPrijslijst!=null?`<span class="inpl" title="Artikelen in de complete prijslijst van de leverancier">${fmt(s.inPrijslijst)} in prijslijst</span> · `:''}${fmt(s.inAfas||0)} in AFAS · ${esc(s.land||'')} </span>
+      <span class="mt">${fmt(s.models)} series · ${s.inPrijslijst!=null?`<span class="inpl" title="Artikelen in de complete prijslijst van de leverancier">${fmt(s.inPrijslijst)} in prijslijst</span> · `:''}${fmt(s.variants)} ter beoordeling · ${fmt(s.inAfas||0)} in AFAS · ${esc(s.land||'')} </span>
       ${vHtml(s)}${vWie(s).length?'':progHtml(s,isCur,mine)}
       <div class="row2"><button type="button" class="${vNiet(s)?'ghost':'cta'}" data-go="swipe" data-sup="${esc(s.id)}">${vNiet(s)?'Bekijken':'Beoordelen'}</button><button type="button" class="ghost" data-go="res" data-sup="${esc(s.id)}">Resultaten</button></div></div>`};
   // leveranciers met hetzelfde veld 'groep' (bijvoorbeeld Piaval NIEUW: drie prijslijsten) staan samen in één uitklapbaar vak (3 december 2026)
@@ -1874,7 +1883,7 @@ function renderCard(soft){
   $('what').innerHTML='Je beoordeelt de <b>hele serie '+esc(m.fam)+'</b><span class="kh"> · <kbd>Enter</kbd> '+(has?'houden':'opnemen')+' · <kbd>Del</kbd> niet · <kbd>⌫</kbd> vorige · <kbd>← →</kbd> artikel</span>';
   $('noIco').innerHTML=NO(20); $('yesIco').innerHTML=OK(20);
   const keepScroll=$('main').scrollTop, stripEl=sec.querySelector('.strip'), keepStrip=stripEl?stripEl.scrollLeft:0;
-  sec.innerHTML=cardHTML(m);
+  sec.innerHTML=vergelijkHTML()+cardHTML(m);
   bindCard(m);
   if(soft){ $('main').scrollTop=keepScroll; }
   const need=q.slice(0,3);
@@ -2280,7 +2289,7 @@ window.addEventListener('resize',()=>{ const a=k2(); if(a){ klapReset(a); klapSt
 // alles boven de vouw laten passen: de foto krijgt de hoogte die overblijft (tussen 150 en 380 px)
 function fitFotoMeld(box){ const n=box&&box.querySelector('.fmeld'), im=box&&box.querySelector('img'); if(!n||!im) return;
   im.style.height=''; const top=parseFloat(getComputedStyle(im).top)||0, onder=box.getBoundingClientRect().bottom-n.getBoundingClientRect().top+4; im.style.height='calc(100% - '+Math.round(top+onder)+'px)'; }
-function fitFold(fo){ const mh=$('main').clientHeight; fo.style.minHeight=''; const ph=fo.querySelector('.photo');
+function fitFold(fo){ const vk=$('sSwipe').querySelector('.vgl'), mh=$('main').clientHeight-(vk?vk.offsetHeight:0); fo.style.minHeight=''; const ph=fo.querySelector('.photo');
   // seriekaart per soort: de foto krijgt de ruimte die overblijft tot en met de regel onder de foto (190 tot 440 px)
   const sb=fo.classList.contains('ssoort')&&fo.querySelector('.s1foto'), cap=sb&&fo.querySelector('.smods');
   if(sb&&cap){ sb.style.minHeight='0px'; sb.style.height='0px'; const mn=$('main'), rest=cap.getBoundingClientRect().bottom-mn.getBoundingClientRect().top+mn.scrollTop; const hk=fo.querySelector('.sokop'); if(hk) fo.style.setProperty('--kh',hk.offsetHeight+'px'); const mn0=window.innerWidth>=700?240:200; sb.style.height=Math.max(mn0,Math.min(440,mh-rest-4))+'px'; fitFotoMeld(sb); return; }
