@@ -1737,6 +1737,11 @@ const OPEN_GROEP=new Set();
    Uit Supabase (leverancier_overzicht): binnen = eerste plaatsing van collectie/<lev>.json in de opslag,
    verdeling = wie beoordeelt (jan, johan, beide; in te stellen door een beheerder op het tabblad Verdeling),
    status = per beoordelaar afgerond en aantal series gehad (uit de keuzes). ik = jan of johan als je dat bent. */
+/* Label Nieuw vervalt automatisch na een week (wens gebruiker 15-12-2026): alleen tonen als labelSinds (JJJJ-MM-DD)
+   in suppliers.json staat en hooguit 7 dagen geleden is. Andere labels blijven gewoon staan. */
+function supLabel(s){ const l=s&&s.label; if(!l) return ''; if(String(l).trim().toLowerCase()!=='nieuw') return l;
+  const d=s.labelSinds?new Date(s.labelSinds+'T00:00:00'):null; if(!d||isNaN(d)) return '';
+  return (Date.now()-d.getTime())<=7*864e5?l:''; }
 let OVZ=null, VFILT=null;
 /* alleen in test: welke leveranciers ook in de live-app staan (suppliers.json van live, zonder verborgen) (Sietze 9 december 2026) */
 let LIVE=null;
@@ -1798,7 +1803,7 @@ function renderVerd(){
   const sec=$('sVerd');
   if(!OVZ){ sec.innerHTML='<h1>Verdeling</h1><p class="note">Het overzicht kon niet worden geladen. Herlaad de pagina.</p>'; return; }
   const opt=v=>[['','Nog niet verdeeld'],['jan','Jan'],['johan','Johan'],['beide','Jan en Johan']].map(([k,t])=>'<option value="'+k+'"'+((v||'')===k?' selected':'')+'>'+t+'</option>').join('');
-  const nm=s=>esc(s.name)+(s.label?' '+esc(s.label):'');
+  const nm=s=>esc(s.name)+(supLabel(s)?' '+esc(supLabel(s)):'');
   const st=(s,p)=>!vWie(s).includes(p)?'<span class="note">n.v.t.</span>':vSt(s,p)==='af'?'<span class="vtag af">'+vDat(OVZ.status[s.id][p].af)+'</span>':vSt(s,p)==='bz'?'<span class="vtag bz">Bezig</span>':'<span class="vtag nb">Open</span>';
   const tb=s=>vBinnen(s)?new Date(vBinnen(s)).getTime():Infinity;
   const l=SUPS.filter(x=>!x.kruis).slice().sort((a,b)=>tb(a)-tb(b));
@@ -1818,7 +1823,7 @@ function renderHome(){
   if(me) SUPS.forEach(x=>{ if(!(SUP&&x.id===SUP.id)&&!PROG[x.id]) progOther(x); });
   const kaart=s=>{
     const isCur=SUP&&s.id===SUP.id; const mine=isCur?counts(D,M):null;
-    return `<div class="supcard${s.kruis?' kruis':''}${vKlaar(s)?' vklaar':''}">${s.kruis?'<svg class="x" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="2" y1="2" x2="98" y2="98"/><line x1="98" y1="2" x2="2" y2="98"/></svg>':''}<span style="display:flex;align-items:baseline;flex-wrap:wrap;gap:0 10px"><span class="nm">${esc(s.name)}</span>${s.label?`<span class="suplabel">${esc(s.label)}</span>`:''}${LIVE&&LIVE.has(s.id)?'<span class="suplabel live" title="Staat ook in de live-app">Live</span>':''}${vBinnen(s)?'':`<span title="Momentopname: data geïmporteerd op ${new Date(s.date).toLocaleDateString('nl-NL')}" style="font-size:10px;font-weight:400;color:var(--g400);letter-spacing:.01em">geïmporteerd op ${new Date(s.date).toLocaleDateString('nl-NL',{day:'2-digit',month:'2-digit',year:'numeric'})}</span>`}</span>
+    return `<div class="supcard${s.kruis?' kruis':''}${vKlaar(s)?' vklaar':''}">${s.kruis?'<svg class="x" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="2" y1="2" x2="98" y2="98"/><line x1="98" y1="2" x2="2" y2="98"/></svg>':''}<span style="display:flex;align-items:baseline;flex-wrap:wrap;gap:0 10px"><span class="nm">${esc(s.name)}</span>${supLabel(s)?`<span class="suplabel">${esc(supLabel(s))}</span>`:''}${LIVE&&LIVE.has(s.id)?'<span class="suplabel live" title="Staat ook in de live-app">Live</span>':''}${vBinnen(s)?'':`<span title="Momentopname: data geïmporteerd op ${new Date(s.date).toLocaleDateString('nl-NL')}" style="font-size:10px;font-weight:400;color:var(--g400);letter-spacing:.01em">geïmporteerd op ${new Date(s.date).toLocaleDateString('nl-NL',{day:'2-digit',month:'2-digit',year:'numeric'})}</span>`}</span>
       <span class="mt">${fmt(s.models)} series · ${s.inPrijslijst!=null?`<span class="inpl" title="Artikelen in de complete prijslijst van de leverancier">${fmt(s.inPrijslijst)} in prijslijst</span> · `:''}${fmt(s.variants)} ter beoordeling · ${fmt(s.inAfas||0)} in AFAS · ${esc(s.land||'')} </span>
       ${vHtml(s)}${vWie(s).length?'':progHtml(s,isCur,mine)}
       <div class="row2"><button type="button" class="${vNiet(s)?'ghost':'cta'}" data-go="swipe" data-sup="${esc(s.id)}">${vNiet(s)?'Bekijken':'Beoordelen'}</button><button type="button" class="ghost" data-go="res" data-sup="${esc(s.id)}">Resultaten</button></div></div>`};
