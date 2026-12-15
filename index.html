@@ -693,6 +693,12 @@ select,input[type=text]{font:inherit;font-weight:400;padding:10px 12px;border:1p
 .modal input{width:100%;font-size:17px}
 .modal ol{margin:0;padding-left:18px;display:grid;gap:6px;font-size:13.5px}
 /* Hoe werkt het?: genummerde stappen met een voorbeeld van het echte scherm eronder; Sluiten staat vast onderin het venster */
+#nieuwModal .box{max-height:calc(100dvh - 32px);max-width:480px;padding:0;gap:0;display:flex;flex-direction:column;overflow:hidden}
+#nieuwModal .hlpb{flex:1 1 auto;min-height:0;overflow:auto;padding:22px 20px 18px;display:grid;gap:12px;align-content:start}
+#nieuwModal .hlpf{flex:none;border-top:1px solid var(--n300);background:#fff;padding:10px 20px calc(12px + env(safe-area-inset-bottom,0px));display:grid;gap:6px}
+#nieuwModal .hlpf .cta{width:100%}
+#nieuwModal .hlpf p{margin:0;font-size:11.5px;color:var(--g400);text-align:center}
+body:not(.metverd) #nieuwModal .alleenbeheer{display:none}
 #helpModal .box{max-height:calc(100dvh - 32px);max-width:480px;padding:0;gap:0;display:flex;flex-direction:column;overflow:hidden}
 #helpModal .hlpb{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;padding:22px 20px 18px;display:grid;gap:12px;align-content:start}
 #helpModal .hlpf{flex:none;border-top:1px solid var(--n300);background:#fff;padding:10px 20px calc(12px + env(safe-area-inset-bottom,0px));display:grid;gap:6px}
@@ -1332,6 +1338,7 @@ body.swv #what{display:none}
     <button class="item" type="button" id="mUsers" hidden>Gebruikers</button>
     <button class="item" type="button" id="mReset" hidden>Mijn keuzes wissen</button>
     <button class="item" type="button" id="mHelp">Hoe werkt het?</button>
+    <button class="item" type="button" id="mNieuw">Wat is er nieuw?</button>
     <p class="note" id="mInfo"></p>
   </div>
 </div>
@@ -1374,6 +1381,23 @@ body.swv #what{display:none}
       <button class="cta" type="submit">Toevoegen</button>
       <p class="note gmsg" id="gMsg"></p>
     </form>
+  </div>
+</div>
+
+<div class="modal" id="nieuwModal" hidden>
+  <div class="box" role="dialog" aria-modal="true" aria-labelledby="nieuwT">
+    <div class="hlpb">
+      <h2 id="nieuwT">Wat is er nieuw?</h2>
+      <p class="note">Bijgewerkt op 15 december 2026.</p>
+      <ol class="uitleg">
+        <li><b>Prijslijst tegen app.</b> Op de leverancierskaart staat hoeveel artikelen er in de complete prijslijst van de leverancier staan. Bovenaan het beoordeelscherm zie je in één regel: in prijslijst, ter beoordeling en niet opgenomen.</li>
+        <li><b>Verdeling.</b> Per leverancier staat wie beoordeelt: Jan, Johan of beide. Op de startpagina zie je wanneer een leverancier binnenkwam en wie al klaar is. Met <b>Open voor mij</b> zie je alleen wat jij nog moet doen.<span class="alleenbeheer"> Beheerders delen in op het tabblad <b>Verdeling</b>.</span></li>
+        <li><b>Blom-naam bij de foto.</b> De naam uit AFAS staat groot onder de foto en op de tegels, met de leverancier en het artikel eronder.</li>
+        <li><b>Label Nieuw.</b> Een leverancier die net in de app staat, krijgt het label Nieuw. Na een week verdwijnt het vanzelf.</li>
+        <li><b>Prijzen.</b> Bij JMS staan de toeslagen voor gelakt en goud in aparte kolommen. Bij Artinox wissel je met een knop op de foto tussen zonder en met kap.</li>
+      </ol>
+    </div>
+    <div class="hlpf"><button class="cta" type="button" id="nieuwClose">Sluiten</button><p>Dit venster terugzien kan via het menu: Wat is er nieuw?</p></div>
   </div>
 </div>
 
@@ -3502,6 +3526,13 @@ $('menu').querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{ $('menu').hid
 $('mName').hidden=true;   // de naam komt van het inlogaccount
 $('mHelp').onclick=()=>{ $('menu').hidden=true; $('helpModal').hidden=false; $('helpBody').scrollTop=0; renderUitleg(); };
 const sluitUitleg=()=>{ $('helpModal').hidden=true; };
+/* Wat is er nieuw (15-12-2026): één keer per browser tonen; daarna via het menu. Nieuwe versie = nieuwe sleutel. */
+const NIEUWS_SLEUTEL='blom-ck-nieuws-2026-12-15';
+const toonNieuw=()=>{ $('menu').hidden=true; $('nieuwModal').hidden=false; };
+const sluitNieuw=()=>{ $('nieuwModal').hidden=true; try{ ls.set(NIEUWS_SLEUTEL,'1'); }catch(e){} };
+$('mNieuw').onclick=toonNieuw; $('nieuwClose').onclick=sluitNieuw;
+$('nieuwModal').addEventListener('click',e=>{ if(e.target===$('nieuwModal')) sluitNieuw(); });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&!$('nieuwModal').hidden) sluitNieuw(); });
 $('helpClose').onclick=sluitUitleg;
 $('helpModal').addEventListener('click',e=>{ if(e.target===$('helpModal')) sluitUitleg(); });
 // zolang de uitleg open is: Esc sluit, de sneltoetsen van stap 1 en 2 doen niets (pijlen en spatie scrollen de uitleg)
@@ -3709,6 +3740,7 @@ window.__blomBoot=async function boot(){
   show('home');
   initDb();
   if(!me) askName();
+  else { let gezien=null; try{ gezien=ls.get(NIEUWS_SLEUTEL); }catch(e){} if(!gezien) toonNieuw(); }
   window.addEventListener('resize',()=>{ const fo=$('sSwipe').querySelector('.fold'); if(fo) fo.style.minHeight=$('main').clientHeight+'px'; });
 };
 })();
