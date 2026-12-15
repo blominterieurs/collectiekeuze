@@ -1502,9 +1502,10 @@ async function loadSup(id){
 /* Prijslijst tegen app: vaste regel bovenaan het beoordeelscherm, uit suppliers.json van de versie.
    inPrijslijst = artikelen in de complete prijslijst, variants = artikelen ter beoordeling, nietOpgenomen = artikelen uit de prijslijst
    die niet zijn opgenomen (alleen als het geteld is; nooit zelf uitrekenen, want de app kan ook artikelen hebben die niet in de prijslijst staan).
-   Geen inPrijslijst, dan geen regel. Zichtbaar voor alle rollen, zonder prijzen. */
-function vergelijkHTML(){ const x=SUP; if(!x||x.inPrijslijst==null) return ''; const n=v=>'<b class="num">'+fmt(v)+'</b>';
-  return '<div class="vgl"><span class="eye">Prijslijst tegen app</span><span class="vgt">'+n(x.inPrijslijst)+' in prijslijst<i>·</i>'+n(x.variants||0)+' ter beoordeling'+(x.nietOpgenomen!=null?'<i>·</i>'+n(x.nietOpgenomen)+' niet opgenomen':'')+'</span></div>'; }
+   Alleen een regel als inPrijslijst en nietOpgenomen allebei geteld zijn. Leveranciers die al live staan krijgen geen nietOpgenomen
+   en dus geen regel (keuze gebruiker 15-12-2026). Zichtbaar voor alle rollen, zonder prijzen. */
+function vergelijkHTML(){ const x=SUP; if(!x||x.inPrijslijst==null||x.nietOpgenomen==null) return ''; const n=v=>'<b class="num">'+fmt(v)+'</b>';
+  return '<div class="vgl"><span class="eye">Prijslijst tegen app</span><span class="vgt">'+n(x.inPrijslijst)+' in prijslijst<i>·</i>'+n(x.variants||0)+' ter beoordeling<i>·</i>'+n(x.nietOpgenomen)+' niet opgenomen</span></div>'; }
 const FOTOBASIS=((window.BLOM_CONFIG&&window.BLOM_CONFIG.url)||'https://vvvsvgtmslsjegbxppjf.supabase.co')+'/storage/v1/object/public/fotos/';
 let FOTOS_VOL=false;
 function chunk(n){ if(loadedChunks[n]) return loadedChunks[n]; if(FOTOS_VOL) return loadedChunks[n]=Promise.resolve(true); const sup=SUP.id, lc=loadedChunks;
