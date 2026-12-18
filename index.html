@@ -1897,9 +1897,9 @@ function renderCard(soft){
 }
 // modelnaam binnen de serie leesbaar maken: serienaam weg, rest met hoofdletter (BUTTERFLY ARM 24 -> Arm 24)
 // product zonder foto: groot kruis, uitleg en een knop om verder te gaan (data-act="next" = volgend product)
-const NOFOTO='<div class="nofoto"><svg class="x" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="6" y1="6" x2="94" y2="94"/><line x1="94" y1="6" x2="6" y2="94"/></svg><b>Collectioneren van dit product is uitgesteld: we hebben nog geen foto van dit product</b><button type="button" data-act="next">Verder</button></div>';
+const NOFOTO='<div class="nofoto"><svg class="x" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="6" y1="6" x2="94" y2="94"/><line x1="94" y1="6" x2="6" y2="94"/></svg><b>Collectioneren van dit product is uitgesteld: er staat nog geen foto van dit product op de beeldbank</b><button type="button" data-act="next">Verder</button></div>';
 // zelfde melding zonder knop, voor plekken met een eigen navigatie (deck, productkaart)
-const NOFOTO_K='<div class="nofoto"><svg class="x" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="6" y1="6" x2="94" y2="94"/><line x1="94" y1="6" x2="6" y2="94"/></svg><b>Collectioneren van dit product is uitgesteld: we hebben nog geen foto van dit product</b></div>';
+const NOFOTO_K='<div class="nofoto"><svg class="x" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="6" y1="6" x2="94" y2="94"/><line x1="94" y1="6" x2="6" y2="94"/></svg><b>Collectioneren van dit product is uitgesteld: er staat nog geen foto van dit product op de beeldbank</b></div>';
 // heeft dit artikel een bruikbare foto? Een foto van een ander producttype (bijvoorbeeld een barkruk bij een stoel) telt niet
 // het bron-artikel wordt in de hele leverancier gezocht, niet alleen in de eigen serie
 let TYPEN=null, TYPEN_M=null;
