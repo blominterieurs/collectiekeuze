@@ -1922,9 +1922,11 @@ function renderCard(soft){
 }
 // modelnaam binnen de serie leesbaar maken: serienaam weg, rest met hoofdletter (BUTTERFLY ARM 24 -> Arm 24)
 // product zonder foto: groot kruis, uitleg en een knop om verder te gaan (data-act="next" = volgend product)
-const NOFOTO='<div class="nofoto"><svg class="x" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="6" y1="6" x2="94" y2="94"/><line x1="94" y1="6" x2="6" y2="94"/></svg><b>Collectioneren van dit product is uitgesteld: er staat nog geen foto van dit product op de beeldbank</b><button type="button" data-act="next">Verder</button></div>';
+// tekst bij een product zonder foto: bij een leverancier die op basis van de beeldbank wordt gecollectioneerd (planning, veld collectioneren in suppliers.json) gaat het om de beeldbank
+const nofotoTekst=()=>'Collectioneren van dit product is uitgesteld: '+(SUP&&SUP.collectioneren==='beeldbank'?'er staat nog geen foto van dit product op de beeldbank':'we hebben nog geen foto van dit product');
+const NOFOTO=()=>'<div class="nofoto"><svg class="x" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="6" y1="6" x2="94" y2="94"/><line x1="94" y1="6" x2="6" y2="94"/></svg><b>'+nofotoTekst()+'</b><button type="button" data-act="next">Verder</button></div>';
 // zelfde melding zonder knop, voor plekken met een eigen navigatie (deck, productkaart)
-const NOFOTO_K='<div class="nofoto"><svg class="x" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="6" y1="6" x2="94" y2="94"/><line x1="94" y1="6" x2="6" y2="94"/></svg><b>Collectioneren van dit product is uitgesteld: er staat nog geen foto van dit product op de beeldbank</b></div>';
+const NOFOTO_K=()=>'<div class="nofoto"><svg class="x" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="6" y1="6" x2="94" y2="94"/><line x1="94" y1="6" x2="6" y2="94"/></svg><b>'+nofotoTekst()+'</b></div>';
 // heeft dit artikel een bruikbare foto? Een foto van een ander producttype (bijvoorbeeld een barkruk bij een stoel) telt niet
 // het bron-artikel wordt in de hele leverancier gezocht, niet alleen in de eigen serie
 let TYPEN=null, TYPEN_M=null;
@@ -2046,7 +2048,7 @@ function cardSoortHTML(m){
   const ht=T.find(t=>t.ids.includes(g.hoofd.id))||T[0], rh=modelPrijs(m,tegelArt(m,ht)||g.hoofd);
   const dots=s2=>'<span class="s2d">'+LABELS.map(([n,c],i)=>s2.lab[i]===1?'<i style="--lc:'+c+'" title="'+esc(n)+'"></i>':'').join('')+'</span>';
   const foto='<div class="s1k"><div class="s1foto'+((frAlle||(frDeel&&frT(ct)))?' fr':'')+(fm.html?' fm':'')+(zs.length>1?' zij':'')+'" id="sfoto">'
-      +(!fotoVan(m,pv)?NOFOTO_K:src?'<img src="'+src+'" alt="'+esc(m.fam+' '+art.code)+'" draggable="false">':'<span class="wait">foto laden…</span>')
+      +(!fotoVan(m,pv)?NOFOTO_K():src?'<img src="'+src+'" alt="'+esc(m.fam+' '+art.code)+'" draggable="false">':'<span class="wait">foto laden…</span>')
       +((frAlle||(frDeel&&frT(ct)))?'<span class="frb">'+FLAM+'Brandvertragend</span>':'')
       +kapKnop(m)
       +(src?'<button type="button" class="dzoom" data-szoom="'+m.v.indexOf(pv)+'" aria-label="Foto vergroten" title="Foto vergroten">'+ZOOMICO+'</button>':'')
@@ -2086,7 +2088,7 @@ function cardModelHTML(m){
   // onder de foto: model en uitvoering, de code (met de zijde van de foto) en de stand nu in AFAS met de labels
   const tm=m.v[ST[sp].vi], tl=gm.tl[tm.id]||v.code, td=gm.td[tm.id]||'';
   const foto='<div class="mfoto smfoto">'+tabs+frLabel([v])
-    +'<div class="dimg mimgbox" id="sfoto">'+(!fotoVan(m,pv)?NOFOTO_K:src?'<img src="'+src+'" alt="'+esc(m.fam+' '+v.code)+'" draggable="false">':'<span class="wait">foto laden…</span>')
+    +'<div class="dimg mimgbox" id="sfoto">'+(!fotoVan(m,pv)?NOFOTO_K():src?'<img src="'+src+'" alt="'+esc(m.fam+' '+v.code)+'" draggable="false">':'<span class="wait">foto laden…</span>')
     +(ST.length>1?'<button type="button" class="mar l" data-snav="-1" aria-label="Vorige uitvoering">‹</button><button type="button" class="mar r" data-snav="1" aria-label="Volgende uitvoering">›</button>':'')
     +kapKnop(m)+(src?'<button type="button" class="dzoom" data-szoom="'+m.v.indexOf(pv)+'" aria-label="Foto vergroten" title="Foto vergroten">'+ZOOMICO+'</button>':'')+'</div>'+fm.html
     +'<div class="scap"><div class="sct"><b>'+esc(gm.naam)+' · '+esc(tl)+'</b>'+(ST.length>1?'<span class="num">'+(sp+1)+'/'+ST.length+'</span>':'')+'</div>'
@@ -2125,7 +2127,7 @@ function cardHTML(m){
   const shown=x=>x===k?curVi:m.p[x].idx[0];
   const FP=finPrices(m,k);
   const typeChips=G.length>1?'<div class="types">'+G.map((x,n)=>'<button type="button" class="'+(x===g?'on':'')+'" data-type="'+n+'">'+esc(x.t)+' <span>'+x.pk.length+'</span></button>').join('')+'</div>':'';
-  const slides=g.pk.map(x=>m.v[shown(x)]).map(x=>'<div class="slide">'+(!fotoVan(m,x)?NOFOTO:img(x.img)?'<img src="'+(x===v?sideImg(x):img(x.img))+'" alt="'+esc(m.fam+' '+x.code)+'">':'<span class="wait">foto laden…</span>')+'</div>').join('');
+  const slides=g.pk.map(x=>m.v[shown(x)]).map(x=>'<div class="slide">'+(!fotoVan(m,x)?NOFOTO():img(x.img)?'<img src="'+(x===v?sideImg(x):img(x.img))+'" alt="'+esc(m.fam+' '+x.code)+'">':'<span class="wait">foto laden…</span>')+'</div>').join('');
   const lab=fotoDisc(m,v);
   const qtxt=!fotoVan(m,v)?'':v.imgq==='exact'?'Foto: '+esc(v.code):v.imgq==='base'?'Foto: basisuitvoering, hout/afwerking kan afwijken':v.imgq==='fin'?'Foto: zelfde product, frame/afwerking wijkt af':v.imgq==='bekl'?'Foto: zelfde model, bekleding wijkt af':v.imgq==='web'?'Foto: van internet ('+fmt(v.conf||0)+'% zeker)':'Foto: ander artikel uit de serie';
   const thumbs=g.pk.map((x,j)=>{const a=m.v[shown(x)], n=pIn(m,x); return '<button type="button" class="vbtn'+(x===k?' on':'')+'" data-pk="'+x+'" aria-pressed="'+(x===k)+'" title="'+esc(m.p[x].l)+(n?' · in AFAS':' · niet in AFAS')+'"><i class="adot" aria-hidden="true">'+(n?OK(12):NO(12))+'</i>'+(fotoVan(m,a)&&img(a.img)?'<img src="'+img(a.img)+'" alt="">':'<span class="ni"></span>')+'<span>'+(j+1)+'</span></button>'}).join('');
@@ -2818,7 +2820,7 @@ function modelCard(k0,top){
   const pv=tegelFoto(m,modelTegel(mu,cur.id),cur), fm=fotoMelding(m,cur,pv);
   const {zs,z}=modelZij(mu,pv), src=!fotoVan(m,pv)?null:z?img(pv.zijden[z].img):img(pv.img), pos=zs.indexOf(z);
   const foto='<div class="mfoto"><div class="mtabs">'+zs.map(s=>'<button type="button"'+att+'class="'+(s===z?'on':'')+'" data-mz="'+s+'" aria-pressed="'+(s===z)+'">'+ZK[s]+'</button>').join('')+'</div>'+frLabel(vs)
-    +'<div class="dimg mimgbox" data-mswipe="1">'+(!fotoVan(m,pv)?NOFOTO_K:src?'<img src="'+src+'" alt="'+esc(mu.naam+' '+cur.code)+'" draggable="false">':'<span class="wait">foto laden…</span>')
+    +'<div class="dimg mimgbox" data-mswipe="1">'+(!fotoVan(m,pv)?NOFOTO_K():src?'<img src="'+src+'" alt="'+esc(mu.naam+' '+cur.code)+'" draggable="false">':'<span class="wait">foto laden…</span>')
     +(top&&zs.length>1?'<button type="button" class="mar l" data-mzn="-1" aria-label="Vorige zijde">‹</button><button type="button" class="mar r" data-mzn="1" aria-label="Volgende zijde">›</button>':'')
     +(top&&src?'<button type="button" class="dzoom" data-dzoom="'+k0+'" aria-label="Foto vergroten" title="Foto vergroten (Z)">'+ZOOMICO+'</button>':'')+'</div>'+fm.html
     +'<div class="mfoot"><span><b>'+esc(fm.code)+'</b>'+(z?' · '+ZK[z]:'')+'</span>'+(zs.length>1?'<span class="mdots">'+zs.map(s=>'<i class="'+(s===z?'on':'')+'"></i>').join('')+'<em>'+(pos+1)+'/'+zs.length+'</em></span>':'')+'</div></div>';
@@ -2871,7 +2873,7 @@ function deckCard(k,top){
       return x?esc(x.blom):nv?'<span title="'+esc(nv.w||'')+'">'+esc(nv.n)+'</span> <span class="vst dnv">Voorstel</span>':esc(shortTitle(m,k)); })();
   return '<div class="dcard '+(top?'top'+(d.enter?' enter':''):'under')+'"'+(top?' id="dcard"':'')+'>'
     +(top?'<span class="dst yes" id="sYes">'+(has?'HOUDEN':'OPNEMEN')+'</span><span class="dst no" id="sNo">NIET</span><span class="dst up" id="sUp">MEER INFO</span>':'')
-    +'<div class="dimg">'+frLabel(p.idx.map(i=>m.v[i]).filter(v=>!d.ex[v.id]).concat(p.idx.every(i=>d.ex[m.v[i].id])?p.idx.map(i=>m.v[i]):[]))+(!fotoVan(m,a)?NOFOTO_K:img(a.img)?'<img src="'+img(a.img)+'" alt="'+esc(m.fam+' '+plabel(m,k))+'" draggable="false">'+(top?'<button type="button" class="dzoom" data-dzoom="'+k+'" aria-label="Foto vergroten" title="Foto vergroten (Z)">'+ZOOMICO+'</button>':''):'<span class="wait">foto laden…</span>')+'</div>'
+    +'<div class="dimg">'+frLabel(p.idx.map(i=>m.v[i]).filter(v=>!d.ex[v.id]).concat(p.idx.every(i=>d.ex[m.v[i].id])?p.idx.map(i=>m.v[i]):[]))+(!fotoVan(m,a)?NOFOTO_K():img(a.img)?'<img src="'+img(a.img)+'" alt="'+esc(m.fam+' '+plabel(m,k))+'" draggable="false">'+(top?'<button type="button" class="dzoom" data-dzoom="'+k+'" aria-label="Foto vergroten" title="Foto vergroten (Z)">'+ZOOMICO+'</button>':''):'<span class="wait">foto laden…</span>')+'</div>'
     +'<div class="dmeta">'
     +'<div class="dtype">'+esc(p.t||'Artikel')+'</div><div class="dname">'+naam+'</div>'
     +'<div class="dline2"><span class="dline">'+esc(SUP.short||SUP.name)+' · '+[...new Set(p.idx.map(i=>m.v[i].code))].map(esc).join(' · ')+'</span>'
@@ -3343,7 +3345,7 @@ function renderS2(alleenHtml){ if(!S2) return; if(!S2.uz) S2.uz=[]; const {m,b,g
   const spec=belowHTML(m,art,'',{zonderOmschrijving:true,alleenSpec:true}).replace('<details class="box">','<details class="box s2spec"'+(S2.spec?' open':'')+'>');
   const H='<div class="s2h0"><button type="button" class="s2back" id="s2Back" aria-label="Terug naar stap 1">‹</button><b>'+esc(m.fam)+' <span>'+esc(soortNaam(b))+'</span></b>'+(S.length>1?'<span class="s2n">soort '+(si+1)+' van '+S.length+'</span>':'')+'</div>'
     +'<div class="s2b" id="s2b">'
-      +'<div class="s1k"><div class="s2foto'+((frAlle||(frDeel&&frT(ct)))?' fr':'')+(fm.html?' fm':'')+'" id="s2foto">'+(!fotoVan(m,pv)?NOFOTO_K:src?'<img src="'+src+'" alt="'+esc(m.fam+' '+art.code)+'" draggable="false">':'<span class="wait">foto laden…</span>')+kapKnop(m)
+      +'<div class="s1k"><div class="s2foto'+((frAlle||(frDeel&&frT(ct)))?' fr':'')+(fm.html?' fm':'')+'" id="s2foto">'+(!fotoVan(m,pv)?NOFOTO_K():src?'<img src="'+src+'" alt="'+esc(m.fam+' '+art.code)+'" draggable="false">':'<span class="wait">foto laden…</span>')+kapKnop(m)
         +((frAlle||(frDeel&&frT(ct)))?'<span class="frb">'+FLAM+'Brandvertragend</span>':'')
         +(T.length>1?'<button type="button" class="mar l" data-s2n="-1" aria-label="Vorige uitvoering">‹</button><button type="button" class="mar r" data-s2n="1" aria-label="Volgende uitvoering">›</button>':'')+fm.html+'</div>'
       +'<div class="s2cap">'+capKop(art,g.tl[ct.main]||'',z,st)
