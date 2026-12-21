@@ -2698,6 +2698,7 @@ function modelLabels(m,vs){ const E=vs.map(v=>modelEig(m,v)), H=E[0], h=H.v;
   return {lab, dim, type:types.join(' / ')||'Artikel', naam:m.fam+' '+types.map(t=>t.toLowerCase()).join(' / ')+(gem.length?' '+gem.join(', '):'')}; }
 // modellen van een serie (één per soort: stoel, fauteuil, bank …) over een lijst productsleutels, op basis van de taxonomie;
 // de uitvoeringen staan op oplopende netto inkoop, het hoofdartikel is de goedkoopste
+// eerst de artikelen op de beeldbank (AFAS 'In online collectie'), dan de rest: het hoofdartikel is de goedkoopste op de beeldbank (besluit gebruiker 21 december 2026)
 // Afwerkingen (beuken, walnoot, eiken …) zijn geen aparte uitvoering: artikelen die alleen in afwerking verschillen vormen één tegel.
 // Kies je die tegel, dan gaan alle afwerkingen mee. Per tegel: main (het goedkoopste artikel), ids (alle artikelen) en ook (de overige afwerkingen).
 // Samenvoegen alleen als het hetzelfde product is (zelfde p) of als de codes alleen in de houtletter verschillen (122-11/1 en 122-11/1R)
@@ -2713,7 +2714,7 @@ function modelTegels(m,vs){
   return tiles; }
 function modelGroepen(m,ks){ const per={}; ks.forEach(k=>{ const b=m.p[k].t||''; (per[b]=per[b]||[]).push(k); });
   const ink=v=>{ const r=modelPrijs(m,v); return r&&r[3]!=null?r[3]:Infinity; }, codeCmp=(a,b)=>String(a).localeCompare(String(b),'nl',{numeric:true});
-  return Object.entries(per).map(([b,ks2])=>{ const vs=ks2.flatMap(k=>m.p[k].idx.map(i=>m.v[i])).sort((x,y)=>(ink(x)-ink(y))||codeCmp(x.code,y.code));
+  return Object.entries(per).map(([b,ks2])=>{ const bb=v=>v.online?0:1, vs=ks2.flatMap(k=>m.p[k].idx.map(i=>m.v[i])).sort((x,y)=>(bb(x)-bb(y))||(ink(x)-ink(y))||codeCmp(x.code,y.code));
     const tiles=modelTegels(m,vs), ml=modelLabels(m,tiles.map(t=>mvOf(m,t.main)));
     return {basis:b, ks:ks2, vs, hoofd:vs[0], tiles, naam:ml.naam, type:ml.type, tl:ml.lab, td:ml.dim}; }); }
 const alleModellen=m=>modelGroepen(m,groups(m).flatMap(g=>g.pk));
@@ -2851,7 +2852,7 @@ function modelCard(k0,top){
     +(top?'<span class="dst yes" id="sYes">'+(anyIn(m)?'HOUDEN':'OPNEMEN')+'</span><span class="dst no" id="sNo">NIET</span><span class="dst up" id="sUp" hidden></span>':'')
     +foto
     +'<div class="dmeta"><div class="dtype">'+esc(mu.type)+' · serie '+esc(m.fam)+'</div><div class="dname">'+esc(mu.naam)+'</div>'
-    +'<div class="dline">Hoofdartikel '+esc(h.code)+(PRIJS()?' (goedkoopste)':'')+' · '+T.length+' uitvoeringen'+(vs.length>T.length?' · '+vs.length+' artikelen':'')+(PRIJS()?' · meerprijzen op inkoop':'')+'</div>'
+    +'<div class="dline">Hoofdartikel '+esc(h.code)+(PRIJS()?(h.online&&vs.some(v=>!v.online)?' (goedkoopste op de beeldbank)':' (goedkoopste)'):'')+' · '+T.length+' uitvoeringen'+(vs.length>T.length?' · '+vs.length+' artikelen':'')+(PRIJS()?' · meerprijzen op inkoop':'')+'</div>'
     +'<div class="mlh"><span class="eye">Uitvoeringen</span><span>'+nSel+' van '+T.length+' gekozen</span></div><div class="mtiles">'+tiles+'</div>'
     +'<p class="mcap">Vink de uitvoeringen aan die je wilt houden. Tik op een tegel om die uitvoering op de foto te zien.</p>'+price+'</div>'+vis+'</div>';
 }
