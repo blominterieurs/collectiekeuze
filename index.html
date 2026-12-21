@@ -2763,6 +2763,8 @@ function alleenMaat(m,g){ const zonder=t=>{ const a=tegelArt(m,t)||mvOf(m,t.main
   const namen=new Set(g.tiles.map(zonder)); return namen.size===1; }
 function fotoMelding(m,cur,pv){ const geen={html:'',code:cur.code}; if(!pv||!fotoVan(m,pv)) return geen;
   const hf=String(pv.hf||''); if(!hf) return geen;
+  // eigen melding uit Supabase: herkomst_foto 'Melding: <tekst>' toont die tekst letterlijk, bijvoorbeeld bij een kussen op een foto van de stoel (gebruiker, 21 december 2026)
+  const em=hf.match(/^Melding:\s*(.+?)\s*$/); if(em) return {code:cur.code, html:'<div class="fmeld" role="note">'+FMELD_ICO+'<span><b>Let op:</b> '+esc(em[1])+'</span></div>'};
   const T=alleModellen(m).flatMap(g=>g.tiles.map(t=>({g,t}))), tv=a=>a?T.find(e=>e.t.ids.includes(a.id)):null, tc=tv(cur), g=tc&&tc.g;
   const meld=t=>({code:cur.code, html:'<div class="fmeld" role="note">'+FMELD_ICO+'<span><b>Let op:</b> '+t+'</span></div>'});
   const kortVan=x=>{ if(x.kort) return x.kort; const e=tv(x); return e?(e.g.tl[e.t.main]||x.code):x.code; };
