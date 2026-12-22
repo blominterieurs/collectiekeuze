@@ -3660,7 +3660,8 @@ function ovBlok(m,ps){ const U0=ovUitkomst(m,ps); if(!U0) return ''; const gelij
   // hele productsoort dezelfde uitkomst: alleen de soort noemen; anders per keuze
   const nm={}; soortenVan(m).forEach(b=>{ const vs=m.v.filter(v=>soortVan(m,v)===b); ovGroepen(b,vs).forEach((n,i)=>{ nm[vs[i].id]=n; }); });
   U0.forEach(x=>{ (gelijk[x.soort]=gelijk[x.soort]||new Set()).add(x.uit); }); const U=U0.map(x=>({...x,soort:gelijk[x.soort].size>1?x.soort+' '+mooi(nm[x.v.id]).toLowerCase():x.soort}));
-  const S=[...new Set(U.map(x=>x.soort))], van=b=>U.filter(x=>x.soort===b), ja=S.filter(b=>van(b).some(x=>x.uit==='ja')), nee=S.filter(b=>van(b).every(x=>x.uit==='nee'));
+  const nr={}, vol=[...new Set(U0.map(x=>x.soort))]; U.forEach((x,i)=>{ if(!nr[x.soort]) nr[x.soort]=[vol.indexOf(U0[i].soort),ovMaatNr(mooi(nm[x.v.id]))??99]; });   // per productsoort, zitmaten op volgorde
+  const S=[...new Set(U.map(x=>x.soort))].sort((a,b)=>nr[a][0]-nr[b][0]||nr[a][1]-nr[b][1]), van=b=>U.filter(x=>x.soort===b), ja=S.filter(b=>van(b).some(x=>x.uit==='ja')), nee=S.filter(b=>van(b).every(x=>x.uit==='nee'));
   const versch=S.filter(b=>van(b).some(x=>x.st.includes('ja')&&x.st.includes('nee')));
   return '<div class="movr">'+(ja.length?'<span><i>✓</i>'+esc(ja.join(', '))+'</span>':'')+(nee.length?'<span><i>✕</i>'+esc(nee.join(', '))+'</span>':'')+(versch.length?'<span class="movv">Verschil, gaat mee: '+esc(versch.join(', '))+'</span>':'')
     +((D[m.id]||{}).s?'<div class="ovpr">'+ovBlokken(m).map((b,_,L)=>'<button type="button" class="ovpas" data-ovpas="'+esc(m.id)+'" data-ovpasb="'+esc(b.key)+'">'+(L.length>1?esc(ovSoort(b.key))+' aanpassen':'Keuzes aanpassen')+'</button>').join('')+'</div>':'')+'</div>'; }
