@@ -2528,12 +2528,13 @@ function ovBlokken(m){ const G=alleModellen(m).map(g=>({basis:g.basis,vs:g.vs,ks
 // Daar is vaak één foto voor meer uitvoeringen; hebben alle keuzes een eigen foto, dan blijft het gewone scherm.
 const ovBeeldbank=()=>!!SUP&&SUP.collectioneren==='beeldbank';
 function ovNieuw(m,b){ if(!ovBeeldbank()) return false; if(b.sf) return true; if(!b.G.some(g=>g.vs.some(v=>ovFoto(m,v)))) return false;
+  if(b.G.reduce((n,g)=>n+g.vs.length,0)===1) return true;   // één artikel: niets te kiezen, dus het rustige scherm (gebruiker, 22 december 2026)
   const K=b.G.flatMap(g=>g.ks); return K.length>1&&K.some(k=>!k.vs.some(v=>ovFoto(m,v))); }
 function ovKies(m){ const B=ovBlokken(m), heeft=k=>k==null?null:B.find(b=>b.key===k||b.G.some(g=>g.basis===k));
   return (OV&&OV.m===m&&heeft(OV.key))||(OVPAS===m.id&&heeft(OVPASB))||(OVOUD&&OVOUD.mid===m.id&&heeft(OVOUD.b))||(forced===m.id&&forcedB!=null&&soortenVan(m).includes(forcedB)&&soortOpen(m,forcedB)&&heeft(forcedB))||B.find(b=>b.G.some(g=>soortOpen(m,g.basis)))||B[0]; }
 function soortTel(m,b,S){ if(!voorstel()) return [S.indexOf(b)+1,S.length]; const B=ovBlokken(m); return [B.findIndex(x=>x.G.some(g=>g.basis===b))+1,B.length]; }
 const ovAlleK=()=>OV.G.flatMap(g=>g.ks);
-const ovNaam=()=>(blomNaam(OV.kop)||OV.m.fam)+(OV.B.length>1?' '+soortNaam(soortVan(OV.m,OV.kop)):'');
+const ovNaam=()=>(blomNaam(OV.kop)||OV.G.flatMap(g=>g.vs).map(blomNaam).find(Boolean)||OV.m.fam)+(OV.B.length>1?' '+soortNaam(soortVan(OV.m,OV.kop)):'');
 const ovSoort=b=>b?cap(ovWoord(b,'soorten')):'Overig';
 function ovStart(m,oud){ const B=ovBlokken(m), wil=oud?oud.key:OVKEY, blok=B.find(b=>b.key===wil)||B.find(b=>b.G.some(g=>soortOpen(m,g.basis)))||B[0], {G,key}=blok, V=G.flatMap(g=>g.vs), groot=G.slice().sort((a,b)=>b.vs.length-a.vs.length)[0];
   if(oud&&oud.key!==key) oud=null;
@@ -2573,7 +2574,7 @@ function ovCats(){ if(!PRIJS()||prState!=='ok') return ''; const op=!!OV.op['*']
   return '<div class="ovcb">'+ovKnop('data-ovm="*"','m*',op,'Prijs per productcategorie','Verberg prijzen')+'</div>'+(op?'<div class="ovc">'+OV.G.map((g,i)=>g.ks.length===1?rij(ovSoort(g.basis),g.vs,'c'+i,true):'<div class="ovch">'+esc(ovSoort(g.basis))+'</div>'+g.ks.map((k,n)=>rij(k.naam,k.vs,'c'+i+'-'+n,false)).join('')).join('')+'</div>':''); }
 // maat als er één maat is, anders het aantal versies; zo zegt ook 'Element' iets
 function ovUitleg(vs){ const M2=[...new Set(vs.map(v=>v.dim&&v.dim[0]!=null?String(v.dim[0]).replace('.',',')+(v.dim[2]!=null?' × '+String(v.dim[2]).replace('.',','):'')+' cm':''))]; return M2.length===1&&M2[0]?M2[0]:vs.length>1?vs.length+' versies':(vs[0].uitv&&vs[0].uitv!=='Standaard'&&ovKeuze(vs[0])===''?'':vs[0].uitv==='Standaard'||!vs[0].uitv?vs[0].code:''); }
-const ovZicht=()=>'<div class="ovz"><span class="eye">Alle uitvoeringen van '+esc(ovNaam())+'</span>'
+const ovZicht=()=>'<div class="ovz"><span class="eye">'+(OV.G.reduce((n,g)=>n+g.vs.length,0)===1?'Zichtbaarheid en labels':'Alle uitvoeringen van '+esc(ovNaam()))+'</span>'
   +'<div class="dseg" role="group" aria-label="Zichtbaarheid">'+[['niet','Niet online'],['intern','Intern'],['klant','Klanten']].map(([o,l])=>'<button type="button" class="'+(OV.oc===o?'on':'')+'" data-ovoc="'+o+'" data-ovk="'+o+'" aria-pressed="'+(OV.oc===o)+'">'+l+'</button>').join('')+'</div>'
   +'<div class="dlbs" role="group" aria-label="Labels">'+LABELS.map(([n,c],j)=>{ const on=OV.lab[j]===1; return '<button type="button" class="dlb'+(on?' on':'')+'" style="--lc:'+c+'" data-ovlab="'+j+'" data-ovk="l'+j+'" aria-pressed="'+on+'">'+(on?'<span class="ck">'+CK+'</span>':'<span class="dot"></span>')+n+'</button>'; }).join('')+'</div></div>';
 function ovScherm1(){ const {m,kop,G}=OV, src=fotoVan(m,kop)?sideImg(kop):null, een=ovAlleK().length===1, V=G.flatMap(g=>g.vs), n=V.length;
