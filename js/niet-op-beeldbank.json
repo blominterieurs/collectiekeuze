@@ -1,0 +1,36 @@
+{
+ "uitleg": "Artikelen die online staan maar niet op de beeldbank (nagekeken 22-12-2026). Alleen bij obv Beeldbank; de app toont ze dan niet. Staat een artikel er later wel op, haal de code hier weg.",
+ "niet": {
+  "jms": [
+   "A940D"
+  ],
+  "contractin": [
+   "Bristol/A-armchair",
+   "Roma/S-chair"
+  ],
+  "theuns": [
+   "NAPOLI D5 + PL D5",
+   "NAPOLI D5 HANG",
+   "NAPOLI D4 + SOK D4-TV4",
+   "NAPOLI D4 + PL D4-TV4",
+   "NAPOLI D4 HANG",
+   "NAPOLI D3 + SOK D3-TV3",
+   "NAPOLI D3 + PL D3-TV3",
+   "NAPOLI D3 HANG",
+   "NAPOLI D2 + SOK D2",
+   "NAPOLI D2 + PL D2",
+   "NAPOLI D2 HANG",
+   "NAPOLI VIT3 + SOK VI-BERG3",
+   "NAPOLI VIT3 + PL VIT-BERG3",
+   "CHESTER D3"
+  ],
+  "neo-style": [
+   "DOMO 20",
+   "DOMO 30"
+  ],
+  "softline": [
+   "2-474",
+   "2-327"
+  ]
+ }
+}

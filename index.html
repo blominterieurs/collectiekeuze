@@ -2486,10 +2486,11 @@ var OV=null, OVPAS=null, OVPASB=null, OVKEY=null, OVOUD=null;   // OVPAS en OVPA
 function ovAan(){ return OP_LIVE?OV_LIVE:window.BLOM_VOORSTEL!==''; }
 function voorstel(){ return ovAan()&&modelAan(); }
 let ovWoordenP=null;
-function ovWoorden(){ return ovWoordenP||(ovWoordenP=fetch('js/woordenlijst-keuzes.json',{cache:'no-cache'}).then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); }).then(x=>{ window.BLOM_WOORDEN=x; }).catch(e=>{ ovWoordenP=null; console.warn('[woordenlijst]',e); })); }
+function ovWoorden(){ return ovWoordenP||(ovWoordenP=fetch('js/woordenlijst-keuzes.json',{cache:'no-cache'}).then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); }).then(x=>{ window.BLOM_WOORDEN=x; return fetch('js/niet-op-beeldbank.json',{cache:'no-cache'}).then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); }); }).then(x=>{ window.BLOM_NIET_BB=x.niet||{}; }).catch(e=>{ ovWoordenP=null; console.warn('[woordenlijst]',e); })); }
 if(ovAan()) ovWoorden();   // alvast ophalen, dan is de lijst er als een leverancier opent
 // kopie van de series met alleen de artikelen die online staan; m.weg = de rest (id en soort), zodat eerdere keuzes daarop bewaard blijven
-function ovAlleenOnline(ms){ return ms.map(m=>{ const nr=new Map(), v=[], weg=[]; m.v.forEach((x,i)=>{ if(x.online){ nr.set(i,v.length); v.push(Object.assign({},x)); } else weg.push({id:x.id,b:m.p[x.p].t||''}); });
+function ovAlleenOnline(ms){ const niet=new Set((window.BLOM_NIET_BB||{})[SUP.id]||[]);   // online in AFAS, maar niet op de beeldbank (js/niet-op-beeldbank.json)
+  return ms.map(m=>{ const nr=new Map(), v=[], weg=[]; m.v.forEach((x,i)=>{ if(x.online&&!niet.has(x.code)){ nr.set(i,v.length); v.push(Object.assign({},x)); } else weg.push({id:x.id,b:m.p[x.p].t||''}); });
   const p=m.p.map(q=>Object.assign({},q,{idx:q.idx.filter(i=>nr.has(i)).map(i=>nr.get(i))})).filter(q=>q.idx.length); p.forEach((q,k)=>q.idx.forEach(i=>{ v[i].p=k; })); return Object.assign({},m,{v,p,weg}); }).filter(m=>m.v.length); }
 // eigen foto: gebruiken meer uitvoeringen dezelfde foto, dan hoort hij bij het artikel waarvan de code in de bestandsnaam staat, anders bij het eerste
 // v.sf = algemene foto van de serie (herkomst onbekend artikel): die hoort bij geen enkele uitvoering
@@ -2522,7 +2523,7 @@ function ovBlokken(m){ const G=alleModellen(m).map(g=>({basis:g.basis,vs:g.vs,ks
   if(!eigen.length&&G.some(g=>g.vs.some(v=>v.sf&&fotoVan(m,v)))) return [{key:'*',sf:true,G}];
   const B=eigen.map(g=>({key:g.basis,sf:false,G:[g]})), gew=b=>b.G[0].vs.filter(v=>v.online).length*1000+b.G[0].vs.length, groot=L=>L.slice().sort((a,b)=>gew(b)-gew(a))[0];
   G.filter(g=>!eigen.includes(g)).forEach(g=>{ const f=ovFam(g.basis), zelfde=B.filter(b=>ovFam(b.key)===f), doel=groot(zelfde)||(f?null:groot(B)); if(doel) doel.G.push(g); else B.push({key:g.basis,sf:false,G:[g]}); });
-  B.forEach(b=>{ if(b.G.length>1) b.G.sort((x,y)=>y.vs.length-x.vs.length); });
+  B.forEach(b=>{ if(b.G.length<2) return; const kv=b.G[0].vs.find(v=>ovFoto(m,v)), deel=kv?ovDeel(m,kv):[], vast=kv&&deel.every(v=>b.G[0].vs.includes(v))?b.G[0]:null; b.G.sort((x,y)=>(y===vast)-(x===vast)||y.vs.length-x.vs.length); });   // de soort op de foto bovenaan; is dat niet zeker, dan de grootste
   return B; }
 // de planning bepaalt (kolom Q, veld collectioneren in suppliers.json): alleen bij 'obv Beeldbank' kan het nieuwe scherm komen.
 // Daar is vaak één foto voor meer uitvoeringen; hebben alle keuzes een eigen foto, dan blijft het gewone scherm.
