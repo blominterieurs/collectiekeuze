@@ -125,7 +125,7 @@
   {
    "uitleg": "Banken alleen op zitmaat (gebruiker, 22 december 2026). Geldt als de meeste versies een zitmaat hebben; de rest komt onder de naam bij rest.",
    "soort": "^(?!voeten).*bank$",
-   "kenmerk": "^(\\d+(?:,\\d+)?-zits|loveseat)$",
+   "kenmerk": "^(\\d+(?:,\\d+)?-zits( \\(loveseat\\))?|loveseat)$",
    "rest": "Overige opstellingen en delen"
   }
  ]

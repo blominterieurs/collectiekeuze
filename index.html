@@ -2495,7 +2495,7 @@ function ovAlleenOnline(ms){ return ms.map(m=>{ const nr=new Map(), v=[], weg=[]
 // v.sf = algemene foto van de serie (herkomst onbekend artikel): die hoort bij geen enkele uitvoering
 function ovFoto(m,v){ if(v.sf||!fotoVan(m,v)||(v.imgc&&v.imgc!==v.code)) return false;
   const sl=x=>fotoKey(x.img)||'i'+x.img, k=sl(v);
-  const zelfde=m.v.filter(x=>fotoVan(m,x)&&sl(x)===k); if(zelfde.length<2) return true;
+  const zelfde=m.v.filter(x=>fotoVan(m,x)&&sl(x)===k&&(!x.imgc||x.imgc===x.code)); if(zelfde.length<2) return true;   // wijst imgc naar een ander artikel, dan is dat de eigenaar
   const u=String(img(v.img)||''), naam=/^https?:/.test(u)?codeN(decodeURIComponent(u.split('/').pop())):'', hit=naam?zelfde.filter(x=>naam.includes(codeN(x.code))).sort((a,b)=>b.code.length-a.code.length)[0]:null;
   return (hit||zelfde[0])===v; }
 // begrijpelijke woorden: komen uit js/woordenlijst-keuzes.json (window.BLOM_WOORDEN), nooit uit de code
@@ -2513,7 +2513,7 @@ const ovUitv=v=>cap(String(v.uitv||'').split(' · ').map(x=>ovWoord(x.trim(),'de
 // indeling per productcategorie uit de woordenlijst: een bank bijvoorbeeld alleen op zitmaat; geeft per versie de naam van de keuze
 function ovGroepen(basis,vs){ const I=((window.BLOM_WOORDEN||{}).indeling||[]).find(x=>new RegExp(x.soort,'i').test(basis)), gewoon=vs.map(ovKeuze); if(!I) return gewoon;
   const re=new RegExp(I.kenmerk,'i'), zit=gewoon.map(n=>n.split(' · ').find(x=>re.test(x))||''); if(zit.filter(Boolean).length*2<=vs.length) return gewoon; return zit.map(z=>z||I.rest); }
-const ovMaatNr=n=>{ const m=/^(\d+(?:,\d+)?)-zits$/i.exec(n); return m?+m[1].replace(',','.'):/^loveseat$/i.test(n)?0:null; };
+const ovMaatNr=n=>{ const m=/^(\d+(?:,\d+)?)-zits( \(loveseat\))?$/i.exec(n); return m?+m[1].replace(',','.'):/^loveseat$/i.test(n)?0:null; };
 function ovKeuzes(g){ const o=[], k={}, N=ovGroepen(g.basis,g.vs); g.vs.forEach((v,i)=>{ const n=N[i], s=n.toLowerCase(); if(!k[s]){ k[s]={key:g.basis+'|'+s,naam:n?n[0].toUpperCase()+n.slice(1):'',vs:[]}; o.push(k[s]); } k[s].vs.push(v); }); o.forEach(x=>{ if(!x.naam) x.naam=x.vs.length===1&&x.vs[0].uitv&&!/^[bhd] \d/i.test(x.vs[0].uitv)?ovUitv(x.vs[0]):'Standaard'; });
   if(o.some(x=>ovMaatNr(x.naam)!=null)&&o.filter(x=>ovMaatNr(x.naam)==null).length<=1) o.sort((a,b)=>(ovMaatNr(a.naam)??99)-(ovMaatNr(b.naam)??99)); return o; }
 function ovFam(b){ const s=b.toLowerCase(); return /lamp/.test(s)?'lamp':/stoel|kruk|fauteuil|bank|poef|sofa|chaise|lounge/.test(s)?'zit':/kast|dressoir|wand/.test(s)?'kast':/tafel|bureau/.test(s)?'tafel':''; }
