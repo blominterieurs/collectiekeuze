@@ -1235,6 +1235,27 @@ body.swv #what{display:none}
 #main,.s2b{overflow-anchor:none}
 .s1k .fmeld,.s1k .s1zij{transition:opacity .2s}
 .s1k.kl .fmeld,.s1k.kl .s1zij{opacity:0;pointer-events:none}
+/* nieuw scherm: één bank, dan de uitvoeringen */
+.ov{padding:0 16px 16px}.ovkp{padding:8px 0 6px;font-size:12px;color:var(--g400);text-align:right}
+.ov .ovk{border:1px solid var(--ink)}.ovfoto{position:relative;height:clamp(240px,50vh,480px);display:grid;place-items:center;overflow:hidden;cursor:zoom-in}.ovfoto img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:10px}
+.ovt{padding:12px 14px;border-top:1px solid var(--n300)}.ovt p{margin:2px 0 0;font-size:13px;color:var(--g400)}.ovnm{font-family:var(--display);font-weight:500;font-size:24px;line-height:1.15}
+.ovt2{display:flex;gap:14px;align-items:center;border-top:0;border-bottom:1px solid var(--ink)}.ovt2 img{flex:none;width:110px;height:74px;object-fit:contain}
+.ovr{display:flex;align-items:center;gap:8px;padding:9px 14px;border-bottom:1px solid var(--n300)}.ovr span{flex:1;min-width:0}.ovr b{display:block;font-size:15px;font-weight:600}.ovr small{font-size:12.5px;color:var(--g400)}.ovr em{font-style:normal;font-size:12.5px;color:var(--g400);padding:12px 0}
+.ovr .ovft{flex:none;width:58px;height:58px;padding:2px;border:1px solid var(--n300);background:#fff;cursor:zoom-in}.ovr .ovft img{width:100%;height:100%;object-fit:contain;display:block}
+.ovr button:not(.ovm):not(.ovft){flex:none;width:44px;height:44px;border:1px solid var(--ink);background:#fff;color:var(--ink);font-size:18px;line-height:1;padding:0;cursor:pointer}.ovo{border-bottom:0}.ovsub{padding-left:30px;border-top:1px solid var(--n300);border-bottom:0}.ovsub b{font-size:14px;font-weight:500}.ovsub:has(+.ovr:not(.ovsub)),.ovsub:has(+.ovz){border-bottom:1px solid var(--n300)}
+.ovm{display:block;text-align:left;border:0;background:none;padding:6px 0 2px;min-height:28px;font:500 12.5px/1.3 var(--body);color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer}.ovr small{display:block}
+.ovp{padding:10px 14px 12px;border-top:1px solid var(--n300)}.ovp p{margin:0;font-size:12.5px;color:var(--g400)}.ovp dl{display:grid;grid-template-columns:1.25fr 1.25fr .8fr;gap:10px;margin:6px 0 0}.ovp dt{font-size:12px;color:var(--g400)}.ovp dd{margin:1px 0 0;font-size:16px;font-weight:600;line-height:1.25}
+.ovb{border:1px solid var(--n500);padding:8px 10px 6px;margin:6px 0 4px;white-space:normal;text-align:left}.ovb .eye{display:block;margin-bottom:4px}.ovv .ovbc{border-top:0;padding:0}
+.ovcb{padding:0 14px 10px}.ovp:has(+.ovcb){padding-bottom:4px}
+.ovc{border-top:1px solid var(--n300)}.ovch{padding:14px 14px 6px;font-size:15px;font-weight:600}
+.ovcr{display:grid;grid-template-columns:minmax(0,1fr) auto 14px;gap:1px 10px;align-items:baseline;width:100%;padding:9px 14px;border:0;border-top:1px solid var(--n300);background:none;font:400 14px/1.35 var(--body);color:var(--ink);text-align:left;cursor:pointer}.ovcr.ovcs>span{font-size:15px;font-weight:600}.ovcr b{font-weight:500;white-space:nowrap}.ovcr i{font-style:normal;text-align:center;font-size:16px}.ovcr small{font-size:12.5px;font-weight:400;color:var(--g400)}.ovcr .ovci{grid-column:1/-1}.ovcr:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
+.ovv small .ovm{display:inline;margin-left:8px;padding:0;min-height:0;font-size:12px}
+.ovv{padding:0 14px 8px;border-bottom:1px solid var(--n300)}.ovv table{width:100%;border-collapse:collapse;font-size:12.5px;line-height:1.35}.ovv th{font-weight:400;color:var(--g400);text-align:right;padding:8px 0 6px 8px;vertical-align:bottom}.ovv td{text-align:right;padding:7px 0 7px 8px;border-top:1px solid var(--n300);white-space:nowrap;vertical-align:top}.ovv th:first-child,.ovv td:first-child{text-align:left;padding-left:0;white-space:normal}.ovv small{display:block;color:var(--g400)}
+.ovr button.on:not(.ovm):not(.ovft){background:var(--ink);color:#fff}.ovr button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.ovz{display:grid;gap:8px;padding:12px 14px;border-top:1px solid var(--ink)}.ovr+.ovz{border-top:0}.actions.ovk .what{display:none}
+.movr{display:grid;gap:3px;padding:8px 10px 12px 74px;border-bottom:1px solid var(--n300);font-size:12.5px;line-height:1.4}.movr i{font-style:normal;display:inline-block;width:18px}.movr .movv{color:var(--g400)}.mrow:has(+.movr){border-bottom:0}
+.ovpr{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.ovpas{min-height:36px;padding:0 12px;border:1px solid var(--ink);background:#fff;font:500 12.5px/1 var(--body);color:var(--ink);cursor:pointer}
 /* telefoon: geen vastgeplakte fotokaart en in stap 2 schuift alles mee behalve de knoppen, anders blijft er op een telefoon maar een smalle strook over om te scrollen */
 @media (max-width:560px){
   .ssoort>.s1k{position:relative;top:auto;box-shadow:none;clip-path:none}
@@ -1293,7 +1314,7 @@ body.swv #what{display:none}
 <div class="tiles" id="tiles"></div>
       <div class="xbox">
         <h2 id="xTitle">Excel</h2>
-        <p class="note">Met foto per regel. Tabbladen: Info, Series, Artikelen (met huidige AFAS-waarden, prijzen en de keuze van iedereen), Keuzes per persoon en Team.</p>
+        <p class="note">Met foto per regel. Tabbladen: Info, Series, Artikelen (met huidige AFAS-waarden, prijzen en de keuze van iedereen)<span id="xOv" hidden>, Uitvoeringen</span>, Keuzes per persoon en Team.</p>
         <button class="cta" id="xlsx" type="button">Download Excel</button>
         <p class="note" id="xlsxNote"></p>
       </div>
@@ -1466,7 +1487,7 @@ const labOf=v=>Array.isArray(v.lab)&&v.lab.length?v.lab.map(x=>x?1:0):[0,0,0,0,0
 let DR={};   // concept-keuzes per serie vanaf het beginscherm: {v:{id:0|1}, vs:{id:{oc,lab}}}
 // Test en live staan op hetzelfde adres en delen dus de opslag van de browser. De testversie bewaart keuzes en concepten
 // daarom onder een eigen sleutel: keuzes van live verschijnen niet op test (en andersom), en een reset in Supabase blijft een reset.
-const LSV=OP_LIVE?'':'test-';
+const LSV=(OP_LIVE?'':'test-')+(window.BLOM_VOORSTEL?'voorstel'+window.BLOM_VOORSTEL+'-':'');
 const saveDr=()=>{ if(SUP) ls.set('blom-ck-draft-'+LSV+(me?me.key:'anon')+'-'+SUP.id,JSON.stringify(DR)); };
 // vinkjes in stap 2 (houden per soort) als concept bewaren als je teruggaat zonder op te slaan; weg na opslaan (8 december 2026)
 let S2C={};
@@ -1501,7 +1522,10 @@ async function loadSup(id){
   if(SUP&&SUP.id===s.id&&DATA) return;
   SUP=s; ls.set('blom-ck-sup',SUP.id);
   DATA=cache[SUP.id]||(cache[SUP.id]=await dfetch('data/'+SUP.id+'.json').then(r=>r.json()));
-  M=DATA.models; byId={}; M.forEach((m,i)=>{m.i=i; byId[m.id]=m; zelfdeCode(m); if(HOUTCODE_SUPS[DATA.sup]) afwerkingUitCode(m); zusterFoto(m);});
+  if(ovAan()) await ovWoorden();
+  if(SUP.id!==s.id) return;   // intussen een andere leverancier gekozen
+  M=DATA.models; if(ovAan()&&ovBeeldbank()){ M=ovAlleenOnline(DATA.models); const V=M.flatMap(m=>m.v), eerst=SUP.variants0==null?SUP.variants||0:SUP.variants0; SUP.variants0=eerst; if(SUP.nietOpgenomen0==null&&SUP.nietOpgenomen!=null) SUP.nietOpgenomen0=SUP.nietOpgenomen; if(SUP.nietOpgenomen0!=null) SUP.nietOpgenomen=SUP.nietOpgenomen0+DATA.models.reduce((n,m)=>n+m.v.length,0)-V.length; SUP.models=M.length; SUP.variants=V.length; SUP.inAfas=V.filter(v=>v.inA).length; }
+  byId={}; M.forEach((m,i)=>{m.i=i; byId[m.id]=m; zelfdeCode(m); if(HOUTCODE_SUPS[DATA.sup]) afwerkingUitCode(m); zusterFoto(m);});
   // live: geen knop 'Bekijk als productkaart online collectie' op de swipekaart; geen naamvoorstellen tonen, alleen Blom-namen die in AFAS staan (op het testadres blijven de voorstellen zichtbaar)
   pasCorrectiesToe(SUP.id);
   // geen naamvoorstellen: alleen Blom-namen die in AFAS staan (test en live)
@@ -1516,7 +1540,7 @@ async function loadSup(id){
     if(FOTOS_VOL){ for(let n=0;n<(DATA.chunks||0);n++) loadedChunks[n]=Promise.resolve(true); M.forEach(m=>(m.ch||[]).forEach(c=>{ loadedChunks[c]=Promise.resolve(true); })); } }
   forced=null; hist=[]; cur=null; PR=null; prState='wait';
   $('hSup').textContent=SUP.short||SUP.name; $('hDate').textContent='geïmporteerd op '+dstr(); $('hDate').title='Momentopname: data geïmporteerd op '+dstr();
-  D=loadLocal(); TEAM={}; subscribe(); loadPrices();
+  D=loadLocal(); TEAM={}; OV=null; subscribe(); loadPrices();
   MODEL=null; if(window.blomModellen){ const sid=SUP.id; window.blomModellen(SUP.name).then(x=>{ if(!SUP||SUP.id!==sid) return; MODEL=x; if(kortToepassen(x)) herteken(); }).catch(()=>{}); }
   BRAND=null; if(window.blomBrandvertragend){ const sid=SUP.id; window.blomBrandvertragend(SUP.id,SUP.name).then(b=>{ if(!SUP||SUP.id!==sid) return; BRAND=b;
     if(view==='swipe'&&cur){ if(F&&F.view==='deck'&&!$('form').hidden){ try{ renderDeck(); }catch(_){} } else renderCard(true); } }).catch(()=>{}); }
@@ -1595,7 +1619,8 @@ function kortToepassen(x){ let n=0;
   return n; }
 // opnieuw tekenen met de gegevens die later binnenkomen (korte namen, brandvertragend)
 function herteken(){ if(view!=='swipe'||!cur) return;
-  try{ if(S2&&!$('s2').hidden){ const g=alleModellen(S2.m).find(x=>x.basis===S2.b); if(g) S2.g=g; renderS2(); return; }
+  try{ if(OV){ renderOv(cur,true); return; }
+    if(S2&&!$('s2').hidden){ const g=alleModellen(S2.m).find(x=>x.basis===S2.b); if(g) S2.g=g; renderS2(); return; }
     if(F&&F.view==='deck'&&!$('form').hidden) renderDeck(); else renderCard(true); }catch(_){} }
 const tegelMaat=(m,t)=>{ const a=tegelArt(m,t)||mvOf(m,t.main); return a&&a.maatk?a.maatk:''; };
 const tegelCodeMaat=(m,t)=>{ const mk=tegelMaat(m,t); return tegelCode(m,t)+(mk?' · '+mk:''); };
@@ -1696,12 +1721,14 @@ const soortPl=b=>PL[b]?cap(PL[b]):(b||'Artikelen');
 // oude keuze per hele serie omzetten naar één soort (dezelfde uitkomst per artikel)
 function legacySoort(m,r,b){ const ids=soortIds(m,b), v={}; ids.forEach(id=>{ v[id]=vStatus(r,{id})==='wel'?1:0; });
   return {s:r.s==='wel'&&ids.some(id=>v[id])?'wel':'niet', t:r.t, v, oc:r.oc||null, lab:r.lab?r.lab.slice():null, g:(r.g||[]).map(g=>Object.assign({},g,{ids:g.ids.filter(i=>ids.includes(i))})).filter(g=>g.ids.length)}; }
-function serieUitSoorten(m,so){ const S=soortenVan(m), out={t:new Date().toISOString(), soort:so};
+function serieUitSoorten(m,so){ const S=soortenVan(m), out={t:new Date().toISOString(), soort:so}, eerder=D[m.id];
+  // niet getoonde artikelen (m.weg, zie ovAlleenOnline): een eerdere keuze blijft staan, zonder keuze staan ze op 0
+  const wegV=id=>eerder&&eerder.v&&eerder.v[id]?1:0; (m.weg||[]).forEach(w=>{ const x=so[w.b]; if(x&&x.s==='wel'){ x.v=x.v||{}; if(x.v[w.id]==null) x.v[w.id]=wegV(w.id); } });
   if(!S.every(b=>so[b]&&so[b].s)) return out;   // nog niet alle soorten beslist: geen s, dus niet gehouden in Resultaten en export
   if(!S.some(b=>so[b].s==='wel')) return Object.assign(out,{s:'niet'});
   const v={}, kept=[];
   S.forEach(b=>{ const x=so[b]; soortIds(m,b).forEach(id=>{ const w=vStatus(x,{id})==='wel'; v[id]=w?1:0; if(w) kept.push([id,effOf(x,id)]); }); });
-  m.v.forEach(x=>{ if(v[x.id]==null) v[x.id]=0; });
+  m.v.forEach(x=>{ if(v[x.id]==null) v[x.id]=0; }); (m.weg||[]).forEach(w=>{ v[w.id]=wegV(w.id); });
   const sg=e=>sigOf(e.oc,e.lab), cnt={}; kept.forEach(([,e])=>{ cnt[sg(e)]=(cnt[sg(e)]||0)+1; });
   const top=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a])[0], te=kept.find(([,e])=>sg(e)===top)[1], g=[];
   kept.forEach(([id,e])=>{ const s2=sg(e); if(s2===top) return; let x=g.find(y=>sigOf(y.oc,y.lab)===s2); if(!x) g.push(x={oc:e.oc,lab:(e.lab||[]).slice(),ids:[]}); x.ids.push(id); });
@@ -1734,6 +1761,7 @@ function render(soft){
   if(sw) renderCard(soft);
 }
 function show(v){
+  if(v!=='swipe') OVOUD=null;
   if(v==='res'&&!BEH()) v='home';
   if(v==='verd'&&!BEH()) v='home';
   view=v; $('sVerd').hidden=v!=='verd'; if(v==='verd') renderVerd(); document.body.classList.toggle('swv',v==='swipe'); updMini(); $('sHome').hidden=v!=='home'; $('sSwipe').hidden=v!=='swipe'; $('sRes').hidden=v!=='res';
@@ -1903,8 +1931,15 @@ function renderCard(soft){
   }
   $('bNo').disabled=$('bYes').disabled=false;
   const m=q[0];
+  let ovB=null;   // proef: heeft het product een eigen foto, dan het gewone scherm; moet één foto voor meer uitvoeringen dienen, dan het nieuwe
+  if(voorstel()){
+    if(!m._ovl){ if(!(m.ch||[]).length) m._ovl=true; else { OV=null; cur=null; sec.innerHTML='<div class="empty"><p class="note">Foto laden…</p></div>'; $('bNo').disabled=$('bYes').disabled=true; const door=()=>{ m._ovl=true; if(view==='swipe'&&!cur) renderCard(false); }; ensureImgs([m]).then(door,door); return; } }
+    const blok=ovKies(m); if(ovNieuw(m,blok)){ OVKEY=blok.key; renderOv(m,soft); return; }
+    if(OVPAS===m.id){ OVOUD={mid:m.id,b:OVPASB}; OVPAS=OVPASB=null; }
+    ovB=OVOUD&&OVOUD.mid===m.id?OVOUD.b:(blok.G.find(g=>soortOpen(m,g.basis))||blok.G[0]).basis; }
+  OV=null; $('actions').classList.remove('ovk');
   // per soort: de eerste soort van de serie zonder keuze (of de soort die met Vorige is teruggezet)
-  const S0=soortenVan(m); let b0=null; if(S0){ b0=(forcedB!=null&&forced===m.id&&soortOpen(m,forcedB))?forcedB:S0.find(x=>soortOpen(m,x)); if(b0==null) b0=S0[0]; }
+  const S0=soortenVan(m); let b0=null; if(S0){ b0=(forcedB!=null&&forced===m.id&&soortOpen(m,forcedB))?forcedB:S0.find(x=>soortOpen(m,x)); if(b0==null) b0=S0[0]; if(ovB!=null) b0=ovB; }
   const nieuwB=b0!==curB||cur!==m; curB=b0;
   if(cur!==m||curOrd!==prState||nieuwB){ const fresh=nieuwB; cur=m; curOrd=prState; curVi=modelAan()?m.v.indexOf(soortModellen(m)[0].hoofd):m.p[groups(m)[0].pk[0]].idx[0]; if(fresh){ soft=false; $('main').scrollTop=0; } }
   const has=anyIn(m);
@@ -2068,7 +2103,7 @@ function cardSoortHTML(m){
       +'<span class="s2s">'+S2STAND[s2.k]+dots(s2)+'</span></button>'; }).join('');
   return '<div class="fold sfold ssoort">'
     +'<div class="stitle sokop"><span class="sok"><span class="disp sn">'+esc(m.fam)+'</span> <span class="sks">'+esc(soortNaam(curB))+'</span></span>'
-      +(S.length>1?'<span class="skn">soort '+(si+1)+' van '+S.length+'</span>':'')
+      +(soortTel(m,S[si],S)[1]>1?'<span class="skn">soort '+soortTel(m,S[si],S).join(' van ')+'</span>':'')
       +'<span class="sprog"><span>serie '+Math.min(done+1,M.length)+'/'+M.length+' · <b>'+pctd+'%</b></span>'+(S.length>1?'<button type="button" class="sskip" data-skip="1">Hele serie overslaan</button>':'')+'</span></div>'
     +foto
     +'<div class="smods"><div class="mlh"><span class="eye">Uitvoeringen van de '+esc(plural(curB,2))+' · '+T.length+'</span>'+(fkop?'<span class="sfz">'+esc(fkop)+'</span>':'')+'</div>'
@@ -2357,21 +2392,24 @@ function metKap(r,kap){ // dezelfde berekening als de prijslijst: (lamp + kap) �
 // prijslint van de uitvoering op de foto (stap 1 en stap 2): kopregel met code en stofgroep, vier vakken, en de hele berekening als paneel erboven
 // tekst bij een vanaf-prijs (prijslint, productkaart, oude formulier): geen stofcode van de leverancier; die staat alleen in Hele berekening bij Bruto
 const vanafTxt=r=>r&&String(r[0]||'').trim()?'vanaf goedkoopste stof':'vanaf-prijs';
-function lintHTML(m,v){ const r0=prState==='ok'?modelPrijs0(m,v):null, kp=kappenVan(m,v), kapL=r0&&KAPAAN?kapLos(m,v):null, r=kapL?metKap(r0,kapL.ink):r0, care=r&&careOn()&&r[7]!=null, leeg=prState==='wait'?'laden…':'–';
-  const vak=(lbl,x,cls)=>'<div'+(cls?' class="'+cls+'"':'')+'><span>'+lbl+'</span><b>'+(r?x:leeg)+'</b></div>';
-  // boven het lint geen stofcode van de leverancier: 'vanaf goedkoopste stof' als de vanaf-regel een stofgroep heeft, anders (niet gestoffeerd) 'vanaf-prijs';
-  // de stofcode staat in Hele berekening bij Bruto
-  const cat=r&&String(r[0]||'').trim(), kop0=(r?' · '+vanafTxt(r):'')+' · excl. btw', kop='<b>'+esc(v.code)+'</b>'+kop0;
+// de rekenregels van bruto tot verkoop; ook gebruikt in het nieuwe scherm (ovBerek)
+function berekRijen(r0,r,kp,kapL,care){ const cat=r&&String(r[0]||'').trim();
   const rij=(a,b,x,vet)=>'<div class="hbr'+(vet?' vet':'')+'"><span>'+a+'</span><span>'+b+'</span><b>'+(x!=null?eur(x):'–')+'</b></div>';
-  const open=hbOpen&&!!r;
-  return (open?'<div class="hbp" id="hbp" role="region" aria-label="Hele berekening '+esc(v.code)+'"><div class="hbk"><span class="eye">Hele berekening · '+esc(v.code)+'</span><button type="button" class="hbx" id="hbx" aria-label="Berekening sluiten">×</button></div>'
-      +(kapL?rij('Lamp','prijslijst, zonder kap',r0[2])+rij('Kap '+esc(kapL.naam),'prijslijst, losse kap',kapL.ink)+rij('Bruto','lamp + kap',r[2],1)
+  return (kapL?rij('Lamp','prijslijst, zonder kap',r0[2])+rij('Kap '+esc(kapL.naam),'prijslijst, losse kap',kapL.ink)+rij('Bruto','lamp + kap',r[2],1)
         :kp.incl?rij('Lamp','prijslijst, zonder kap',Math.round((r[2]-kp.incl.ink)*100)/100)+rij('Kap '+esc(kp.incl.naam),'zit in de prijs (zoals AFAS)',kp.incl.ink)+rij('Bruto','lamp + kap',r[2],1)
         :rij('Bruto','prijslijst'+(cat?' · stof cat. '+esc(catNaam(r[0])):'')+(kp.los.length?', zonder kap':''),r[2]))
       +rij('Netto inkoop',kTxt(r),r[3])
       +rij('Verreken',PR.t!=null?'+ transport '+pct(PR.t):'',r[4])
       +rij('Verkoop',(PR.o!=null?'× '+fmt(PR.o)+', ':'')+'afgerond op € 5',r[5],1)
-      +(care?rij('Blom Care',PR.oc!=null?'× '+fmt(PR.oc):'',r[7],1):'')
+      +(care?rij('Blom Care',PR.oc!=null?'× '+fmt(PR.oc):'',r[7],1):''); }
+function lintHTML(m,v){ const r0=prState==='ok'?modelPrijs0(m,v):null, kp=kappenVan(m,v), kapL=r0&&KAPAAN?kapLos(m,v):null, r=kapL?metKap(r0,kapL.ink):r0, care=r&&careOn()&&r[7]!=null, leeg=prState==='wait'?'laden…':'–';
+  const vak=(lbl,x,cls)=>'<div'+(cls?' class="'+cls+'"':'')+'><span>'+lbl+'</span><b>'+(r?x:leeg)+'</b></div>';
+  // boven het lint geen stofcode van de leverancier: 'vanaf goedkoopste stof' als de vanaf-regel een stofgroep heeft, anders (niet gestoffeerd) 'vanaf-prijs';
+  // de stofcode staat in Hele berekening bij Bruto
+  const kop0=(r?' · '+vanafTxt(r):'')+' · excl. btw', kop='<b>'+esc(v.code)+'</b>'+kop0;
+  const open=hbOpen&&!!r;
+  return (open?'<div class="hbp" id="hbp" role="region" aria-label="Hele berekening '+esc(v.code)+'"><div class="hbk"><span class="eye">Hele berekening · '+esc(v.code)+'</span><button type="button" class="hbx" id="hbx" aria-label="Berekening sluiten">×</button></div>'
+      +berekRijen(r0,r,kp,kapL,care)
       +(kp.los.length&&!kapL?'<p class="hbn">Exclusief kap. '+kp.los.map(k=>'Kap '+esc(k.naam)+': '+eur(k.ink)+' inkoop').join(' · ')+'. Kies Met kap op de foto voor de prijs inclusief kap.</p>':'')
       +'<p class="hbn">Bron: prijslijst (Excel)'+(kapL?', lamp en kap opgeteld en opnieuw doorgerekend':', bedragen ongewijzigd')+'. Andere stofgroepen onder Alle prijzen.</p></div>':'')
     +'<div class="pbk"><span class="pbl" title="'+esc(v.code)+kop0+'">'+kop+'</span>'+(r0&&kp.los.length?'<span class="kapi">'+(kapL?'met kap '+esc(kapL.naam):'zonder kap')+'</span>':(r0&&kp.incl?'<span class="kapi">incl. kap</span>':''))+'<button type="button" class="pbt" id="pbt" aria-expanded="'+open+'"'+(r?'':' disabled')+'>'+(open?'Berekening sluiten':'Hele berekening ›')+'</button></div>'
@@ -2434,6 +2472,148 @@ function bindCard(m){
   $('sSwipe').querySelectorAll('[data-frsel]').forEach(b=>b.onclick=()=>{ FRSEL=+b.dataset.frsel; ls.set('blom-ck-frsel',String(FRSEL)); apOpen=true; setVi(m,curVi); });
 }
 
+/* ---------------- nieuw scherm: één bank, dan de uitvoeringen (22 december 2026) ----------------
+   Aan in de test-app, uit in live tot OV_LIVE op true staat (akkoord gebruiker nodig). De lokale testkopie kan hem uitzetten met BLOM_VOORSTEL ''.
+   Scherm 1: alleen de foto, Ja of Nee. Scherm 2, na Ja: één regel per productsoort van de serie, elk met ✓ en ✕, alles vooraf op ✓.
+   Een productsoort met een eigen foto wordt apart beoordeeld, met die foto en in de gewone opmaak (ovBlokken, ovNieuw). Alleen soorten zonder eigen foto staan als keuze onder een foto,
+   en dan alleen binnen dezelfde familie: een stoel komt nooit onder een tafel. Zonder foto in de familie krijgt de soort een eigen scherm 'geen foto'.
+   Verdeling binnen een productsoort (ovKeuzes): maat, breedte, armleuning en links/rechts vallen uit de omschrijving weg; wat overblijft is de keuze
+   (bank: zitmaat, tafel: vorm, fauteuil: vaste stand of relax). Eén regel voor alle leveranciers, geen codes. Is er maar één keuze, dan geen scherm 2.
+   Alleen bij 'obv Beeldbank' toont de app uitsluitend artikelen die online staan (ovAlleenOnline); de data zelf blijft ongewijzigd.
+   De ✓ en ✕ zijn gewone keuzes (houden of niet houden) in het serierecord; er is geen aparte opslag. */
+const OV_LIVE=false;
+var OV=null, OVPAS=null, OVPASB=null, OVKEY=null, OVOUD=null;   // OVPAS en OVPASB = serie en foto die vanuit Resultaten worden aangepast
+function ovAan(){ return OP_LIVE?OV_LIVE:window.BLOM_VOORSTEL!==''; }
+function voorstel(){ return ovAan()&&modelAan(); }
+let ovWoordenP=null;
+function ovWoorden(){ return ovWoordenP||(ovWoordenP=fetch('js/woordenlijst-keuzes.json',{cache:'no-cache'}).then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); }).then(x=>{ window.BLOM_WOORDEN=x; }).catch(e=>{ ovWoordenP=null; console.warn('[woordenlijst]',e); })); }
+if(ovAan()) ovWoorden();   // alvast ophalen, dan is de lijst er als een leverancier opent
+// kopie van de series met alleen de artikelen die online staan; m.weg = de rest (id en soort), zodat eerdere keuzes daarop bewaard blijven
+function ovAlleenOnline(ms){ return ms.map(m=>{ const nr=new Map(), v=[], weg=[]; m.v.forEach((x,i)=>{ if(x.online){ nr.set(i,v.length); v.push(Object.assign({},x)); } else weg.push({id:x.id,b:m.p[x.p].t||''}); });
+  const p=m.p.map(q=>Object.assign({},q,{idx:q.idx.filter(i=>nr.has(i)).map(i=>nr.get(i))})).filter(q=>q.idx.length); p.forEach((q,k)=>q.idx.forEach(i=>{ v[i].p=k; })); return Object.assign({},m,{v,p,weg}); }).filter(m=>m.v.length); }
+// eigen foto: gebruiken meer uitvoeringen dezelfde foto, dan hoort hij bij het artikel waarvan de code in de bestandsnaam staat, anders bij het eerste
+// v.sf = algemene foto van de serie (herkomst onbekend artikel): die hoort bij geen enkele uitvoering
+function ovFoto(m,v){ if(v.sf||!fotoVan(m,v)||(v.imgc&&v.imgc!==v.code)) return false;
+  const sl=x=>fotoKey(x.img)||'i'+x.img, k=sl(v);
+  const zelfde=m.v.filter(x=>fotoVan(m,x)&&sl(x)===k); if(zelfde.length<2) return true;
+  const u=String(img(v.img)||''), naam=/^https?:/.test(u)?codeN(decodeURIComponent(u.split('/').pop())):'', hit=naam?zelfde.filter(x=>naam.includes(codeN(x.code))).sort((a,b)=>b.code.length-a.code.length)[0]:null;
+  return (hit||zelfde[0])===v; }
+// begrijpelijke woorden: komen uit js/woordenlijst-keuzes.json (window.BLOM_WOORDEN), nooit uit de code
+function ovWoord(x,lijst){ const W=(window.BLOM_WOORDEN||{})[lijst]||[], lev=SUP?SUP.id:''; W.forEach(w=>{ if(w.leverancier&&w.leverancier!==lev) return; if(!w.re) w.re=new RegExp(w.van,'gi'); w.re.lastIndex=0; x=x.replace(w.re,w.naar); }); return x; }
+// alle uitvoeringen met dezelfde foto als v
+function ovDeel(m,v){ if(!fotoVan(m,v)) return [v]; const s=x=>fotoKey(x.img)||'i'+x.img, k=s(v); return m.v.filter(x=>fotoVan(m,x)&&s(x)===k); }
+const OVWEG=/(\d\s*cm|\d+\s*[x×]\s*\d+|^(b|h|d|Ø|hoogte|breedte|diepte|zithoogte|maat|afm)(?![a-z]).*\d|armleuning|(^|\s)arm(en)?(\s|$)|^\(?(links|rechts|left|right|linksdraaiend|rechtsdraaiend)\)?$|^(extra )?(breed|smal|normaal)$|^standaard$|^\d+([.,]\d+)?$)/i;
+// naam van een keuze volgens de vaste naamregel (volgorde en soorten staan in de woordenlijst); null = kenmerk niet herkend
+function ovKenmerk(x){ const H=(window.BLOM_WOORDEN||{}).herkennen||[]; const h=H.find(y=>(y.re||(y.re=new RegExp(y.patroon,'i'))).test(x)); return h?h.soort:null; }
+const OVK={}; function ovKeuze(v){ const sl=(SUP?SUP.id:'')+'|'+(v.uitv||''); if(OVK[sl]!=null) return OVK[sl]; const orde=(window.BLOM_WOORDEN||{}).volgorde||[], plek=x=>{ const n=orde.indexOf(ovKenmerk(x)||'overig'); return n<0?99:n; };
+  const L=String(v.uitv||'').split(' · ').map(x=>x.trim()).filter(x=>x&&(/graden/i.test(x)||!OVWEG.test(x))).flatMap(x=>ovWoord(x.replace(/\s+(links|rechts)$/i,''),'delen').split(' · '));
+  return OVK[sl]=[...new Set(L)].map((x,i)=>[x,plek(x),i]).sort((a,b)=>a[1]-b[1]||a[2]-b[2]).map(([x],i)=>i?x[0].toLowerCase()+x.slice(1):x).join(' · '); }
+// hele omschrijving van een versie, met dezelfde woorden
+const ovUitv=v=>cap(String(v.uitv||'').split(' · ').map(x=>ovWoord(x.trim(),'delen')).join(' · '));
+// indeling per productcategorie uit de woordenlijst: een bank bijvoorbeeld alleen op zitmaat; geeft per versie de naam van de keuze
+function ovGroepen(basis,vs){ const I=((window.BLOM_WOORDEN||{}).indeling||[]).find(x=>new RegExp(x.soort,'i').test(basis)), gewoon=vs.map(ovKeuze); if(!I) return gewoon;
+  const re=new RegExp(I.kenmerk,'i'), zit=gewoon.map(n=>n.split(' · ').find(x=>re.test(x))||''); if(zit.filter(Boolean).length*2<=vs.length) return gewoon; return zit.map(z=>z||I.rest); }
+const ovMaatNr=n=>{ const m=/^(\d+(?:,\d+)?)-zits$/i.exec(n); return m?+m[1].replace(',','.'):/^loveseat$/i.test(n)?0:null; };
+function ovKeuzes(g){ const o=[], k={}, N=ovGroepen(g.basis,g.vs); g.vs.forEach((v,i)=>{ const n=N[i], s=n.toLowerCase(); if(!k[s]){ k[s]={key:g.basis+'|'+s,naam:n?n[0].toUpperCase()+n.slice(1):'',vs:[]}; o.push(k[s]); } k[s].vs.push(v); }); o.forEach(x=>{ if(!x.naam) x.naam=x.vs.length===1&&x.vs[0].uitv&&!/^[bhd] \d/i.test(x.vs[0].uitv)?ovUitv(x.vs[0]):'Standaard'; });
+  if(o.some(x=>ovMaatNr(x.naam)!=null)&&o.filter(x=>ovMaatNr(x.naam)==null).length<=1) o.sort((a,b)=>(ovMaatNr(a.naam)??99)-(ovMaatNr(b.naam)??99)); return o; }
+function ovFam(b){ const s=b.toLowerCase(); return /lamp/.test(s)?'lamp':/stoel|kruk|fauteuil|bank|poef|sofa|chaise|lounge/.test(s)?'zit':/kast|dressoir|wand/.test(s)?'kast':/tafel|bureau/.test(s)?'tafel':''; }
+function ovBlokken(m){ const G=alleModellen(m).map(g=>({basis:g.basis,vs:g.vs,ks:ovKeuzes(g)})), eigen=G.filter(g=>g.vs.some(v=>ovFoto(m,v)));
+  if(!ovBeeldbank()) return G.map(g=>({key:g.basis,sf:false,G:[g]}));
+  if(!eigen.length&&G.some(g=>g.vs.some(v=>v.sf&&fotoVan(m,v)))) return [{key:'*',sf:true,G}];
+  const B=eigen.map(g=>({key:g.basis,sf:false,G:[g]})), gew=b=>b.G[0].vs.filter(v=>v.online).length*1000+b.G[0].vs.length, groot=L=>L.slice().sort((a,b)=>gew(b)-gew(a))[0];
+  G.filter(g=>!eigen.includes(g)).forEach(g=>{ const f=ovFam(g.basis), zelfde=B.filter(b=>ovFam(b.key)===f), doel=groot(zelfde)||(f?null:groot(B)); if(doel) doel.G.push(g); else B.push({key:g.basis,sf:false,G:[g]}); });
+  return B; }
+// de planning bepaalt (kolom Q, veld collectioneren in suppliers.json): alleen bij 'obv Beeldbank' kan het nieuwe scherm komen.
+// Daar is vaak één foto voor meer uitvoeringen; hebben alle keuzes een eigen foto, dan blijft het gewone scherm.
+const ovBeeldbank=()=>!!SUP&&SUP.collectioneren==='beeldbank';
+function ovNieuw(m,b){ if(!ovBeeldbank()) return false; if(b.sf) return true; if(!b.G.some(g=>g.vs.some(v=>ovFoto(m,v)))) return false;
+  const K=b.G.flatMap(g=>g.ks); return K.length>1&&K.some(k=>!k.vs.some(v=>ovFoto(m,v))); }
+function ovKies(m){ const B=ovBlokken(m), heeft=k=>k==null?null:B.find(b=>b.key===k||b.G.some(g=>g.basis===k));
+  return (OV&&OV.m===m&&heeft(OV.key))||(OVPAS===m.id&&heeft(OVPASB))||(OVOUD&&OVOUD.mid===m.id&&heeft(OVOUD.b))||(forced===m.id&&forcedB!=null&&soortenVan(m).includes(forcedB)&&soortOpen(m,forcedB)&&heeft(forcedB))||B.find(b=>b.G.some(g=>soortOpen(m,g.basis)))||B[0]; }
+function soortTel(m,b,S){ if(!voorstel()) return [S.indexOf(b)+1,S.length]; const B=ovBlokken(m); return [B.findIndex(x=>x.G.some(g=>g.basis===b))+1,B.length]; }
+const ovAlleK=()=>OV.G.flatMap(g=>g.ks);
+const ovNaam=()=>(blomNaam(OV.kop)||OV.m.fam)+(OV.B.length>1?' '+soortNaam(soortVan(OV.m,OV.kop)):'');
+const ovSoort=b=>b?cap(ovWoord(b,'soorten')):'Overig';
+function ovStart(m,oud){ const B=ovBlokken(m), wil=oud?oud.key:OVKEY, blok=B.find(b=>b.key===wil)||B.find(b=>b.G.some(g=>soortOpen(m,g.basis)))||B[0], {G,key}=blok, V=G.flatMap(g=>g.vs), groot=G.slice().sort((a,b)=>b.vs.length-a.vs.length)[0];
+  if(oud&&oud.key!==key) oud=null;
+  const kop=blok.sf?(groot.vs.find(v=>v.online)||groot.vs[0]):V.find(v=>v.online&&ovFoto(m,v))||V.find(v=>ovFoto(m,v))||V[0];
+  // deelt de foto zich over meer keuzes (één beeldbankfoto voor 2-zits, 3-zits …), dan is niet bekend welke erop staat: niets claimen, alles kiesbaar
+  const deel=ovDeel(m,kop), sf=blok.sf||G.flatMap(g=>g.ks).filter(k=>k.vs.some(v=>deel.includes(v))).length>1;
+  if(oud){ oud.B=B; oud.G=G; if(!oud.vuil){ oud.kop=kop; oud.sf=sf; oud.deel=deel; } OV=oud; return; }
+  const r=soortRec(D[m.id],soortVan(m,kop)), eer=G.some(g=>{ const x=soortRec(D[m.id],g.basis); return x&&x.s==='wel'; }), aan={}; let oc=null, lab=[0,0,0,0,0];
+  G.forEach(g=>g.ks.forEach(k=>{ aan[k.key]=eer?k.vs.some(v=>vStatus(soortRec(D[m.id],g.basis),v)==='wel')||(!sf&&k.vs.includes(kop)):true; }));
+  if(r&&r.s==='wel'){ const v=m.v.find(x=>vStatus(r,x)==='wel'&&soortVan(m,x)===soortVan(m,kop)), e=v?effOf(r,v.id):{}; oc=e.oc||null; if(e.lab) lab=e.lab.map(y=>y?1:0); }
+  else { const c={}; m.v.filter(v=>v.inA&&soortVan(m,v)===soortVan(m,kop)).forEach(v=>{ const k=sigOf(afasOc(v),labOf(v)); c[k]=(c[k]||0)+1; }); const top=Object.keys(c).sort((a,b)=>c[b]-c[a])[0]; if(top){ const [o,l]=top.split('|'); oc=o; lab=[...l].map(Number); } }
+  OV={m,B,key,G,kop,sf,deel,aan,oc,lab,op:{},twee:false,vuil:false};
+  if(OVPAS===m.id){ OVPAS=OVPASB=null; OV.vanRes=true; if(G.flatMap(g=>g.ks).length>1&&r&&r.s==='wel') OV.twee=OV.vuil=true; } }
+// verkoopprijs van een productsoort: laagste tot hoogste vanaf-prijs
+const ovEur=n=>'€\u00a0'+Math.round(n).toLocaleString('nl-NL');
+const ovTot=(L,f)=>{ const a=f(Math.min(...L)), b=f(Math.max(...L)); return a===b?a:a+' tot '+b; };
+const ovPct=n=>(n*100).toFixed(1).replace('.',',')+'%';
+// verkoop, netto inkoop en marge; [3] = netto inkoop, [4] = verrekenprijs (inkoop plus toeslag, daar rekent de app de marge op), [5] = verkoop
+function ovPr(vs){ if(!PRIJS()||prState!=='ok') return null; const P=vs.map(v=>modelPrijs(OV.m,v)).filter(q=>q&&q[5]!=null); if(!P.length) return {};
+  const I=P.filter(q=>q[3]!=null).map(q=>q[3]), G=P.filter(q=>q[5]&&q[4]!=null).map(q=>(q[5]-q[4])/q[5]);
+  return {vk:ovTot(P.map(q=>q[5]),ovEur),ink:I.length?ovTot(I,ovEur):'–',mg:G.length?ovPct(G.reduce((a,b)=>a+b,0)/G.length):'–',gem:G.length>1}; }
+const ovWacht=()=>!PRIJS()?'':prState==='wait'?'Prijzen laden…':'Geen prijs gevonden';
+function ovPrijs(vs){ const p=ovPr(vs); return !PRIJS()?'':p&&p.vk?'Verkoop '+p.vk:ovWacht(); }
+function ovInk(vs){ const p=ovPr(vs); return p&&p.vk?'Netto inkoop '+p.ink+' · '+(p.gem?'gem. marge ':'marge ')+p.mg:''; }
+function ovPrijsblok(vs,bij,cats){ if(!PRIJS()) return ''; const p=ovPr(vs), een=vs.length===1, op=een?OV.ber===vs[0].id:OV.op['*'];
+  return '<div class="ovp"><p>'+esc(bij)+'</p>'+(p&&p.vk?'<dl><div><dt>Verkoop</dt><dd>'+p.vk+'</dd></div><div><dt>Netto inkoop</dt><dd>'+p.ink+'</dd></div><div><dt>'+(p.gem?'Gem. marge':'Marge')+'</dt><dd>'+p.mg+'</dd></div></dl>'
+    +(een?ovKnop('data-ovb="'+esc(vs[0].id)+'"','b1',op,'Zie prijsberekening','Sluit prijsberekening')+(op?ovBerek(vs[0]):''):cats?'':ovKnop('data-ovm="*"','m*',op,'Prijs per versie','Verberg versies')):'<p>'+ovWacht()+'</p>')+'</div>'+(cats?ovCats():!een&&op&&p&&p.vk?ovVersies(vs):''); }
+const ovVs=v=>v.uitv&&v.uitv!=='Standaard'?ovUitv(v):v.code;
+function ovBerek(v){ const m=OV.m, r0=modelPrijs0(m,v); if(!r0) return ''; const kp=kappenVan(m,v), kapL=KAPAAN?kapLos(m,v):null, r=kapL?metKap(r0,kapL.ink):r0, p=ovPr([v])||{};
+  return '<div class="ovb"><span class="eye">Prijsberekening · '+esc(v.code)+' · '+vanafTxt(r)+' · excl. btw</span>'+berekRijen(r0,r,kp,kapL,careOn()&&r[7]!=null)+(p.mg&&p.mg!=='–'?'<div class="hbr"><span>Marge</span><span>(verkoop − verreken) ÷ verkoop</span><b>'+p.mg+'</b></div>':'')+(r[2]==null||r[4]==null?'<p class="hbn">Niet compleet: '+[r[2]==null?'bruto prijs':'',r[4]==null?'verrekenprijs':''].filter(Boolean).join(' en ')+' ontbreekt in de gegevens.</p>':'')+(kp.los.length&&!kapL?'<p class="hbn">Exclusief kap.</p>':'')+'</div>'; }
+const ovKnop=(attr,sl,open,dicht,opn)=>'<button type="button" class="ovm" '+attr+' data-ovk="'+sl+'" aria-expanded="'+!!open+'">'+(open?opn:dicht)+'</button>';
+function ovVersies(vs){ const R=[], K={}; vs.forEach(v=>{ const p=ovPr([v])||{}, q=modelPrijs(OV.m,v), s=[ovVs(v),p.vk,p.ink].join('|'); if(K[s]) K[s].codes.push(v.code); else R.push(K[s]={v,p,codes:[v.code],n:q&&q[5]!=null?q[5]:Infinity}); });
+  return '<div class="ovv"><table><thead><tr><th>Versie</th><th>Verkoop</th><th>Netto inkoop</th><th>Marge</th></tr></thead><tbody>'+R.sort((a,b)=>a.n-b.n).map(({v,p,codes})=>{ const op=OV.ber===v.id; return '<tr><td>'+esc(ovVs(v))+'<small>'+(ovVs(v)!==v.code?esc(codes.join(' en ')):'')+(p.vk?ovKnop('data-ovb="'+esc(v.id)+'"','b'+esc(v.id),op,'Prijsberekening','Sluit berekening'):'')+'</small></td><td>'+(p.vk||'–')+'</td><td>'+(p.ink||'–')+'</td><td>'+(p.mg||'–')+'</td></tr>'+(op?'<tr><td colspan="4" class="ovbc">'+ovBerek(v)+'</td></tr>':''); }).join('')+'</tbody></table></div>'; }
+// prijzen op scherm 1: per productcategorie de keuzes, elk met eigen prijs; een keuze klapt open naar de versies
+function ovCats(){ if(!PRIJS()||prState!=='ok') return ''; const op=!!OV.op['*'];
+  const rij=(nm,vs,sl,soort)=>{ const p=ovPr(vs)||{}, o=!!OV.op[sl]; return '<button type="button" class="ovcr'+(soort?' ovcs':'')+'" data-ovm="'+sl+'" data-ovk="'+sl+'" aria-expanded="'+o+'"><span>'+esc(nm)+(vs.length>1?' <small>'+vs.length+' versies</small>':'')+'</span><b>'+(p.vk||'geen prijs')+'</b><i aria-hidden="true">'+(o?'−':'+')+'</i>'+(p.vk?'<small class="ovci">Netto inkoop '+p.ink+' · '+(p.gem?'gem. marge ':'marge ')+p.mg+'</small>':'')+'</button>'+(o?ovVersies(vs):''); };
+  return '<div class="ovcb">'+ovKnop('data-ovm="*"','m*',op,'Prijs per productcategorie','Verberg prijzen')+'</div>'+(op?'<div class="ovc">'+OV.G.map((g,i)=>g.ks.length===1?rij(ovSoort(g.basis),g.vs,'c'+i,true):'<div class="ovch">'+esc(ovSoort(g.basis))+'</div>'+g.ks.map((k,n)=>rij(k.naam,k.vs,'c'+i+'-'+n,false)).join('')).join('')+'</div>':''); }
+// maat als er één maat is, anders het aantal versies; zo zegt ook 'Element' iets
+function ovUitleg(vs){ const M2=[...new Set(vs.map(v=>v.dim&&v.dim[0]!=null?String(v.dim[0]).replace('.',',')+(v.dim[2]!=null?' × '+String(v.dim[2]).replace('.',','):'')+' cm':''))]; return M2.length===1&&M2[0]?M2[0]:vs.length>1?vs.length+' versies':(vs[0].uitv&&vs[0].uitv!=='Standaard'&&ovKeuze(vs[0])===''?'':vs[0].uitv==='Standaard'||!vs[0].uitv?vs[0].code:''); }
+const ovZicht=()=>'<div class="ovz"><span class="eye">Alle uitvoeringen van '+esc(ovNaam())+'</span>'
+  +'<div class="dseg" role="group" aria-label="Zichtbaarheid">'+[['niet','Niet online'],['intern','Intern'],['klant','Klanten']].map(([o,l])=>'<button type="button" class="'+(OV.oc===o?'on':'')+'" data-ovoc="'+o+'" data-ovk="'+o+'" aria-pressed="'+(OV.oc===o)+'">'+l+'</button>').join('')+'</div>'
+  +'<div class="dlbs" role="group" aria-label="Labels">'+LABELS.map(([n,c],j)=>{ const on=OV.lab[j]===1; return '<button type="button" class="dlb'+(on?' on':'')+'" style="--lc:'+c+'" data-ovlab="'+j+'" data-ovk="l'+j+'" aria-pressed="'+on+'">'+(on?'<span class="ck">'+CK+'</span>':'<span class="dot"></span>')+n+'</button>'; }).join('')+'</div></div>';
+function ovScherm1(){ const {m,kop,G}=OV, src=fotoVan(m,kop)?sideImg(kop):null, een=ovAlleK().length===1, V=G.flatMap(g=>g.vs), n=V.length;
+  return '<div class="ovk"><div class="ovfoto" id="ovfoto">'+(!fotoVan(m,kop)?NOFOTO_K():src?'<img src="'+src+'" alt="'+esc(m.fam)+'" draggable="false">':'<span class="wait">foto laden…</span>')+(src?'<button type="button" class="dzoom" aria-label="Foto vergroten" title="Foto vergroten">'+ZOOMICO+'</button>':'')+'</div>'
+    +'<div class="ovt"><div class="ovnm">'+esc(ovNaam())+'</div><p>'+esc((SUP.short||SUP.name)+' · '+m.fam)+(een&&n>1?' · alle '+n+' versies':'')+'</p>'+'</div>'+(een?ovPrijsblok(V,n>1?'Prijs van alle '+n+' versies':'Prijs'):OV.sf?ovPrijsblok(G.find(g=>g.vs.includes(kop)).vs,'Prijs '+ovSoort(soortVan(m,kop)).toLowerCase()+', alle versies',true):OV.deel.length>1?ovPrijsblok(OV.deel,'Prijs '+((ovAlleK().find(k=>k.vs.includes(kop))||{}).naam||ovSoort(soortVan(m,kop))).toLowerCase()+', '+OV.deel.length+' versies',true):ovPrijsblok([kop],'Prijs van de versie op de foto: '+ovVs(kop),true))+(een?ovZicht():'')+'</div>'; }
+function ovScherm2(){ const {m,kop,G,sf}=OV, src=sideImg(kop), kanV=vs=>vs.length>1&&PRIJS()&&prState==='ok';
+  const vink=(st,wat,sl,nm)=>[[1,'✓','opnemen'],[0,'✕','niet opnemen']].map(([w,x,l])=>'<button type="button" class="'+(st===w?'on':'')+'" '+wat+' data-w="'+w+'" data-ovk="'+sl+w+'" aria-pressed="'+(st===w)+'" aria-label="'+esc(nm)+' '+l+'">'+x+'</button>').join('');
+  const tekst=(nm,vs)=>'<b>'+esc(nm)+'</b><small>'+esc([ovUitleg(vs),ovPrijs(vs)].filter(Boolean).join(' · '))+'</small>'+(ovInk(vs)?'<small>'+ovInk(vs)+'</small>':'');
+  const prijs=(vs,sl)=>kanV(vs)?ovKnop('data-ovm="'+sl+'"','m'+sl,OV.op[sl],'Prijs per versie','Verberg versies'):vs.length===1&&(ovPr(vs)||{}).vk?ovKnop('data-ovb="'+esc(vs[0].id)+'"','b'+sl,OV.ber===vs[0].id,'Zie prijsberekening','Sluit prijsberekening'):'';
+  const klein=vs=>{ const v=!sf&&vs.includes(kop)?null:vs.find(x=>ovFoto(m,x)), u=v&&sideImg(v); return u?'<button type="button" class="ovft" data-ovft="'+m.v.indexOf(v)+'" aria-label="Foto vergroten"><img src="'+u+'" alt=""></button>':''; };
+  const onder=(vs,sl)=>kanV(vs)?(OV.op[sl]?ovVersies(vs):''):vs.length===1&&OV.ber===vs[0].id?'<div class="ovv">'+ovBerek(vs[0])+'</div>':'';
+  return '<div class="ovk"><div class="ovt ovt2">'+(src?'<img src="'+src+'" alt="">':'')+'<div><div class="ovnm">'+esc(ovNaam())+' = goed</div><p>Welke uitvoeringen wil je ook?</p></div></div>'
+    +G.map((g,i)=>{ const nm=ovSoort(g.basis), foto=!sf&&g.vs.includes(kop), meer=g.ks.length>1, aan=g.ks.filter(k=>OV.aan[k.key]).length, st=aan===g.ks.length?1:aan?null:0, dicht='k'+i, open=meer&&(OV.op[dicht]!==undefined?OV.op[dicht]:G.length===1), vast=foto&&!meer;
+      return '<div class="ovr'+(open?' ovo':'')+'"><span>'+tekst(nm,g.vs)+(meer?ovKnop('data-ovd="'+i+'"','d'+i,open,(aan===g.ks.length?'':aan+' van ')+g.ks.length+' keuzes'+(g.ks.map(k=>k.naam).join(', ').length<=36?': '+esc(g.ks.map(k=>k.naam.toLowerCase()).join(', ')):''),'Verberg keuzes'):prijs(g.vs,'s'+i))+'</span>'+(vast?'<em>op de foto</em>':vink(st,'data-ovs="'+i+'"','s'+i,nm))+'</div>'
+        +(meer?(open?g.ks.map((k,n)=>{ const sl=i+'-'+n; return '<div class="ovr ovsub">'+klein(k.vs)+'<span>'+tekst(k.naam,k.vs)+prijs(k.vs,sl)+'</span>'+(!sf&&k.vs.includes(kop)?'<em>op de foto</em>':vink(OV.aan[k.key]?1:0,'data-ovs="'+i+'" data-n="'+n+'"','s'+sl+'-',nm+' '+k.naam))+'</div>'+onder(k.vs,sl); }).join(''):''):onder(g.vs,'s'+i)); }).join('')
+    +ovZicht()+'</div>'; }
+function renderOv(m,soft){ const oud=OV&&OV.m===m?OV:null; if(!oud) soft=false; cur=m; curB=null; ovStart(m,oud); curVi=m.v.indexOf(OV.kop);
+  const sec=$('sSwipe'), keep=$('main').scrollTop, foc=document.activeElement&&document.activeElement.dataset?document.activeElement.dataset.ovk:null, c0=counts(D,M), done=c0.w+c0.n, nB=OV.B.length, K=ovAlleK(), n=K.filter(k=>OV.aan[k.key]).length;
+  sec.innerHTML=vergelijkHTML()+'<div class="ov"><div class="ovkp">serie '+Math.min(done+1,M.length)+' van '+M.length+(nB>1?' · soort '+(OV.B.findIndex(b=>b.key===OV.key)+1)+' van '+nB:'')+'</div>'+(OV.twee?ovScherm2():ovScherm1())+'</div>';
+  $('actions').classList.add('soort','ovk'); $('noTxt').textContent=OV.twee?(OV.vanRes?'Annuleren':'Terug'):'Nee'; $('yesTxt').textContent=OV.twee?n===K.length?'Opslaan':'Opslaan · '+n+' van '+K.length:'Ja';
+  $('noIco').innerHTML=OV.twee?'':NO(20); $('yesIco').innerHTML=OK(20); $('bNo').disabled=$('bYes').disabled=false; $('bUndo').disabled=!hist.length||OV.twee; updPbar(null); updMini(); $('main').scrollTop=soft?keep:0;
+  const Q=(s,f)=>sec.querySelectorAll(s).forEach(x=>x.onclick=()=>{ f(x); OV.vuil=true; renderOv(m,true); });
+  Q('[data-ovm]',x=>{ OV.op[x.dataset.ovm]=!OV.op[x.dataset.ovm]; }); Q('[data-ovb]',x=>{ OV.ber=OV.ber===x.dataset.ovb?null:x.dataset.ovb; }); Q('[data-ovs]',x=>{ const g=OV.G[+x.dataset.ovs], w=x.dataset.w==='1'; (x.dataset.n!=null?[g.ks[+x.dataset.n]]:g.ks).forEach(k=>{ OV.aan[k.key]=w||(!OV.sf&&k.vs.includes(OV.kop)); }); }); Q('[data-ovd]',x=>{ OV.op['k'+x.dataset.ovd]=x.getAttribute('aria-expanded')!=='true'; }); Q('[data-ovoc]',x=>{ OV.oc=x.dataset.ovoc; }); Q('[data-ovlab]',x=>{ const j=+x.dataset.ovlab; OV.lab[j]=OV.lab[j]?0:1; });
+  sec.querySelectorAll('[data-ovft]').forEach(x=>x.onclick=()=>openZoom(m,+x.dataset.ovft));
+  const zf=$('ovfoto'); if(zf&&sideImg(OV.kop)) zf.onclick=()=>openZoom(m,curVi);
+  if(foc){ const f=sec.querySelector('[data-ovk="'+CSS.escape(foc)+'"]'); if(f) f.focus({preventScroll:true}); }
+  if(!OV.klaar){ OV.klaar=true; ensureImgs([m,...queue().slice(0,3)]).then(()=>{ if(view==='swipe'&&OV&&OV.m===m) renderOv(m,true); }); } }
+// gewone keuzes schrijven: per soort welke artikelen je houdt (ids); ov = de ✓ en ✕ per artikel
+function ovSchrijf(houd){ const {m,G,B,oc,lab,vanRes}=OV, naam=ovNaam(), prev=D[m.id], t=new Date().toISOString(), so=prev&&prev.soort?Object.assign({},prev.soort):{};
+  if(prev&&!prev.soort&&prev.s) soortenVan(m).forEach(b=>{ so[b]=legacySoort(m,prev,b); });
+  G.forEach(({basis:b})=>{ const ids=soortIds(m,b); if(!ids.some(id=>houd.has(id))){ so[b]={s:'niet',t}; return; }
+    const v={}; ids.forEach(id=>{ v[id]=houd.has(id)?1:0; }); so[b]={s:'wel',t,v,oc,lab:lab.slice(),g:[]}; });
+  record(m.id,serieUitSoorten(m,so)); stamp(houd.size?'wel':'niet'); toast((B.length>1?naam:m.fam)+(houd.size?' opgeslagen':' niet gehouden'));
+  OV=null; after(m,'*',prev); if(vanRes) show('res'); }
+function ovNee(){ if(OV.twee&&OV.vanRes){ OV=null; forced=null; cur=null; show('res'); return; } if(OV.twee){ OV.twee=false; renderOv(OV.m,false); return; } ovSchrijf(new Set()); }
+function ovJa(){ const {m,kop,G,aan,sf}=OV; if(!OV.twee&&ovAlleK().length>1){ OV.twee=OV.vuil=true; renderOv(m,false); return; }
+  if(!OV.oc){ toast('Kies eerst de zichtbaarheid (Niet online, Intern of Klanten)'); const z=$('sSwipe').querySelector('.ovz'); if(z) z.scrollIntoView({block:'center'}); return; }
+  const houd=new Set(sf?[]:[kop.id]); G.forEach(x=>x.ks.forEach(k=>{ if(aan[k.key]) k.vs.forEach(y=>houd.add(y.id)); }));
+  if(!houd.size){ toast('Zet minstens één uitvoering op ✓, of ga terug en kies Nee',3500); return; }
+  ovSchrijf(houd); }
+
 /* ---------------- foto schermvullend ---------------- */
 // vi: het artikel waarvan de foto groot komt (seriekaart met modellen: de foto van de tegel, niet per se het getoonde artikel)
 function openZoom(m,vi){ const i=vi==null?curVi:vi, v=m.v[i], g=grpOf(m,i), pos=g.pk.indexOf(v.p);
@@ -2492,11 +2672,12 @@ document.addEventListener('keydown',e=>{ if($('zoom').hidden) return; if(e.key==
 function stamp(s){ const e=document.createElement('div'); e.className='stamp '+s; e.textContent=s==='wel'?(anyIn(cur)?'HOUDEN':'OPNEMEN'):'NIET'; document.body.appendChild(e); setTimeout(()=>e.remove(),650); }
 // per soort: in hist staat het serierecord van vóór de keuze, zodat Vorige precies dat terugzet
 function after(m,b,prev){ hist.push(b!=null?{mid:m.id,b,prev:prev?JSON.parse(JSON.stringify(prev)):null}:m.id); if(hist.length>50) hist.shift();
-  if(forced===m.id&&(b==null||st(m.id))) forced=null; forcedB=null; cur=null; render(); }
+  if(forced===m.id&&(b==null||st(m.id))) forced=null; forcedB=null; cur=null; const terug=OVOUD&&OVOUD.mid===m.id; OVOUD=null; if(terug){ show('res'); return; } render(); }
 $('bNo').onclick=()=>{ const m=cur; if(!m) return; if(!me){askName();return}
+  if(OV){ ovNee(); return; }
   if(curB!=null){ const b=curB, prev=D[m.id]; zetSoort(m,b,{s:'niet',t:new Date().toISOString()}); stamp('niet'); after(m,b,prev); return; }
   record(m.id,{s:'niet',t:new Date().toISOString()}); stamp('niet'); after(m); };
-$('bYes').onclick=()=>{ const m=cur; if(!m) return; const b=curB, open=()=>(modelAan()&&b!=null?openS2(m,b):openForm(m,b)); if(!me){askName(open);return} open(); };
+$('bYes').onclick=()=>{ const m=cur; if(!m) return; if(OV){ if(!me){askName(ovJa);return} ovJa(); return; } const b=curB, open=()=>(modelAan()&&b!=null?openS2(m,b):openForm(m,b)); if(!me){askName(open);return} open(); };
 $('bUndo').onclick=()=>{ const h=hist.pop(); if(!h) return;
   if(typeof h==='object'){ const keep=h.prev?JSON.parse(JSON.stringify(h.prev)):{}; keep.t=new Date().toISOString(); record(h.mid,keep); forced=h.mid; forcedB=h.b; cur=null; render(); toast('Vorige keuze teruggezet'); return; }
   const mid=h, prev=D[mid]||{}; record(mid,Object.assign({},prev,{s:'',t:new Date().toISOString()})); forced=mid; cur=null; render(); toast('Vorige keuze teruggezet'); };
@@ -2508,12 +2689,13 @@ function skipSerie(m){ const S=soortenVan(m); if(!S) return; if(!confirm('Alle '
   record(m.id,serieUitSoorten(m,so)); stamp('niet'); after(m,curB,prev); }
 document.addEventListener('keydown',e=>{ if(e.target.closest('input,select,textarea')||!$('zoom').hidden||!$('nameModal').hidden||!$('resetModal').hidden||!$('form').hidden||!$('menu').hidden) return; if(view!=='swipe'||!cur) return;
   if(e.metaKey||e.ctrlKey||e.altKey) return;
+  if(OV&&e.key==='Enter'&&e.target.closest('#sSwipe button')) return;
   // sneltoetsen op het beginscherm van een serie: Enter = houden/opnemen, Delete = niet, Backspace = vorige
   if(e.key==='Enter'){ e.preventDefault(); e.stopImmediatePropagation(); if(!$('bYes').disabled) $('bYes').click(); return; }   // niet doorgeven: anders keurt het swipescherm meteen de eerste kaart goed
   if(e.key==='Delete'){ e.preventDefault(); if(!$('bNo').disabled) $('bNo').click(); return; }
   if(e.key==='Backspace'){ e.preventDefault(); if(!$('bUndo').disabled) $('bUndo').click(); return; }
   // pijltjes volgen de volgorde op het scherm: product voor product, en binnen een product de afwerkingen
-  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){ e.preventDefault(); if(modelAan()){ serieStap(cur,e.key==='ArrowRight'?1:-1); return; } const ord=groups(cur).flatMap(g=>g.pk.flatMap(k=>cur.p[k].idx)), i=ord.indexOf(curVi), n=ord.length; setVi(cur,ord[((i<0?0:i)+(e.key==='ArrowRight'?1:-1)+n)%n]); } });
+  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){ e.preventDefault(); if(OV) return; if(modelAan()){ serieStap(cur,e.key==='ArrowRight'?1:-1); return; } const ord=groups(cur).flatMap(g=>g.pk.flatMap(k=>cur.p[k].idx)), i=ord.indexOf(curVi), n=ord.length; setVi(cur,ord[((i<0?0:i)+(e.key==='ArrowRight'?1:-1)+n)%n]); } });
 
 /* ---------------- houden / opnemen formulier ---------------- */
 let F=null;
@@ -3350,7 +3532,7 @@ function renderS2(alleenHtml){ if(!S2) return; if(!S2.uz) S2.uz=[]; const {m,b,g
   const UZL=!S2.um&&S2.uz.length?'<div class="s2uzl">'+S2.uz.map((u,i)=>{ const ls=LABELS.filter((x,j)=>u.lab[j]===1).map(x=>x[0]).join(', ');
       return '<span><b>Uitzondering</b> · '+esc(u.tiles.map(mn=>{ const tt=T.find(x=>x.main===mn); return tt?tegelCode(m,tt):mn; }).join(', '))+' · '+(S2STAND[u.oc]||'')+(ls?' · '+esc(ls):'')+'<button type="button" data-s2uzx="'+i+'" aria-label="Uitzondering weghalen" title="Uitzondering weghalen">✕</button></span>'; }).join('')+'</div>':'';
   const spec=belowHTML(m,art,'',{zonderOmschrijving:true,alleenSpec:true}).replace('<details class="box">','<details class="box s2spec"'+(S2.spec?' open':'')+'>');
-  const H='<div class="s2h0"><button type="button" class="s2back" id="s2Back" aria-label="Terug naar stap 1">‹</button><b>'+esc(m.fam)+' <span>'+esc(soortNaam(b))+'</span></b>'+(S.length>1?'<span class="s2n">soort '+(si+1)+' van '+S.length+'</span>':'')+'</div>'
+  const H='<div class="s2h0"><button type="button" class="s2back" id="s2Back" aria-label="Terug naar stap 1">‹</button><b>'+esc(m.fam)+' <span>'+esc(soortNaam(b))+'</span></b>'+(soortTel(m,S[si],S)[1]>1?'<span class="s2n">soort '+soortTel(m,S[si],S).join(' van ')+'</span>':'')+'</div>'
     +'<div class="s2b" id="s2b">'
       +'<div class="s1k"><div class="s2foto'+((frAlle||(frDeel&&frT(ct)))?' fr':'')+(fm.html?' fm':'')+'" id="s2foto">'+(!fotoVan(m,pv)?NOFOTO_K():src?'<img src="'+src+'" alt="'+esc(m.fam+' '+art.code)+'" draggable="false">':'<span class="wait">foto laden…</span>')+kapKnop(m)
         +((frAlle||(frDeel&&frT(ct)))?'<span class="frb">'+FLAM+'Brandvertragend</span>':'')
@@ -3446,6 +3628,7 @@ function renderRes(){
   $('teamBody').innerHTML=ps.length?ps.map(p=>{const c=counts(p.c,M); return '<tr><td>'+esc(p.naam)+(me&&p.key===docId()?' (jij)':'')+'</td><td>'+fmt(c.w+c.n)+' / '+fmt(M.length)+'</td><td>'+fmt(c.w)+'</td><td>'+fmt(c.n)+'</td><td>'+ago(p.laatst)+'</td></tr>'}).join(''):'<tr><td colspan="5">Nog niemand heeft iets gekozen voor '+esc(SUP.name)+'.</td></tr>';
   $('teamNote').textContent=canShare===false?'Zonder inloggen zie je hier alleen je eigen keuzes.':'Live bijgewerkt.';
   const pf=$('fPerson'), pv=pf.value; pf.innerHTML='<option value="">iedereen</option>'+ps.map(p=>'<option value="'+esc(p.key)+'">'+esc(p.naam)+'</option>').join(''); pf.value=ps.some(p=>p.key===pv)?pv:'';
+  $('xOv').hidden=!voorstel();
   renderList(ps);
 }
 function renderList(ps){
@@ -3455,13 +3638,31 @@ function renderList(ps){
     const vs=sel.map(p=>({p,r:p.c[m.id]||{}})); const ss=vs.map(o=>o.r.s||'open');
     if(f==='split'){ if(!(ss.includes('wel')&&ss.includes('niet'))) continue; } else if(f!=='all'&&!ss.includes(f)) continue;
     vis.push(m); const v0=m.v.find(v=>fotoVan(m,v)&&img(v.img))||m.v[0]; const nin=m.v.filter(v=>v.inA).length;
-    rows.push('<button type="button" class="mrow" data-id="'+esc(m.id)+'">'+(fotoVan(m,v0)&&img(v0.img)?'<img src="'+img(v0.img)+'" alt="">':'<span class="ni"></span>')+'<span><span class="nm">Serie '+esc(m.fam)+'</span><small>'+esc(m.cat)+' · '+m.v.length+' artikelen · '+nin+' in AFAS</small><span class="votes">'+vs.map(o=>'<span class="vote '+(o.r.s||'')+'">'+esc(o.p.naam.split(' ')[0])+': '+(o.r.s==='wel'?(nin?'houden':'opnemen'):o.r.s==='niet'?'niet':'open')+'</span>').join('')+'</span></span></button>');
+    rows.push('<button type="button" class="mrow" data-id="'+esc(m.id)+'">'+(fotoVan(m,v0)&&img(v0.img)?'<img src="'+img(v0.img)+'" alt="">':'<span class="ni"></span>')+'<span><span class="nm">Serie '+esc(m.fam)+'</span><small>'+esc(m.cat)+' · '+m.v.length+' artikelen · '+nin+' in AFAS</small><span class="votes">'+vs.map(o=>'<span class="vote '+(o.r.s||'')+'">'+esc(o.p.naam.split(' ')[0])+': '+(o.r.s==='wel'?(nin?'houden':'opnemen'):o.r.s==='niet'?'niet':'open')+'</span>').join('')+'</span></span></button>'+ovBlok(m,sel));
   }
   $('mList').innerHTML=rows.length?rows.join(''):'<p class="note" style="padding:14px">Geen series in deze selectie.</p>';
   if(!renderList.busy&&vis.some(m=>m.ch.some(c=>!loadedChunks[c]))){ renderList.busy=true; ensureImgs(vis).then(()=>{ renderList.busy=false; if(view==='res') renderList() }); }
 }
-$('mList').addEventListener('click',e=>{const b=e.target.closest('[data-id]'); if(!b) return; forced=b.dataset.id; go('swipe');});
+$('mList').addEventListener('click',e=>{ const pb=e.target.closest('[data-ovpas]'); if(pb){ OVPAS=forced=pb.dataset.ovpas; OVPASB=pb.dataset.ovpasb; OV=null; OVOUD=null; cur=null; go('swipe'); return; } const b=e.target.closest('[data-id]'); if(!b) return; forced=b.dataset.id; go('swipe');});
 ['fChoice','fAfas','fPerson'].forEach(id=>$(id).onchange=()=>renderList());
+
+/* ---------------- uitvoeringen in Resultaten en Excel (nieuw scherm) ----------------
+   Alleen voor series die (deels) het nieuwe scherm krijgen, uit de gewone keuzes. Eén ✓ is genoeg; ✕ alleen als iedereen die de serie
+   houdt hem uitzette. Wie de hele serie afwees of nog niet beoordeelde, telt niet mee. */
+const ovSerie=m=>voorstel()&&ovBlokken(m).some(b=>ovNieuw(m,b));
+// per persoon: 'ja', 'nee', 'serie niet' of '' (nog niet beoordeeld)
+function ovStem(m,p,id){ const r=p.c[m.id]; if(!r||!r.s) return ''; return r.s==='niet'?'serie niet':vStatus(r,{id})==='wel'?'ja':'nee'; }
+function ovUitkomst(m,ps){ if(!ovSerie(m)||!ps.some(p=>p.c[m.id]&&p.c[m.id].s)) return null;
+  return m.v.map(v=>{ const st=ps.map(p=>ovStem(m,p,v.id)), uit=st.includes('ja')?'ja':st.includes('nee')||st.includes('serie niet')?'nee':'';
+    return {v,st,uit,soort:ovSoort(soortVan(m,v)),tekst:uit==='ja'?'Houden':uit==='nee'?'Niet houden':'Nog open'}; }); }
+function ovBlok(m,ps){ const U0=ovUitkomst(m,ps); if(!U0) return ''; const gelijk={}, mooi=k=>k?k[0].toUpperCase()+k.slice(1):'standaard';
+  // hele productsoort dezelfde uitkomst: alleen de soort noemen; anders per keuze
+  const nm={}; soortenVan(m).forEach(b=>{ const vs=m.v.filter(v=>soortVan(m,v)===b); ovGroepen(b,vs).forEach((n,i)=>{ nm[vs[i].id]=n; }); });
+  U0.forEach(x=>{ (gelijk[x.soort]=gelijk[x.soort]||new Set()).add(x.uit); }); const U=U0.map(x=>({...x,soort:gelijk[x.soort].size>1?x.soort+' '+mooi(nm[x.v.id]).toLowerCase():x.soort}));
+  const S=[...new Set(U.map(x=>x.soort))], van=b=>U.filter(x=>x.soort===b), ja=S.filter(b=>van(b).some(x=>x.uit==='ja')), nee=S.filter(b=>van(b).every(x=>x.uit==='nee'));
+  const versch=S.filter(b=>van(b).some(x=>x.st.includes('ja')&&x.st.includes('nee')));
+  return '<div class="movr">'+(ja.length?'<span><i>✓</i>'+esc(ja.join(', '))+'</span>':'')+(nee.length?'<span><i>✕</i>'+esc(nee.join(', '))+'</span>':'')+(versch.length?'<span class="movv">Verschil, gaat mee: '+esc(versch.join(', '))+'</span>':'')
+    +((D[m.id]||{}).s?'<div class="ovpr">'+ovBlokken(m).map((b,_,L)=>'<button type="button" class="ovpas" data-ovpas="'+esc(m.id)+'" data-ovpasb="'+esc(b.key)+'">'+(L.length>1?esc(ovSoort(b.key))+' aanpassen':'Keuzes aanpassen')+'</button>').join('')+'</div>':'')+'</div>'; }
 
 /* ---------------- excel ---------------- */
 const jpgCache={};
@@ -3480,7 +3681,7 @@ $('xlsx').onclick=async()=>{
     async function addImg(key,p){ if(imgIds[key]!==undefined) return imgIds[key]; const d=await p; imgIds[key]=d?wb.addImage({base64:d,extension:'jpeg'}):null; return imgIds[key]; }
     const head={font:{bold:true,color:{argb:'FFFFFFFF'}},fill:{type:'pattern',pattern:'solid',fgColor:{argb:'FF3A3A3A'}},alignment:{vertical:'middle',wrapText:true}};
     const GREEN='FF91D6AC', RED='FFF09491';
-    const fillFor=v=>typeof v!=='string'?null:/^(JA|HOUDEN|OPNEMEN|J)$/.test(v)||v.startsWith('Online')?GREEN:/^(NEE|NIET|N)$/.test(v)||v==='Niet online'?RED:null;
+    const fillFor=v=>typeof v!=='string'?null:/^(JA|HOUDEN|OPNEMEN|J|Houden)$/.test(v)||v.startsWith('Online')?GREEN:/^(NEE|NIET|N|Niet houden)$/.test(v)||v==='Niet online'?RED:null;
     function sheet(name,cols){ const ws=wb.addWorksheet(name,{views:[{state:'frozen',ySplit:1}]}); ws.columns=cols.map(c=>({header:c[0],key:c[0]+Math.random(),width:c[1]})); ws.getRow(1).eachCell(c=>Object.assign(c,{style:head})); ws.getRow(1).height=32; ws.autoFilter={from:{row:1,column:1},to:{row:1,column:cols.length}}; return ws; }
     async function addRow(ws,vals,images,colorCols){ const row=ws.addRow(vals); const r=row.number; row.height=images&&images.some(x=>x[1]!=null)?48:18; row.alignment={vertical:'middle'};
       (colorCols||[]).forEach(ci=>{ const cell=row.getCell(ci); const f=fillFor(cell.value); if(f) cell.fill={type:'pattern',pattern:'solid',fgColor:{argb:f}}; });
@@ -3510,6 +3711,13 @@ $('xlsx').onclick=async()=>{
       const row=await addRow(w2,['',m.fam,v.code,v.type,m.p[v.p].l,cap(v.fin),v.blom,v.afas,v.inA?'J':'N',JN(v.online),JN(v.klant),...LABELS.map((_,i)=>v.lab?JN(v.lab[i]):''),v.dim[0]??'',v.dim[2]??'',v.dim[6]??'',v.bron,...pr,...per,v.url?{text:'Link',hyperlink:v.url}:'',v.inA?'':(v.nv||''),v.inA?'':((v.nvw||'')+(v.nvc?' (controleren)':''))],[[1,id]],[...nowCols,...ps.flatMap((_,i)=>[perStart+i*3,perStart+i*3+1])]);
       if(pcols.length){ const nc=careOn()?14:12; for(let i=0;i<nc;i++) row.getCell(base.length-(nc+1)+1+i).numFmt='€ #,##0.00'; }
     }
+    // overige uitvoeringen: één regel per artikel, met de keuze van iedereen en de uitkomst
+    const ovM=M.map(m=>[m,ovUitkomst(m,ps)]).filter(x=>x[1]);
+    if(ovM.length){ note.textContent='Tabblad Uitvoeringen…';
+      const ink=PRIJS()&&prState==='ok', w5=sheet('Uitvoeringen',[['Foto',11],['Serie',16],['Soort',16],['Uitvoering',46],['Nummer leverancier',24],['Naam Blom',16],['AFAS nr',16],...(ink?[['Netto inkoop vanaf',13],['Verkoop vanaf',13]]:[]),...pn.map(n=>[n,13]),['Uitkomst',28]]), p0=ink?10:8;
+      for(const [m,U] of ovM) for(const x of U){ const f=ovFoto(m,x.v)&&img(x.v.img)?await addImg('i'+x.v.img,toJpeg(img(x.v.img),160)):null, q=ink?modelPrijs(m,x.v):null;
+        const row=await addRow(w5,['',m.fam,x.soort,x.v.uitv||'',x.v.code,x.v.blom||'',x.v.afas||'',...(ink?[q&&q[3]!=null?q[3]:'',q&&q[5]!=null?q[5]:'']:[]),...x.st.map(y=>({ja:'JA',nee:'NEE','serie niet':'serie niet'}[y]||'')),x.tekst],[[1,f]],[...ps.map((_,i)=>p0+i),p0+ps.length]);
+        if(ink){ row.getCell(8).numFmt='€ #,##0.00'; row.getCell(9).numFmt='€ #,##0.00'; } } }
     // 3 Keuzes per persoon
     note.textContent='Tabblad Keuzes per persoon…';
     const w3=sheet('Keuzes per persoon',[['Naam',18],['Serie',16],['Keuze',11],['Artikelen ja',30],['Artikelen nee',30],['Online collectie',20],['Labels',34],['Afwijkende groepen',50],['Tijdstip',18]]);
@@ -3593,7 +3801,7 @@ function renderUitleg(){ const box=$('helpModal'), B=uvBron();
   if(m.ch.some(c=>!loadedChunks[c])) ensureImgs([m]).then(()=>{ if(!box.hidden&&SUP&&SUP.id===UV.sup) renderUitleg(); });
 }
 /* ---------------- vaste balk op het serie-scherm (na doorscrollen) ---------------- */
-function updMini(){ const mb=$('minibar'); if(!mb) return; if(modelAan()&&curB!=null){ mb.hidden=true; document.body.classList.remove('mini'); return; } const st=document.querySelector('#sSwipe .stitle');
+function updMini(){ const mb=$('minibar'); if(!mb) return; if(OV||(modelAan()&&curB!=null)){ mb.hidden=true; document.body.classList.remove('mini'); return; } const st=document.querySelector('#sSwipe .stitle');
   const on=view==='swipe'&&!!cur&&!!st&&$('main').scrollTop>st.offsetTop+st.offsetHeight; mb.hidden=!on; document.body.classList.toggle('mini',on); if(!on) return;
   const m=cur, v=m.v[curVi], g=grpOf(m,curVi), c0=counts(D,M), done=c0.w+c0.n, pc=Math.floor(done/(M.length||1)*100);
   const nm=v.inA&&v.blom?v.blom:(v.nv||shortTitle(m,v.p)), im=fotoVan(m,v)?(sideImg(v)||img(v.img)):null;

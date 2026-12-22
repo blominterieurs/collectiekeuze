@@ -1,0 +1,132 @@
+{
+ "uitleg": "Naamregel voor de keuzes, in de geest van docs/standaard-korte-uitvoeringsnaam.md. 1 splitsen op ' · ', 2 maat, armleuning en links/rechts weg, 3 woorden vervangen (delen), 4 elk kenmerk een soort geven (herkennen, eerste treffer telt), 5 op volgorde zetten, 6 blijft er niets over: Standaard. Een kenmerk zonder soort telt als overig en komt op de controlelijst. Woorden horen hier, niet in de code.",
+ "delen": [
+  {
+   "van": "^element 2 ?[x×] ?15 graden$",
+   "naar": "Schuin element (2 × 15°)"
+  },
+  {
+   "van": "^sofa(-| )?element$|^sofa$",
+   "naar": "Ligdeel"
+  },
+  {
+   "van": "^hoekelement rond of recht$",
+   "naar": "Hoekdeel, rond of recht"
+  },
+  {
+   "van": "^hoekelement$",
+   "naar": "Hoekdeel"
+  },
+  {
+   "van": "^hoekbank, onderdeel hoekelement, rond of recht$",
+   "naar": "Hoekdeel, rond of recht · voor hoekbank"
+  },
+  {
+   "van": "^hoekbank, onderdeel sofa$",
+   "naar": "Ligdeel · voor hoekbank"
+  },
+  {
+   "van": "^hoekbank, onderdeel (.+)$",
+   "naar": "$1 · voor hoekbank"
+  },
+  {
+   "van": "^hoekopstelling$",
+   "naar": "voor hoekbank",
+   "leverancier": "havee"
+  },
+  {
+   "van": "\\blongchair\\b",
+   "naar": "chaise longue"
+  },
+  {
+   "van": "^(\\d(?:,\\d+)?) zits$",
+   "naar": "$1-zits"
+  },
+  {
+   "van": "^draaibaar autoreturn",
+   "naar": "Draaibaar, draait vanzelf terug"
+  },
+  {
+   "van": "^swivel-onderstel",
+   "naar": "Draaibaar onderstel"
+  },
+  {
+   "van": "^hoogte-instelbaar \\(comfort-click\\)$",
+   "naar": "Hoogte met klik instelbaar"
+  },
+  {
+   "van": "^slingerverstelbaar$",
+   "naar": "Hoogte met slinger verstelbaar"
+  },
+  {
+   "van": "^elektrisch zit/sta$",
+   "naar": "Elektrisch zit-sta"
+  },
+  {
+   "van": "\\b1 la$",
+   "naar": "1 lade"
+  },
+  {
+   "van": " ; ",
+   "naar": ", "
+  },
+  {
+   "van": "zwarte / houten plint",
+   "naar": "zwarte of houten plint"
+  }
+ ],
+ "soorten": [
+  {
+   "van": "^element$",
+   "naar": "Hoekdeel",
+   "leverancier": "sofabed"
+  }
+ ],
+ "volgorde": [
+  "vorm",
+  "bekleding",
+  "rug",
+  "stand",
+  "onderstel",
+  "overig",
+  "plaats"
+ ],
+ "herkennen": [
+  {
+   "soort": "plaats",
+   "patroon": "^voor hoekbank$"
+  },
+  {
+   "soort": "rug",
+   "patroon": "^(?!.*zitting).*(rug|hoofdsteun)"
+  },
+  {
+   "soort": "stand",
+   "patroon": "relax|vaste stand|^vast$|draaib|draait|draaiv|verstel|instelb|elektrisch|opsta|beensteun|gasveer|kantel|zit-sta"
+  },
+  {
+   "soort": "onderstel",
+   "patroon": "poot|poten|voet|slede|onderstel|kolom|plint|sokkel|wiel|frame|\\bspin\\b|freischw|ophang|\\bzuil"
+  },
+  {
+   "soort": "vorm",
+   "patroon": "\\d\\s?-?\\s?zits|loveseat|rond|ova|vierkant|rechthoek|driehoek|zeshoek|asymm|hoek|ligdeel|element|longue|ottomane|\\bbank|klein|groot|middel|hoog|laag|medium|\\bxl|enkel|dubbel|deur|\\bla(de|den)?\\b|schuif|ordner|\\boh\\b|\\bkap|lamp|tafel|recht|smal|breed|module|poef|\\bbol|ring|bedbank"
+  },
+  {
+   "soort": "bekleding",
+   "patroon": "gestoffeerd|hout|leer|leren|multiplex|laminaat|fineer|riet|touw|jute|keramiek|marmer|kuip|schaal|metaal|metalen|staal|stalen|alumin|beuken|eiken|essen|zitting|zitkussen|rand"
+  },
+  {
+   "soort": "overig",
+   "patroon": "stapelbaar|akoestisch|\\bbies\\b|nagels|demontabel|handgreep|bariatrisch"
+  }
+ ],
+ "indeling": [
+  {
+   "uitleg": "Banken alleen op zitmaat (gebruiker, 22 december 2026). Geldt als de meeste versies een zitmaat hebben; de rest komt onder de naam bij rest.",
+   "soort": "^(?!voeten).*bank$",
+   "kenmerk": "^(\\d+(?:,\\d+)?-zits|loveseat)$",
+   "rest": "Overige opstellingen en delen"
+  }
+ ]
+}
