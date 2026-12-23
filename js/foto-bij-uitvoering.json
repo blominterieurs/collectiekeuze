@@ -1,0 +1,53 @@
+{
+ "uitleg": "Eén foto hoort bij de uitvoering die erop staat. Per leverancier: bestandsnaam van de foto en de codes die deze foto mogen tonen; andere uitvoeringen tonen hem niet. Alleen opnemen als zeker is wat er op de foto staat. Een andere, nieuwe foto valt hier niet onder en verschijnt vanzelf.",
+ "foto": {
+  "havee": {
+   "fd8d89df95733514e0e6fe586d406096.png": [
+    "COAST 3½ zitbank incl. armen"
+   ],
+   "1bfa87718f546f0df781eb3680b991c9.png": [
+    "SKY 3½ zitbank incl. armen"
+   ],
+   "c532ad9e9b444b9ecfbd1325569de7a8.png": [
+    "SOURCE 4 zitbank"
+   ],
+   "9857c85050295628d613b471c26848a9.png": [
+    "Santo-standaard 3 zitbank"
+   ]
+  },
+  "sofabed": {
+   "14b94e889334b7dce5fab5d0729d0425.png": [
+    "Glamora bedbank 140"
+   ],
+   "9b7e4c4b23d50be3e45c8d022b225dda.png": [
+    "Damien 1402"
+   ]
+  },
+  "contractin": {
+   "79b95ede5a63bd7a77a3a9e29ffd2ab4.png": [
+    "Gent Metal/A-armchair"
+   ]
+  },
+  "brees": {
+   "2edb1e91d3aa4f0550a7ce9eb9979f7d.png": [
+    "THOR CLOUDY ASYMMETRISCH EETTAFEL"
+   ],
+   "2579caacf013442185dbd9a3b395753c.png": [
+    "LIBRA SALONTAFEL - OVAAL"
+   ]
+  },
+  "piaval-contract": {
+   "384ce2692f4175391dfdb9d6c67b95b1.png": [
+    "48-13/3"
+   ],
+   "3a8a7db4f9ace2bbfbb482d1d4c54c6c.png": [
+    "118/B5"
+   ]
+  },
+  "piaval-care": {
+   "4c671de21b9ca03b5bb3ff3f1a132334.png": [
+    "121-11/1"
+   ]
+  }
+ }
+}

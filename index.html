@@ -1968,7 +1968,10 @@ let TYPEN=null, TYPEN_M=null;
 function typeVan(code){ if(TYPEN_M!==M){ TYPEN={}; M.forEach(mm=>mm.v.forEach(y=>{ TYPEN[y.code]=y.type; })); TYPEN_M=M; } return TYPEN[code]; }
 // leveranciers met modelkaarten: de foto wordt altijd getoond; of hij bij de uitvoering hoort, zegt de fotomelding (herkomst_foto)
 const okBron=(x,c)=>{ if(!c||c===x.code) return true; if(typeof modelAan==='function'&&modelAan()) return true; const t=typeVan(c); return !t||!x.type||t===x.type; };
-function fotoVan(m,x){ return !!x&&x.img!=null&&okBron(x,x.imgc); }
+// één foto hoort bij de uitvoering die erop staat (js/foto-bij-uitvoering.json, alleen geladen als het nieuwe scherm aan staat); een andere uitvoering toont hem niet
+function fotoCodes(x){ const F=((window.BLOM_FOTO_BIJ||{})[SUP?SUP.id:'']), u=F&&IMG[x.img]; if(!u||typeof u!=='string'||u.length>600) return null; return F[u.split('?')[0].split('/').pop()]||null; }
+function fotoVanAnder(x){ const c=fotoCodes(x); return !!c&&!c.includes(x.code); }
+function fotoVan(m,x){ return !!x&&x.img!=null&&okBron(x,x.imgc)&&!fotoVanAnder(x); }
 // zelfde artikelcode anders geschreven (bijvoorbeeld 140T/1 en 140/T1): de foto hoort bij dit artikel, dus exact
 const codeN=c=>String(c||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
 function zelfdeCode(m){ m.v.forEach(y=>{ const fix=e=>{ if(!e||e.img==null||!e.imgc||e.imgc===y.code||codeN(e.imgc)!==codeN(y.code)) return;
@@ -2486,7 +2489,7 @@ var OV=null, OVPAS=null, OVPASB=null, OVKEY=null, OVOUD=null;   // OVPAS en OVPA
 function ovAan(){ return OP_LIVE?OV_LIVE:window.BLOM_VOORSTEL!==''; }
 function voorstel(){ return ovAan()&&modelAan(); }
 let ovWoordenP=null;
-function ovWoorden(){ return ovWoordenP||(ovWoordenP=fetch('js/woordenlijst-keuzes.json',{cache:'no-cache'}).then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); }).then(x=>{ window.BLOM_WOORDEN=x; return fetch('js/niet-op-beeldbank.json',{cache:'no-cache'}).then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); }); }).then(x=>{ window.BLOM_NIET_BB=x.niet||{}; }).catch(e=>{ ovWoordenP=null; console.warn('[woordenlijst]',e); })); }
+function ovWoorden(){ return ovWoordenP||(ovWoordenP=fetch('js/woordenlijst-keuzes.json',{cache:'no-cache'}).then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); }).then(x=>{ window.BLOM_WOORDEN=x; return fetch('js/niet-op-beeldbank.json',{cache:'no-cache'}).then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); }); }).then(x=>{ window.BLOM_NIET_BB=x.niet||{}; return fetch('js/foto-bij-uitvoering.json',{cache:'no-cache'}).then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); }); }).then(x=>{ window.BLOM_FOTO_BIJ=x.foto||{}; }).catch(e=>{ ovWoordenP=null; console.warn('[woordenlijst]',e); })); }
 if(ovAan()) ovWoorden();   // alvast ophalen, dan is de lijst er als een leverancier opent
 // kopie van de series met alleen de artikelen die online staan; m.weg = de rest (id en soort), zodat eerdere keuzes daarop bewaard blijven
 function ovAlleenOnline(ms){ const niet=new Set((window.BLOM_NIET_BB||{})[SUP.id]||[]);   // online in AFAS, maar niet op de beeldbank (js/niet-op-beeldbank.json)
@@ -2494,7 +2497,8 @@ function ovAlleenOnline(ms){ const niet=new Set((window.BLOM_NIET_BB||{})[SUP.id
   const p=m.p.map(q=>Object.assign({},q,{idx:q.idx.filter(i=>nr.has(i)).map(i=>nr.get(i))})).filter(q=>q.idx.length); p.forEach((q,k)=>q.idx.forEach(i=>{ v[i].p=k; })); return Object.assign({},m,{v,p,weg}); }).filter(m=>m.v.length); }
 // eigen foto: gebruiken meer uitvoeringen dezelfde foto, dan hoort hij bij het artikel waarvan de code in de bestandsnaam staat, anders bij het eerste
 // v.sf = algemene foto van de serie (herkomst onbekend artikel): die hoort bij geen enkele uitvoering
-function ovFoto(m,v){ if(v.sf||!fotoVan(m,v)||(v.imgc&&v.imgc!==v.code)) return false;
+function ovFoto(m,v){ if(fotoVan(m,v)&&fotoCodes(v)) return true;   // vastgelegd welke uitvoering op de foto staat: gaat voor
+  if(v.sf||!fotoVan(m,v)||(v.imgc&&v.imgc!==v.code)) return false;
   const sl=x=>fotoKey(x.img)||'i'+x.img, k=sl(v);
   const zelfde=m.v.filter(x=>fotoVan(m,x)&&sl(x)===k&&(!x.imgc||x.imgc===x.code)); if(zelfde.length<2) return true;   // wijst imgc naar een ander artikel, dan is dat de eigenaar
   const u=String(img(v.img)||''), naam=/^https?:/.test(u)?codeN(decodeURIComponent(u.split('/').pop())):'', hit=naam?zelfde.filter(x=>naam.includes(codeN(x.code))).sort((a,b)=>b.code.length-a.code.length)[0]:null;
