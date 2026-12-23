@@ -2492,7 +2492,7 @@ function berekRijen(r0,r,kp,kapL,care,v){ const st=v&&!kapL?stofRij(v,r):null; c
   return (kapL?rij('Lamp','prijslijst, zonder kap',r0[2])+rij('Kap '+esc(kapL.naam),'prijslijst, losse kap',kapL.ink)+rij('Bruto','lamp + kap',r[2],1)
         :kp.incl?rij('Lamp','prijslijst, zonder kap',Math.round((r[2]-kp.incl.ink)*100)/100)+rij('Kap '+esc(kp.incl.naam),'zit in de prijs (zoals AFAS)',kp.incl.ink)+rij('Bruto','lamp + kap',r[2],1)
         :rij('Bruto','prijslijst'+(cat?' · stof cat. '+esc(catNaam(r[0])):'')+(kp.los.length?', zonder kap':''),r[2]))
-      +rij('Netto inkoop',kTxt(r),r[3])
+      +rij('Netto inkoop',kTxt(r)+(SUP&&SUP.id==='top-line'&&PR.k!=null&&Math.abs(r[3]-r[2]*(1-PR.k)-1)<0.011?', + € 1 pootdop':''),r[3])
       +rij('Verreken',PR.t!=null?'+ transport '+pct(PR.t):'',r[4])
       +(st?rij('Eigen stof',fmt(st.mt)+' m × '+eur(PR.com),st.s)+rij('Verreken met stof','',Math.round((r[4]+st.s)*100)/100):'')
       +rij('Verkoop',(PR.o!=null?'× '+fmt(PR.o)+', ':'')+'afgerond op € 5',r[5],1)
