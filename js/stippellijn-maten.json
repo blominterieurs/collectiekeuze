@@ -1,0 +1,392 @@
+{
+ "uitleg": "Oplossing C: maten in cm voor de lijntekening van uitvoeringen zonder foto. Bron: Havee prijslijst 2026 (technische specificaties per model). Dune: hoogte 84/85, Bay: hoogte 78/79 en diepte 86/87, daarvan het midden.",
+ "maten": {
+  "havee": {
+   "Mr & Mrs.Dune Fauteuil rug laag inclusief armen": {
+    "model": "dune",
+    "b": 72,
+    "d": 87,
+    "h": 84.5,
+    "zh": 46
+   },
+   "Santo-standaard 3 ½ zitbank": {
+    "model": "santo",
+    "b": 202,
+    "d": 80,
+    "h": 82,
+    "zh": 44,
+    "schaal": 202
+   },
+   "Santo-standaard 2 ½ zitbank": {
+    "model": "santo",
+    "b": 155,
+    "d": 80,
+    "h": 82,
+    "zh": 44,
+    "schaal": 202
+   },
+   "Santo-standaard 2 zitbank": {
+    "model": "santo",
+    "b": 127,
+    "d": 80,
+    "h": 82,
+    "zh": 44,
+    "schaal": 202
+   },
+   "Santo-hoge rug 3 ½ zitbank": {
+    "model": "santo",
+    "b": 202,
+    "d": 80,
+    "h": 91,
+    "zh": 44,
+    "schaal": 202
+   },
+   "Santo-hoge rug 3 zitbank": {
+    "model": "santo",
+    "b": 182,
+    "d": 80,
+    "h": 91,
+    "zh": 44,
+    "schaal": 202
+   },
+   "Santo-hoge rug 2 ½ zitbank": {
+    "model": "santo",
+    "b": 155,
+    "d": 80,
+    "h": 91,
+    "zh": 44,
+    "schaal": 202
+   },
+   "Santo-hoge rug 2 zitbank": {
+    "model": "santo",
+    "b": 127,
+    "d": 80,
+    "h": 91,
+    "zh": 44,
+    "schaal": 202
+   },
+   "STONE 3 zitbank": {
+    "model": "stone",
+    "b": 216,
+    "d": 81,
+    "h": 80,
+    "zh": 44,
+    "schaal": 236
+   },
+   "STONE 2 ½ zitbank": {
+    "model": "stone",
+    "b": 196,
+    "d": 81,
+    "h": 80,
+    "zh": 44,
+    "schaal": 236
+   },
+   "STONE 2 zitbank": {
+    "model": "stone",
+    "b": 176,
+    "d": 81,
+    "h": 80,
+    "zh": 44,
+    "schaal": 236
+   },
+   "SAND 3 ½ zit + armen": {
+    "model": "sand",
+    "b": 258,
+    "d": 90,
+    "h": 79,
+    "zh": 44,
+    "schaal": 258
+   },
+   "SAND 2 ½ zit + armen": {
+    "model": "sand",
+    "b": 198,
+    "d": 90,
+    "h": 79,
+    "zh": 44,
+    "schaal": 258
+   },
+   "SAND 2 zit + armen": {
+    "model": "sand",
+    "b": 168,
+    "d": 90,
+    "h": 79,
+    "zh": 44,
+    "schaal": 258
+   },
+   "SAND Loveseat + armen": {
+    "model": "sand",
+    "b": 128,
+    "d": 90,
+    "h": 79,
+    "zh": 44,
+    "schaal": 258
+   },
+   "LAKE 3½ zit inclusief standaard rugdeel inclusief armen": {
+    "model": "lake",
+    "b": 235,
+    "d": 83,
+    "h": 85,
+    "zh": 44,
+    "schaal": 235
+   },
+   "LAKE 3 zit inclusief standaard rugdeel inclusief armen": {
+    "model": "lake",
+    "b": 215,
+    "d": 83,
+    "h": 85,
+    "zh": 44,
+    "schaal": 235
+   },
+   "LAKE 2½ zit inclusief standaard rugdeel inclusief armen": {
+    "model": "lake",
+    "b": 195,
+    "d": 83,
+    "h": 85,
+    "zh": 44,
+    "schaal": 235
+   },
+   "LAKE 2 zit inclusief standaard rugdeel inclusief armen": {
+    "model": "lake",
+    "b": 175,
+    "d": 83,
+    "h": 85,
+    "zh": 44,
+    "schaal": 235
+   },
+   "LAKE loveseat inclusief standaard rugdeel inclusief armen": {
+    "model": "lake",
+    "b": 130,
+    "d": 83,
+    "h": 85,
+    "zh": 44,
+    "schaal": 235
+   },
+   "PACIFIC 3 ½ zitbank incl. armen": {
+    "model": "pacific",
+    "b": 232,
+    "d": 88,
+    "h": 77,
+    "zh": 43,
+    "schaal": 232
+   },
+   "PACIFIC 2 ½ zitbank incl. armen": {
+    "model": "pacific",
+    "b": 192,
+    "d": 88,
+    "h": 77,
+    "zh": 43,
+    "schaal": 232
+   },
+   "PACIFIC 2 zitbank incl. armen": {
+    "model": "pacific",
+    "b": 172,
+    "d": 88,
+    "h": 77,
+    "zh": 43,
+    "schaal": 232
+   },
+   "PACIFIC Loveseat incl. armen": {
+    "model": "pacific",
+    "b": 127,
+    "d": 88,
+    "h": 77,
+    "zh": 43,
+    "schaal": 232
+   },
+   "SKY 4 zitbank incl. armen": {
+    "model": "sky",
+    "b": 250,
+    "d": 81,
+    "h": 78,
+    "zh": 44,
+    "schaal": 250
+   },
+   "SKY 3 zitbank incl. armen": {
+    "model": "sky",
+    "b": 210,
+    "d": 81,
+    "h": 78,
+    "zh": 44,
+    "schaal": 250
+   },
+   "SKY 2½ zitbank incl. armen": {
+    "model": "sky",
+    "b": 190,
+    "d": 81,
+    "h": 78,
+    "zh": 44,
+    "schaal": 250
+   },
+   "SKY 2 zitbank incl. I incl. armen": {
+    "model": "sky",
+    "b": 170,
+    "d": 81,
+    "h": 78,
+    "zh": 44,
+    "schaal": 250
+   },
+   "SKY Love seat incl. armen": {
+    "model": "sky",
+    "b": 145,
+    "d": 81,
+    "h": 78,
+    "zh": 44,
+    "schaal": 250
+   },
+   "SKY 2 zitbank incl. I excl. armen": {
+    "model": "sky",
+    "b": 155,
+    "d": 81,
+    "h": 78,
+    "zh": 44,
+    "zonderArm": 1,
+    "schaal": 250
+   },
+   "SKY Love seat excl. armen": {
+    "model": "sky",
+    "b": 130,
+    "d": 81,
+    "h": 78,
+    "zh": 44,
+    "zonderArm": 1,
+    "schaal": 250
+   },
+   "SOURCE 3½ zitbank": {
+    "model": "source",
+    "b": 225,
+    "d": 84,
+    "h": 84,
+    "zh": 44,
+    "schaal": 245
+   },
+   "SOURCE 3 zitbank": {
+    "model": "source",
+    "b": 205,
+    "d": 84,
+    "h": 84,
+    "zh": 44,
+    "schaal": 245
+   },
+   "SOURCE 2½ zitbank": {
+    "model": "source",
+    "b": 185,
+    "d": 84,
+    "h": 84,
+    "zh": 44,
+    "schaal": 245
+   },
+   "SOURCE 2 zitbank incl.": {
+    "model": "source",
+    "b": 165,
+    "d": 84,
+    "h": 84,
+    "zh": 44,
+    "schaal": 245
+   },
+   "SOURCE Love seat": {
+    "model": "source",
+    "b": 140,
+    "d": 84,
+    "h": 84,
+    "zh": 44,
+    "schaal": 245
+   },
+   "2350 3 ½ zitbank": {
+    "model": "m2350",
+    "b": 210,
+    "d": 90,
+    "h": 84,
+    "zh": 44,
+    "schaal": 210
+   },
+   "2350 2 ½ zitbank": {
+    "model": "m2350",
+    "b": 170,
+    "d": 90,
+    "h": 84,
+    "zh": 44,
+    "schaal": 210
+   },
+   "2350 2 zitbank": {
+    "model": "m2350",
+    "b": 150,
+    "d": 90,
+    "h": 84,
+    "zh": 44,
+    "schaal": 210
+   },
+   "Bologna-standaard 3 ½ zitbank": {
+    "model": "bologna",
+    "b": 214,
+    "d": 80,
+    "h": 82,
+    "zh": 44,
+    "schaal": 214
+   },
+   "Bologna-standaard 3 zitbank": {
+    "model": "bologna",
+    "b": 194,
+    "d": 80,
+    "h": 82,
+    "zh": 44,
+    "schaal": 214
+   },
+   "Bologna-standaard 2 ½ zitbank": {
+    "model": "bologna",
+    "b": 167,
+    "d": 80,
+    "h": 82,
+    "zh": 44,
+    "schaal": 214
+   },
+   "BAY 3 zitbank incl. armen": {
+    "model": "bay",
+    "b": 202,
+    "d": 86.5,
+    "h": 78.5,
+    "zh": 44,
+    "schaal": 222
+   },
+   "BAY 2½ zitbank incl. armen": {
+    "model": "bay",
+    "b": 182,
+    "d": 86.5,
+    "h": 78.5,
+    "zh": 44,
+    "schaal": 222
+   },
+   "BAY 2 zitbank incl. armen": {
+    "model": "bay",
+    "b": 162,
+    "d": 86.5,
+    "h": 78.5,
+    "zh": 44,
+    "schaal": 222
+   },
+   "COAST 3 zitbank incl. armen": {
+    "model": "coast",
+    "b": 208,
+    "d": 87,
+    "h": 82,
+    "zh": 44,
+    "schaal": 228
+   },
+   "COAST 2½ zitbank incl. armen": {
+    "model": "coast",
+    "b": 188,
+    "d": 87,
+    "h": 82,
+    "zh": 44,
+    "schaal": 228
+   },
+   "COAST 2 zitbank incl. armen": {
+    "model": "coast",
+    "b": 168,
+    "d": 87,
+    "h": 82,
+    "zh": 44,
+    "schaal": 228
+   }
+  }
+ }
+}

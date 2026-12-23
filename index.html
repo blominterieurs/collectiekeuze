@@ -1260,6 +1260,8 @@ body.swv #what{display:none}
 .ov2 .ovsub{padding-left:26px}.ov2 .ovr button:not(.ovm):not(.ovft){width:38px;height:36px;font-size:16px}.ov2 .ovr .ovft{width:38px;height:38px}.ov2 .ovz{gap:6px;padding:8px 14px}
 .ov2.k1 .ovr>span>b+small{margin-right:10px}.ov2.k1 .ovkp{display:none}.ov2.k1{padding-top:8px}.ov2.k1 .ovt2{padding:6px 12px}.ov2.k1 .ovt2 .ovnm{font-size:19px}.ov2.k1 .ovt2 p:not(.ovopf){display:none}.ov2.k1 .ovr{padding:2px 12px}.ov2.k1 .ovsub{padding-left:18px}.ov2.k1 .ovr>span>small+small{display:none}.ov2.k1 .ovr em{padding:7px 0}.ov2.k1 .ovr button:not(.ovm):not(.ovft){height:32px}.ov2.k1 .ovz{gap:5px;padding:6px 12px}.ov2.k1 .dseg button{height:30px}.ov2.k1 .ovz .eye{display:none}
 .ov2.k3 .ovf2{position:absolute;top:4px;right:6px;width:104px;height:58px!important}.ov2.k3 .ovf2 img{padding:0}.ov2.k3 .ovf2 .dzoom{display:none}.ov2.k3 .ovt2{border-top:0;min-height:66px;padding-right:118px}.ov2.k2 .ovsub .ovm{display:none}.ov2.k2 .dlb{height:26px;padding:0 6px;font-size:11.5px}
+img[src^="data:image/svg"]{object-position:center!important}
+.fmeld.ftek{color:var(--ink);background:#fff;border-color:var(--n300)}
 .ovpr{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
 .ovpas{min-height:36px;padding:0 12px;border:1px solid var(--ink);background:#fff;font:500 12.5px/1 var(--body);color:var(--ink);cursor:pointer}
 /* telefoon: geen vastgeplakte fotokaart en in stap 2 schuift alles mee behalve de knoppen, anders blijft er op een telefoon maar een smalle strook over om te scrollen */
@@ -1455,6 +1457,7 @@ body.swv #what{display:none}
 <script src="js/vendor/supabase-2.118.0.js"></script>
 <script src="js/config.js"></script>
 <script src="js/blom-supabase.js"></script>
+<script src="js/stippellijn.js"></script>
 <script>
 (function(){
 const $=id=>document.getElementById(id);
@@ -1529,6 +1532,7 @@ async function loadSup(id){
   SUP=s; ls.set('blom-ck-sup',SUP.id);
   DATA=cache[SUP.id]||(cache[SUP.id]=await dfetch('data/'+SUP.id+'.json').then(r=>r.json()));
   if(ovAan()) await ovWoorden();
+  if(OPL_C) await tekenLijst();
   if(SUP.id!==s.id) return;   // intussen een andere leverancier gekozen
   M=DATA.models; if(ovAan()&&ovBeeldbank()){ M=ovAlleenOnline(DATA.models); const V=M.flatMap(m=>m.v), eerst=SUP.variants0==null?SUP.variants||0:SUP.variants0; SUP.variants0=eerst; if(SUP.nietOpgenomen0==null&&SUP.nietOpgenomen!=null) SUP.nietOpgenomen0=SUP.nietOpgenomen; if(SUP.nietOpgenomen0!=null) SUP.nietOpgenomen=SUP.nietOpgenomen0+DATA.models.reduce((n,m)=>n+m.v.length,0)-V.length; SUP.models=M.length; SUP.variants=V.length; SUP.inAfas=V.filter(v=>v.inA).length; }
   byId={}; M.forEach((m,i)=>{m.i=i; byId[m.id]=m; zelfdeCode(m); if(HOUTCODE_SUPS[DATA.sup]) afwerkingUitCode(m); zusterFoto(m);});
@@ -1544,6 +1548,7 @@ async function loadSup(id){
     const nodig=new Set(); M.forEach(m=>m.v.forEach(v=>{ if(v.img!=null) nodig.add(v.img); const z=v.zijden||{}; for(const s in z) if(z[s]&&z[s].img!=null) nodig.add(z[s].img); }));
     FOTOS_VOL=[...nodig].every(i=>DATA.fotos[i]!=null);
     if(FOTOS_VOL){ for(let n=0;n<(DATA.chunks||0);n++) loadedChunks[n]=Promise.resolve(true); M.forEach(m=>(m.ch||[]).forEach(c=>{ loadedChunks[c]=Promise.resolve(true); })); } }
+  tekenFotos();
   forced=null; hist=[]; cur=null; PR=null; prState='wait';
   $('hSup').textContent=SUP.short||SUP.name; $('hDate').textContent='geïmporteerd op '+dstr(); $('hDate').title='Momentopname: data geïmporteerd op '+dstr();
   D=loadLocal(); TEAM={}; OV=null; subscribe(); loadPrices();
@@ -1977,7 +1982,7 @@ const okBron=(x,c)=>{ if(!c||c===x.code) return true; if(typeof modelAan==='func
 // één foto hoort bij de uitvoering die erop staat (js/foto-bij-uitvoering.json, alleen geladen als het nieuwe scherm aan staat); een andere uitvoering toont hem niet
 function fotoCodes(x){ const F=((window.BLOM_FOTO_BIJ||{})[SUP?SUP.id:'']), u=F&&IMG[x.img]; if(!u||typeof u!=='string'||u.length>600) return null; return F[u.split('?')[0].split('/').pop()]||null; }
 // het hoofdartikel, of de uitvoering die op de foto staat als het hoofdartikel die foto niet meer toont
-function fotoStart(m,g){ return fotoVanAnder(g.hoofd)&&g.vs.find(v=>fotoVan(m,v))||g.hoofd; }
+function fotoStart(m,g){ if(g.hoofd.tek) return g.vs.find(v=>fotoVan(m,v)&&!v.tek)||g.hoofd; return fotoVanAnder(g.hoofd)&&g.vs.find(v=>fotoVan(m,v))||g.hoofd; }
 function fotoVanAnder(x){ const c=fotoCodes(x); return !!c&&!c.includes(x.code); }
 function fotoVan(m,x){ return !!x&&x.img!=null&&okBron(x,x.imgc)&&!fotoVanAnder(x); }
 // zelfde artikelcode anders geschreven (bijvoorbeeld 140T/1 en 140/T1): de foto hoort bij dit artikel, dus exact
@@ -2495,7 +2500,13 @@ function bindCard(m){
 const OV_LIVE=false;
 var OV=null, OVPAS=null, OVPASB=null, OVKEY=null, OVOUD=null;   // OVPAS en OVPASB = serie en foto die vanuit Resultaten worden aangepast
 function ovAan(){ return OP_LIVE?OV_LIVE:window.BLOM_VOORSTEL!==''; }
-function voorstel(){ return ovAan()&&modelAan(); }
+// oplossing C (gebruiker, 23 december 2026): het oude scherm blijft, met een lijntekening op maat bij elke uitvoering zonder foto. Het nieuwe scherm van oplossing A staat hier uit
+const OPL_C=true;
+function voorstel(){ return !OPL_C&&ovAan()&&modelAan(); }
+// maakt voor elke uitvoering zonder foto een lijntekening uit js/stippellijn-maten.json en zet die op de plek van de foto; komt er een echte foto, dan verdwijnt de tekening vanzelf
+let TEKEN_P=null; function tekenLijst(){ return TEKEN_P||(TEKEN_P=fetch('js/stippellijn-maten.json',{cache:'no-cache'}).then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); }).then(x=>{ window.BLOM_TEKEN=x.maten||{}; }).catch(e=>{ TEKEN_P=null; console.warn('[lijntekening]',e); })); }
+function tekenFotos(){ const L=(window.BLOM_TEKEN||{})[SUP.id]; if(!OPL_C||!L||!window.STIPPELLIJN) return; M.forEach(m=>m.v.forEach(v=>{ const o=L[v.code]; if(!o||(fotoVan(m,v)&&!v.tek)) return; const svg=STIPPELLIJN.teken(o); if(!svg) return; const k='teken-'+v.code;
+  IMG[k]='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg.replace('</svg>','<desc>'+esc(v.code)+'</desc></svg>')); v.img=k; v.imgc=v.code; v.imgq='exact'; v.tek=true; v.hf=''; delete v.zijden; delete v.zijde; delete v.sf; })); }
 let ovWoordenP=null;
 function ovWoorden(){ return ovWoordenP||(ovWoordenP=fetch('js/woordenlijst-keuzes.json',{cache:'no-cache'}).then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); }).then(x=>{ window.BLOM_WOORDEN=x; return fetch('js/niet-op-beeldbank.json',{cache:'no-cache'}).then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); }); }).then(x=>{ window.BLOM_NIET_BB=x.niet||{}; return fetch('js/foto-bij-uitvoering.json',{cache:'no-cache'}).then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); }); }).then(x=>{ window.BLOM_FOTO_BIJ=x.foto||{}; }).catch(e=>{ ovWoordenP=null; console.warn('[woordenlijst]',e); })); }
 if(ovAan()) ovWoorden();   // alvast ophalen, dan is de lijst er als een leverancier opent
@@ -2974,6 +2985,7 @@ const zonderMaat=p=>{ let x=p; MAAT_IN.forEach(re=>{ x=x.replace(re,' '); }); re
 function alleenMaat(m,g){ const zonder=t=>{ const a=tegelArt(m,t)||mvOf(m,t.main), naam=(a&&a.kort)||g.tl[t.main]||''; return naam.split(' · ').map(p=>p.trim()).filter(p=>p&&!MAATDEEL.test(p)).map(zonderMaat).filter(Boolean).join(' · ')||'Standaard'; };
   const namen=new Set(g.tiles.map(zonder)); return namen.size===1; }
 function fotoMelding(m,cur,pv){ const geen={html:'',code:cur.code}; if(!pv||!fotoVan(m,pv)) return geen;
+  if(pv.tek) return {code:cur.code, html:'<div class="fmeld ftek" role="note"><span>Lijntekening op maat, nog geen foto</span></div>'};
   const hf=String(pv.hf||''); if(!hf) return geen;
   // eigen melding uit Supabase: herkomst_foto 'Melding: <tekst>' toont die tekst letterlijk, bijvoorbeeld bij een kussen op een foto van de stoel (gebruiker, 21 december 2026)
   const em=hf.match(/^Melding:\s*(.+?)\s*$/); if(em) return {code:cur.code, html:'<div class="fmeld" role="note">'+FMELD_ICO+'<span><b>Let op:</b> '+esc(em[1])+'</span></div>'};
