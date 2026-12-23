@@ -2554,6 +2554,7 @@ function ovStart(m,oud){ const B=ovBlokken(m), wil=oud?oud.key:OVKEY, blok=B.fin
   if(r&&r.s==='wel'){ const v=m.v.find(x=>vStatus(r,x)==='wel'&&soortVan(m,x)===soortVan(m,kop)), e=v?effOf(r,v.id):{}; oc=e.oc||null; if(e.lab) lab=e.lab.map(y=>y?1:0); }
   else { const c={}; m.v.filter(v=>v.inA&&soortVan(m,v)===soortVan(m,kop)).forEach(v=>{ const k=sigOf(afasOc(v),labOf(v)); c[k]=(c[k]||0)+1; }); const top=Object.keys(c).sort((a,b)=>c[b]-c[a])[0]; if(top){ const [o,l]=top.split('|'); oc=o; lab=[...l].map(Number); } }
   OV={m,B,key,G,kop,sf,deel,aan,oc,lab,op:{},twee:false,vuil:false};
+  const nk=G.flatMap(g=>g.ks).length; if(nk>1&&nk<=6) OV.op['*']=true;   // prijzen per keuze op scherm 1 standaard open als het past (gebruiker, 23 december 2026)
   if(OVPAS===m.id){ OVPAS=OVPASB=null; OV.vanRes=true; if(G.flatMap(g=>g.ks).length>1&&r&&r.s==='wel') OV.twee=OV.vuil=true; } }
 // verkoopprijs van een productsoort: laagste tot hoogste vanaf-prijs
 const ovEur=n=>'€\u00a0'+Math.round(n).toLocaleString('nl-NL');
