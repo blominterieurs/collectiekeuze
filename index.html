@@ -1254,6 +1254,12 @@ body.swv #what{display:none}
 .ovr button.on:not(.ovm):not(.ovft){background:var(--ink);color:#fff}.ovr button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .ovz{display:grid;gap:8px;padding:12px 14px;border-top:1px solid var(--ink)}.ovr+.ovz{border-top:0}.actions.ovk .what{display:none}
 .movr{display:grid;gap:3px;padding:8px 10px 12px 74px;border-bottom:1px solid var(--n300);font-size:12.5px;line-height:1.4}.movr i{font-style:normal;display:inline-block;width:18px}.movr .movv{color:var(--g400)}.mrow:has(+.movr){border-bottom:0}
+/* scherm 2 past zonder scrollen: de foto vult de ruimte die over is, ovPas() kiest de trap (k1 = compacter, k2 = zonder prijslinks, k3 = foto naast de naam) */
+.ov2{padding-bottom:8px}.ov2 .ovk{position:relative}.ov2 .ovt2{padding:9px 14px}.ov2 .ovt2 .ovnm{font-size:21px}.ov2 .ovt p.ovopf{margin-top:3px;font-size:14px}
+.ov2 .ovr{padding:5px 14px}.ov2 .ovr>span>b{display:inline;margin-right:7px}.ov2 .ovr>span>b+small{display:inline}.ov2 .ovr>span>small+small{display:inline-block;margin-right:10px}.ov2 .ovr .ovm{display:inline-block;padding:0;min-height:0;font-size:12px}.ov2 .ovr em{padding:9px 0}
+.ov2 .ovsub{padding-left:26px}.ov2 .ovr button:not(.ovm):not(.ovft){width:38px;height:36px;font-size:16px}.ov2 .ovr .ovft{width:38px;height:38px}.ov2 .ovz{gap:6px;padding:8px 14px}
+.ov2.k1 .ovr>span>b+small{margin-right:10px}.ov2.k1 .ovkp{display:none}.ov2.k1{padding-top:8px}.ov2.k1 .ovt2{padding:6px 12px}.ov2.k1 .ovt2 .ovnm{font-size:19px}.ov2.k1 .ovt2 p:not(.ovopf){display:none}.ov2.k1 .ovr{padding:2px 12px}.ov2.k1 .ovsub{padding-left:18px}.ov2.k1 .ovr>span>small+small{display:none}.ov2.k1 .ovr em{padding:7px 0}.ov2.k1 .ovr button:not(.ovm):not(.ovft){height:32px}.ov2.k1 .ovz{gap:5px;padding:6px 12px}.ov2.k1 .dseg button{height:30px}.ov2.k1 .ovz .eye{display:none}
+.ov2.k3 .ovf2{position:absolute;top:4px;right:6px;width:104px;height:58px!important}.ov2.k3 .ovf2 img{padding:0}.ov2.k3 .ovf2 .dzoom{display:none}.ov2.k3 .ovt2{border-top:0;min-height:66px;padding-right:118px}.ov2.k2 .ovsub .ovm{display:none}.ov2.k2 .dlb{height:26px;padding:0 6px;font-size:11.5px}
 .ovpr{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
 .ovpas{min-height:36px;padding:0 12px;border:1px solid var(--ink);background:#fff;font:500 12.5px/1 var(--body);color:var(--ink);cursor:pointer}
 /* telefoon: geen vastgeplakte fotokaart en in stap 2 schuift alles mee behalve de knoppen, anders blijft er op een telefoon maar een smalle strook over om te scrollen */
@@ -2604,15 +2610,22 @@ function ovScherm2(){ const {m,kop,G,sf}=OV, src=sideImg(kop), kanV=vs=>vs.lengt
       return '<div class="ovr'+(open?' ovo':'')+'"><span>'+tekst(nm,g.vs)+(meer?ovKnop('data-ovd="'+i+'"','d'+i,open,(aan===g.ks.length?'':aan+' van ')+g.ks.length+' keuzes'+(g.ks.map(k=>k.naam).join(', ').length<=36?': '+esc(g.ks.map(k=>k.naam.toLowerCase()).join(', ')):''),'Verberg keuzes'):prijs(g.vs,'s'+i))+'</span>'+(vast?'<em>op de foto</em>':vink(st,'data-ovs="'+i+'"','s'+i,nm))+'</div>'
         +(meer?(open?g.ks.map((k,n)=>{ const sl=i+'-'+n; return '<div class="ovr ovsub">'+klein(k.vs)+'<span>'+tekst(k.naam,k.vs)+prijs(k.vs,sl)+'</span>'+(!sf&&k.vs.includes(kop)?'<em>op de foto</em>':vink(OV.aan[k.key]?1:0,'data-ovs="'+i+'" data-n="'+n+'"','s'+sl+'-',nm+' '+k.naam))+'</div>'+onder(k.vs,sl); }).join(''):''):onder(g.vs,'s'+i)); }).join('')
     +ovZicht()+'</div>'; }
+// scherm 2 zonder scrollen (gebruiker, 23 december 2026): eerst de foto kleiner, dan compacter, dan de foto naast de naam
+function ovPas(){ const o=$('sSwipe').querySelector('.ov2'), k=o&&o.querySelector('.ovk'), f=o&&o.querySelector('.ovf2'), mn=$('main'); if(!k) return; const eind=k.querySelector('.ovv')?1:3;   // staat er een prijsberekening open, dan blijven de knoppen zichtbaar (dan mag het langer worden)
+  for(let i=0;i<4;i++){ [1,2,3].forEach(n=>o.classList.toggle('k'+n,i>=n)); if(f) f.style.height='0px';
+    const vrij=mn.clientHeight-(k.getBoundingClientRect().bottom-mn.getBoundingClientRect().top+mn.scrollTop)-10, min=!f?0:[170,120,90][i];
+    if(vrij>=min||i===eind){ if(f) f.style.height=i===3?'':Math.max(90,Math.min(vrij,460))+'px'; return; } } }
+window.addEventListener('resize',()=>{ if(OV&&OV.twee) ovPas(); });
 function renderOv(m,soft){ const oud=OV&&OV.m===m?OV:null; if(!oud) soft=false; cur=m; curB=null; ovStart(m,oud); curVi=m.v.indexOf(OV.kop);
   const sec=$('sSwipe'), keep=$('main').scrollTop, foc=document.activeElement&&document.activeElement.dataset?document.activeElement.dataset.ovk:null, c0=counts(D,M), done=c0.w+c0.n, nB=OV.B.length, K=ovAlleK(), n=K.filter(k=>OV.aan[k.key]).length;
-  sec.innerHTML=vergelijkHTML()+'<div class="ov"><div class="ovkp">serie '+Math.min(done+1,M.length)+' van '+M.length+(nB>1?' · soort '+(OV.B.findIndex(b=>b.key===OV.key)+1)+' van '+nB:'')+'</div>'+(OV.twee?ovScherm2():ovScherm1())+'</div>';
+  sec.innerHTML=(OV.twee?'':vergelijkHTML())+'<div class="ov'+(OV.twee?' ov2':'')+'"><div class="ovkp">serie '+Math.min(done+1,M.length)+' van '+M.length+(nB>1?' · soort '+(OV.B.findIndex(b=>b.key===OV.key)+1)+' van '+nB:'')+'</div>'+(OV.twee?ovScherm2():ovScherm1())+'</div>';
   $('actions').classList.add('soort','ovk'); $('noTxt').textContent=OV.twee?(OV.vanRes?'Annuleren':'Terug'):'Nee'; $('yesTxt').textContent=OV.twee?n===K.length?'Opslaan':'Opslaan · '+n+' van '+K.length:'Ja';
   $('noIco').innerHTML=OV.twee?'':NO(20); $('yesIco').innerHTML=OK(20); $('bNo').disabled=$('bYes').disabled=false; $('bUndo').disabled=!hist.length||OV.twee; updPbar(null); updMini(); $('main').scrollTop=soft?keep:0;
   const Q=(s,f)=>sec.querySelectorAll(s).forEach(x=>x.onclick=()=>{ f(x); OV.vuil=true; renderOv(m,true); });
   Q('[data-ovm]',x=>{ OV.op[x.dataset.ovm]=!OV.op[x.dataset.ovm]; }); Q('[data-ovb]',x=>{ OV.ber=OV.ber===x.dataset.ovb?null:x.dataset.ovb; }); Q('[data-ovs]',x=>{ const g=OV.G[+x.dataset.ovs], w=x.dataset.w==='1'; (x.dataset.n!=null?[g.ks[+x.dataset.n]]:g.ks).forEach(k=>{ OV.aan[k.key]=w||(!OV.sf&&k.vs.includes(OV.kop)); }); }); Q('[data-ovd]',x=>{ OV.op['k'+x.dataset.ovd]=x.getAttribute('aria-expanded')!=='true'; }); Q('[data-ovoc]',x=>{ OV.oc=x.dataset.ovoc; }); Q('[data-ovlab]',x=>{ const j=+x.dataset.ovlab; OV.lab[j]=OV.lab[j]?0:1; });
   sec.querySelectorAll('[data-ovft]').forEach(x=>x.onclick=()=>openZoom(m,+x.dataset.ovft));
   const zf=$('ovfoto'); if(zf&&sideImg(OV.kop)) zf.onclick=()=>openZoom(m,curVi);
+  if(OV.twee) ovPas();
   if(foc){ const f=sec.querySelector('[data-ovk="'+CSS.escape(foc)+'"]'); if(f) f.focus({preventScroll:true}); }
   if(!OV.klaar){ OV.klaar=true; ensureImgs([m,...queue().slice(0,3)]).then(()=>{ if(view==='swipe'&&OV&&OV.m===m) renderOv(m,true); }); } }
 // gewone keuzes schrijven: per soort welke artikelen je houdt (ids); ov = de ✓ en ✕ per artikel
