@@ -1096,12 +1096,12 @@ body.swv #what{display:none}
 .s2l.gp{grid-template-columns:24px calc(var(--tekw) + 6px) minmax(0,1fr) 40px}
 .s2l>*{display:grid;grid-column:1/-1;grid-template-columns:subgrid;align-items:center;border-bottom:1px solid var(--n500);box-sizing:border-box}
 .s2l .s2rk{height:24px;font-size:11px;color:var(--g400);white-space:nowrap}.s2l .s2rk span{overflow:hidden;text-overflow:ellipsis}
-.s2l .s2r{height:max(52px,calc(var(--tekh) + 6px));background:#fff;cursor:pointer;font-size:12.5px;white-space:nowrap}
+.s2l .s2r{min-height:max(52px,calc(var(--tekh) + 6px));background:#fff;cursor:pointer;font-size:12.5px;white-space:nowrap}
 .s2l .s2r.nu{box-shadow:inset 0 0 0 2px var(--ink)}.s2l .s2r:focus-visible{outline:2px solid var(--ink);outline-offset:-4px}
 .s2l .s2r.uzx{opacity:.4}.s2l .s2r.uzk{box-shadow:inset 0 0 0 2px #e8833a}
 .s2l .s2rs{display:grid;place-items:center;height:var(--tekh)}.s2l .s2rs img{display:block;width:var(--tekw);height:var(--tekh);object-fit:contain}
 .s2l .s2rs i{font-style:normal;font-size:10.5px;color:var(--g400)}
-.s2l .s2rn{font-family:var(--display);font-weight:500;font-size:13.5px;line-height:1.15;min-width:0;white-space:normal;overflow-wrap:anywhere;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}
+.s2l .s2rn{font-family:var(--display);font-weight:500;font-size:13.5px;line-height:1.15;min-width:0;white-space:normal;overflow-wrap:break-word;padding:3px 0}
 .s2l .s2rp{text-align:right;font-variant-numeric:tabular-nums}.s2l .s2r b.s2rp{font-weight:600}
 .s2l .s2kb{position:static;width:40px;height:48px}.s2l .s2k{width:26px;height:26px}.s2l .s2k svg{width:18px;height:18px}
 .s2l .s2x{width:24px;height:100%;min-height:46px;padding:0;border:0;border-right:1px solid var(--n300);background:none;color:var(--ink);font-size:20px;line-height:1;cursor:pointer;display:grid;place-items:center}.s2l .s2x i{font-style:normal;transition:transform .15s}.s2l .s2x[aria-expanded="true"]{background:var(--ink);color:#fff}.s2l .s2x[aria-expanded="true"] i{transform:rotate(90deg)}.s2l .s2x:focus-visible{outline:2px solid var(--ink);outline-offset:-4px}
@@ -1577,7 +1577,11 @@ async function loadSup(id){
   if(ovAan()) await ovWoorden();
   if(OPL_C) await tekenLijst();
   if(SUP.id!==s.id) return;   // intussen een andere leverancier gekozen
-  M=DATA.models; if(ovAan()&&ovBeeldbank()){ M=ovAlleenOnline(DATA.models); const V=M.flatMap(m=>m.v), eerst=SUP.variants0==null?SUP.variants||0:SUP.variants0; SUP.variants0=eerst; if(SUP.nietOpgenomen0==null&&SUP.nietOpgenomen!=null) SUP.nietOpgenomen0=SUP.nietOpgenomen; if(SUP.nietOpgenomen0!=null) SUP.nietOpgenomen=SUP.nietOpgenomen0+DATA.models.reduce((n,m)=>n+m.v.length,0)-V.length; SUP.models=M.length; SUP.variants=V.length; SUP.inAfas=V.filter(v=>v.inA).length; }
+  // beeldbankregel voor elke leverancier (gebruiker, 21 en 23 december 2026): alleen wat online is en op de beeldbank staat.
+  // Staat van een leverancier niets op de beeldbank (Pedrali), dan blijft de lijst zoals hij is.
+  const opBB=ovAan()&&(ovBeeldbank()||EENSCHERM)?ovAlleenOnline(DATA.models):null;
+  M=DATA.models; if(opBB&&(opBB.length||ovBeeldbank())){ M=opBB; const V=M.flatMap(m=>m.v), eerst=SUP.variants0==null?SUP.variants||0:SUP.variants0; SUP.variants0=eerst; if(SUP.nietOpgenomen0==null&&SUP.nietOpgenomen!=null) SUP.nietOpgenomen0=SUP.nietOpgenomen; if(SUP.nietOpgenomen0!=null) SUP.nietOpgenomen=SUP.nietOpgenomen0+DATA.models.reduce((n,m)=>n+m.v.length,0)-V.length; SUP.models=M.length; SUP.variants=V.length; SUP.inAfas=V.filter(v=>v.inA).length; }
+  if(EENSCHERM) uitvAanvullen();
   byId={}; M.forEach((m,i)=>{m.i=i; byId[m.id]=m; zelfdeCode(m); if(HOUTCODE_SUPS[DATA.sup]) afwerkingUitCode(m); zusterFoto(m);});
   // live: geen knop 'Bekijk als productkaart online collectie' op de swipekaart; geen naamvoorstellen tonen, alleen Blom-namen die in AFAS staan (op het testadres blijven de voorstellen zichtbaar)
   pasCorrectiesToe(SUP.id);
@@ -1675,6 +1679,9 @@ const FLAM='<svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true"><
 let MODEL=null;   // uit Supabase: {artikelnummer: [{model, uit, afas, fin, kort, maatk, mk, kc, kr}]}
 // korte uitvoeringsnaam (standaard in de data-repo) per artikel op v zetten: kort = tegeltitel, maatk = maten die de uitvoering
 // onderscheiden, mk = model kenmerken, kc/kr = controleren en reden (alleen beheerder). Zelfde code meer keer (Bree): op AFAS-nummer of afwerking.
+// leverancier zonder uitvoeringsnamen (Infiniti): het productlabel zonder de soort, 'Stoel · 4 poten' wordt '4 poten'; anders komt het oude scherm
+function uitvAanvullen(){ M.forEach(m=>m.v.forEach(v=>{ if(v.uitv&&v.mod) return; const q=m.p[v.p]||{}, t=q.t||v.type||'', n=String(q.l||'').split(' · ').filter(x=>x&&x.toLowerCase()!==t.toLowerCase()).join(' · ');
+  if(!v.uitv) v.uitv=n?n[0].toUpperCase()+n.slice(1):'Standaard'; if(!v.mod) v.mod=(m.fam+' '+t.toLowerCase()).trim(); })); }
 function kortToepassen(x){ let n=0;
   M.forEach(m=>m.v.forEach(v=>{ const rs=x&&x[v.code]; if(!rs||!rs.length) return;
     const r=rs.length===1?rs[0]:(rs.find(r=>r.afas&&r.afas===v.afas)||rs.find(r=>r.fin===(v.fin||''))); if(!r) return; if(r.hf&&v.hf!==r.hf){ v.hf=r.hf; n++; } if(r.fk!=null) v.fk=r.fk; if(!r.kort) return;
@@ -1683,7 +1690,7 @@ function kortToepassen(x){ let n=0;
 // opnieuw tekenen met de gegevens die later binnenkomen (korte namen, brandvertragend)
 function herteken(){ if(view!=='swipe'||!cur) return;
   try{ if(OV){ renderOv(cur,true); return; }
-    if(S2&&!$('s2').hidden){ const g=alleModellen(S2.m).find(x=>x.basis===S2.b); if(g) S2.g=g; renderS2(); return; }
+    if(S2&&!$('s2').hidden){ const g=alleModellen(S2.m).find(x=>x.basis===S2.b); if(g) s2Groep(g); renderS2(); return; }
     if(F&&F.view==='deck'&&!$('form').hidden) renderDeck(); else renderCard(true); }catch(_){} }
 const tegelMaat=(m,t)=>{ const a=tegelArt(m,t)||mvOf(m,t.main); return a&&a.maatk?a.maatk:''; };
 // model kenmerken één keer per model, voor het frame in de kop: 'greep in rug · frame beuken'
@@ -1844,7 +1851,9 @@ async function progOther(s){ const k=s.id; PROG[k]={busy:1};
   try{ const data=cache[k]||(cache[k]=await dfetch('data/'+k+'.json').then(r=>r.json()));
     let c={}; try{ c=JSON.parse(ls.get('blom-ck-'+me.key+'-'+k)||'{}')||{} }catch(e){}
     if(col){ try{ const sn=await col.doc(me.key+'--'+k).get(); if(sn.exists){ const mc=(sn.data()||{}).c||{}; c=Object.assign({},c); schoonOp(c,mc); for(const x in mc){ if(x===GEWIST) continue; if(!c[x]||(mc[x].t||'')>(c[x].t||'')) c[x]=mc[x]; } } }catch(e){} }
-    const r=counts(c,data.models); PROG[k]={d:r.w+r.n,t:data.models.length}; }
+    // zelfde beeldbankregel als bij het openen, zodat aantallen en voortgang op de startpagina kloppen
+    let ms=data.models; if(EENSCHERM&&ovAan()){ await ovWoorden(); const z=ovAlleenOnline(ms,k); if(z.length){ ms=z; const V=z.flatMap(m=>m.v); s.models=z.length; s.variants=V.length; s.inAfas=V.filter(v=>v.inA).length; } }
+    const r=counts(c,ms); PROG[k]={d:r.w+r.n,t:ms.length}; }
   catch(e){ PROG[k]={err:1}; }
   if(view==='home') renderHome(); }
 const OPEN_GROEP=new Set();
@@ -2590,7 +2599,7 @@ let ovWoordenP=null;
 function ovWoorden(){ return ovWoordenP||(ovWoordenP=fetch('js/woordenlijst-keuzes.json',{cache:'no-cache'}).then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); }).then(x=>{ window.BLOM_WOORDEN=x; return fetch('js/niet-op-beeldbank.json',{cache:'no-cache'}).then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); }); }).then(x=>{ window.BLOM_NIET_BB=x.niet||{}; return fetch('js/links-werken-niet.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}); }).then(x=>{ window.BLOM_LINK_UIT=new Set(x.links||[]); return fetch('js/foto-bij-uitvoering.json',{cache:'no-cache'}).then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); }); }).then(x=>{ window.BLOM_FOTO_BIJ=x.foto||{}; }).catch(e=>{ ovWoordenP=null; console.warn('[woordenlijst]',e); })); }
 if(ovAan()) ovWoorden();   // alvast ophalen, dan is de lijst er als een leverancier opent
 // kopie van de series met alleen de artikelen die online staan; m.weg = de rest (id en soort), zodat eerdere keuzes daarop bewaard blijven
-function ovAlleenOnline(ms){ const niet=new Set((window.BLOM_NIET_BB||{})[SUP.id]||[]);   // online in AFAS, maar niet op de beeldbank (js/niet-op-beeldbank.json)
+function ovAlleenOnline(ms,id){ const niet=new Set((window.BLOM_NIET_BB||{})[id||SUP.id]||[]);   // online in AFAS, maar niet op de beeldbank (js/niet-op-beeldbank.json)
   return ms.map(m=>{ const nr=new Map(), v=[], weg=[]; m.v.forEach((x,i)=>{ if(x.online&&!niet.has(x.code)){ nr.set(i,v.length); v.push(Object.assign({},x)); } else weg.push({id:x.id,b:m.p[x.p].t||''}); });
   const p=m.p.map(q=>Object.assign({},q,{idx:q.idx.filter(i=>nr.has(i)).map(i=>nr.get(i))})).filter(q=>q.idx.length); p.forEach((q,k)=>q.idx.forEach(i=>{ v[i].p=k; })); return Object.assign({},m,{v,p,weg}); }).filter(m=>m.v.length); }
 // eigen foto: gebruiken meer uitvoeringen dezelfde foto, dan hoort hij bij het artikel waarvan de code in de bestandsnaam staat, anders bij het eerste
@@ -3627,6 +3636,12 @@ function s2Maten(m,v){ const d=v.dim||[], sm=schetsLev()?schetsMaat(m,v):null, a
 const eenAan=()=>EENSCHERM&&modelAan();
 function eenTop(){ $('s2').style.setProperty('--eentop',Math.round($('main').getBoundingClientRect().top)+'px'); }
 function eenOpen(m){ $('s2').classList.add('een'); $('s2').inert=false; eenTop(); if(S2&&S2.m===m&&S2.b===curB){ $('s2').hidden=false; renderS2(); return; } eenConcept(); openS2(m,curB); }
+// de tegels zijn opnieuw ingedeeld (korte namen kwamen later binnen): vinkjes, uitzonderingen en de open regel overzetten op de nieuwe tegels
+function s2Groep(g){ const oud=S2.g; S2.g=g; if(oud===g) return; const naar={}; oud.tiles.forEach(t=>t.ids.forEach(id=>{ naar[id]=t.main; }));
+  const om=sel=>{ const n={}; g.tiles.forEach(t=>{ n[t.main]=t.ids.some(id=>sel[naar[id]]); }); return n; }, nieuw=mn=>{ const t=g.tiles.find(x=>x.ids.includes(mn)); return t?t.main:mn; };
+  const st=S2.start?JSON.parse(S2.start):null; S2.sel=om(S2.sel); S2.uz=(S2.uz||[]).map(u=>Object.assign({},u,{tiles:[...new Set(u.tiles.map(nieuw))]})); if(S2.um) S2.um.sel=om(S2.um.sel);
+  S2.hist.forEach(h=>{ if(h) h.sel=om(h.sel); }); S2.cur=nieuw(S2.cur); if(S2.open) S2.open=nieuw(S2.open);
+  if(st){ st.sel=om(st.sel); st.uz=(st.uz||[]).map(u=>Object.assign({},u,{tiles:[...new Set(u.tiles.map(nieuw))]})); S2.start=JSON.stringify(st); } }
 function eenConcept(){ if(!S2||!S2.start) return; const k=s2cKey(S2.m,S2.b), nu=s2Stand(); if(nu!==S2.start) S2C[k]=Object.assign(JSON.parse(nu),{t:new Date().toISOString()}); else delete S2C[k]; saveS2c(); }
 function eenDicht(){ const s=$('s2'); if(!s.classList.contains('een')) return; eenConcept(); S2=null; s.hidden=true; s.inert=false; s.classList.remove('een'); }
 window.addEventListener('resize',()=>{ if($('s2').classList.contains('een')) eenTop(); });

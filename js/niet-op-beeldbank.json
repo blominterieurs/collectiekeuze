@@ -1,5 +1,5 @@
 {
- "uitleg": "Artikelen die online staan maar niet op de beeldbank (nagekeken 22-12-2026). Alleen bij obv Beeldbank; de app toont ze dan niet. Staat een artikel er later wel op, haal de code hier weg.",
+ "uitleg": "Artikelen die online staan maar niet op de beeldbank (nagekeken 22-12-2026). Geldt in test voor elke leverancier met artikelen op de beeldbank; de app toont ze dan niet. Staat een artikel er later wel op, haal de code hier weg.",
  "niet": {
   "jms": [
    "A940D"
@@ -31,6 +31,48 @@
   "softline": [
    "2-474",
    "2-327"
+  ],
+  "brees": [
+   "PANACHE ARM - DRAAI",
+   "CLOUDY - SALONTAFELS",
+   "CLOUDY - HOEKTAFELS",
+   "CLOUDY - BANKTAFEL",
+   "CLOUDY TOP - SALONTAFELS"
+  ],
+  "emliving": [
+   "HASEL 3.5 zits armen 2",
+   "HASEL 3.5 zits armen 1",
+   "HASEL 3.5 zits armen Geen",
+   "HASEL 3 zits armen 2",
+   "HASEL 3 zits armen 1",
+   "HASEL 3 zits armen Geen",
+   "HASEL 2.5 zits armen 2",
+   "HASEL 2.5 zits armen 1",
+   "HASEL 2.5 zits armen Geen",
+   "HASEL 2 zits armen 2",
+   "HASEL 2 zits armen 1",
+   "HASEL 2 zits armen Geen",
+   "HASEL 1.5 zits armen 2",
+   "HASEL 1.5 zits armen 1",
+   "HASEL 1.5 zits armen Geen",
+   "HASEL HOEK",
+   "HASEL CL 80-150-114",
+   "HASEL OTTOMANE"
+  ],
+  "piaval-care": [
+   "57-92/1",
+   "57-102/1",
+   "45-64/3GP",
+   "65-14/2",
+   "65-14/3",
+   "32-15/3"
+  ],
+  "piaval-contract": [
+   "65-14/2",
+   "65-14/3"
+  ],
+  "piaval-promo": [
+   "32-11/T6"
   ]
  }
 }
