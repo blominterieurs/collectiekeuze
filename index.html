@@ -2538,7 +2538,9 @@ const ovMaatNr=n=>{ const m=/^(\d+(?:,\d+)?)-zits( \(loveseat\))?$/i.exec(n); re
 // oplossing B: hebben versies met dezelfde keuzenaam elk een eigen foto, dan zijn het aparte keuzes (behalve banken: die gaan op zitmaat)
 const ovFk=v=>fotoVan(null,v)&&!v.sf?fotoKey(v.img)||'i'+v.img:null;
 function ovFotoNamen(basis,vs,N){ if(/bank$/i.test(basis)) return N; const f={}; vs.forEach((v,i)=>{ const k=ovFk(v), n=N[i].toLowerCase(); if(k) (f[n]=f[n]||new Set()).add(k); });
-  return N.map((n,i)=>{ const s=f[n.toLowerCase()]; return s&&s.size>1?(vs[i].uitv?ovUitv(vs[i]):vs[i].code):n; }); }
+  const R=N.map((n,i)=>{ const s=f[n.toLowerCase()]; return s&&s.size>1?(vs[i].uitv?ovUitv(vs[i]):vs[i].code):n; }), h={};
+  R.forEach((n,i)=>{ const k=ovFk(vs[i]); if(k) (h[n.toLowerCase()]=h[n.toLowerCase()]||new Set()).add(k); });   // nog steeds dezelfde naam bij verschillende foto's: Blom-naam of code erbij
+  return R.map((n,i)=>{ const s=h[n.toLowerCase()]; if(!s||s.size<2) return n; const b=blomNaam(vs[i]), uniek=b&&vs.every(v=>v===vs[i]||blomNaam(v)!==b); return [n==='Standaard'?'':n,uniek?b:vs[i].code].filter(Boolean).join(' · '); }); }
 function ovKeuzes(g){ const o=[], k={}, N=optB()?ovFotoNamen(g.basis,g.vs,ovGroepen(g.basis,g.vs)):ovGroepen(g.basis,g.vs); g.vs.forEach((v,i)=>{ const n=N[i], s=n.toLowerCase(); if(!k[s]){ k[s]={key:g.basis+'|'+s,naam:n?n[0].toUpperCase()+n.slice(1):'',vs:[]}; o.push(k[s]); } k[s].vs.push(v); }); o.forEach(x=>{ if(!x.naam) x.naam=x.vs.length===1&&x.vs[0].uitv&&!/^[bhd] \d/i.test(x.vs[0].uitv)?ovUitv(x.vs[0]):'Standaard'; });
   if(o.some(x=>ovMaatNr(x.naam)!=null)&&o.filter(x=>ovMaatNr(x.naam)==null).length<=1) o.sort((a,b)=>(ovMaatNr(a.naam)??99)-(ovMaatNr(b.naam)??99)); return o; }
 function ovFam(b){ const s=b.toLowerCase(); return /lamp/.test(s)?'lamp':/stoel|kruk|fauteuil|bank|poef|sofa|chaise|lounge/.test(s)?'zit':/kast|dressoir|wand/.test(s)?'kast':/tafel|bureau/.test(s)?'tafel':''; }
