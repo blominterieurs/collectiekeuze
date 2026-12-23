@@ -1484,7 +1484,7 @@ img[src^="data:image/svg"]{object-position:center!important}
         <li><b>Vink uit wat Blom niet houdt.</b> Alle uitvoeringen staan vooraf aangevinkt. Is de hele soort niets voor Blom? Tik dan op <b>niet houden</b>.</li>
         <li><b>Kies wie het mag zien en de labels.</b> Dat geldt voor alles wat aangevinkt is. Vaak is het al ingevuld met wat nu in AFAS staat; pas het alleen aan als het anders moet.</li>
         <li><b>Opslaan.</b> Daarna komt meteen de volgende soort of serie. Vergist? Met <b>↶</b> zet je je laatste keuze terug.</li>
-        <li><b>Lijst of blokjes.</b> In het menu kies je bij <b>Uitvoeringen tonen als</b> wat je prettig vindt.</li>
+        <li><b>Lijst of blokjes.</b> In het menu kies je bij <b>Uitvoeringen tonen als</b> wat je prettig vindt. Bij <b>Details tonen als</b> kies je of <b>›</b> een paneel opent of de regel uitklapt.</li>
         <li class="alleenpc"><b>Op de computer gaat het sneller met het toetsenbord.</b> De toetsen staan onder de knoppen.</li>
         <li class="alleenbeheer"><b>Beheerders</b> zien bij <b>Resultaten</b> de keuzes van iedereen en downloaden daar de Excel.</li>
       </ol>
@@ -3670,8 +3670,8 @@ function s2Delen(m,t){ const v=tegelArt(m,t)||mvOf(m,t.main), D=belowHTML(m,v,''
 function s2Paneel(m,g,t){ const E=s2Delen(m,t), tabs=[PRIJS()?['prijs','Prijzen']:null,['spec','Specificaties'],E.heeftUitv?['uitv','Uitvoeringen']:null].filter(Boolean);
   const tab=tabs.some(x=>x[0]===S2.tab)?S2.tab:tabs[0][0], h=E[tab]();
   return '<div class="s2pn" id="s2pn" role="region" aria-label="Details '+esc(g.tl[t.main]||E.v.code)+'"><div class="s2pt" role="tablist">'+tabs.map(([k,n])=>'<button type="button" role="tab" data-s2pt="'+k+'" aria-selected="'+(k===tab)+'" class="'+(k===tab?'on':'')+'">'+n+'</button>').join('')+'</div>'+h+'</div>'; }
-// proef (23 december 2026, alleen lokaal met BLOM_DETAIL): details in een paneel over de lijst, alles in één overzicht naast de foto, in plaats van uitklappen
-let S2PANEEL=!!window.BLOM_DETAIL&&!OP_LIVE&&ls.get('blom-ck-s2paneel')!=='0';
+// details in een paneel (aan in test sinds 23 december 2026, akkoord gebruiker; live uit; uitklappen kan nog via het menu): over de lijst, alles in één overzicht naast de foto, in plaats van uitklappen
+let S2PANEEL=EENSCHERM&&ls.get('blom-ck-s2paneel')!=='0';
 function s2DetailDicht(){ const id=S2&&S2.open; if(S2) S2.open=null; renderS2(); const k=id&&$('s2').querySelector('[data-s2x="'+CSS.escape(id)+'"]'); if(k) k.focus({preventScroll:true}); }
 function s2DetailStap(d){ const T=S2.g.tiles, i=T.findIndex(t=>t.main===S2.open); S2.open=S2.cur=T[(i+d+T.length)%T.length].main; renderS2(); }
 function s2Detail(){ let W=$('s2dt'); const T=S2&&S2.g.tiles, t=S2PANEEL&&S2&&S2.open&&!$('s2').hidden&&T.find(x=>x.main===S2.open);
@@ -4012,7 +4012,7 @@ $('xlsx').onclick=async()=>{
 /* ---------------- menu, naam, uitleg ---------------- */
 $('menuBtn').onclick=()=>{ $('mInfo').textContent=(me?'Ingelogd als '+me.name+'. ':'')+(canShare===false?'Keuzes worden alleen op dit apparaat bewaard.':'Keuzes worden gedeeld met het team.'); $('menu').hidden=false; };
 // weergave van de uitvoeringen (één scherm): lijst is standaard, blokjes kan via het menu
-function menuWeer(){ const w=$('mWeer'), dt=$('mDet'); w.hidden=!EENSCHERM; dt.hidden=!window.BLOM_DETAIL||OP_LIVE; dt.querySelectorAll('[data-s2p]').forEach(b=>{ const on=(b.dataset.s2p==='1')===S2PANEEL; b.classList.toggle('on',on); b.setAttribute('aria-pressed',String(on)); }); w.querySelectorAll('[data-s2w]').forEach(b=>{ const on=(b.dataset.s2w==='1')===S2LIJST; b.classList.toggle('on',on); b.setAttribute('aria-pressed',String(on)); }); }
+function menuWeer(){ const w=$('mWeer'), dt=$('mDet'); w.hidden=!EENSCHERM; dt.hidden=!EENSCHERM; dt.querySelectorAll('[data-s2p]').forEach(b=>{ const on=(b.dataset.s2p==='1')===S2PANEEL; b.classList.toggle('on',on); b.setAttribute('aria-pressed',String(on)); }); w.querySelectorAll('[data-s2w]').forEach(b=>{ const on=(b.dataset.s2w==='1')===S2LIJST; b.classList.toggle('on',on); b.setAttribute('aria-pressed',String(on)); }); }
 $('mWeer').querySelectorAll('[data-s2w]').forEach(b=>b.onclick=()=>{ S2LIJST=b.dataset.s2w==='1'; ls.set('blom-ck-s2lijst',S2LIJST?'1':'0'); menuWeer(); if(S2&&!$('s2').hidden) renderS2(); });
 $('mDet').querySelectorAll('[data-s2p]').forEach(b=>b.onclick=()=>{ S2PANEEL=b.dataset.s2p==='1'; ls.set('blom-ck-s2paneel',S2PANEEL?'1':'0'); menuWeer(); if(S2&&!$('s2').hidden){ S2.open=null; renderS2(); } });
 menuWeer();
