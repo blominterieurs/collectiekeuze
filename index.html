@@ -1941,7 +1941,7 @@ function renderCard(soft){
   // per soort: de eerste soort van de serie zonder keuze (of de soort die met Vorige is teruggezet)
   const S0=soortenVan(m); let b0=null; if(S0){ b0=(forcedB!=null&&forced===m.id&&soortOpen(m,forcedB))?forcedB:S0.find(x=>soortOpen(m,x)); if(b0==null) b0=S0[0]; if(ovB!=null) b0=ovB; }
   const nieuwB=b0!==curB||cur!==m; curB=b0;
-  if(cur!==m||curOrd!==prState||nieuwB){ const fresh=nieuwB; cur=m; curOrd=prState; curVi=modelAan()?m.v.indexOf(soortModellen(m)[0].hoofd):m.p[groups(m)[0].pk[0]].idx[0]; if(fresh){ soft=false; $('main').scrollTop=0; } }
+  if(cur!==m||curOrd!==prState||nieuwB){ const fresh=nieuwB; cur=m; curOrd=prState; curVi=modelAan()?m.v.indexOf(fotoStart(m,soortModellen(m)[0])):m.p[groups(m)[0].pk[0]].idx[0]; if(fresh){ soft=false; $('main').scrollTop=0; } }
   const has=anyIn(m);
   $('actions').classList.toggle('soort',curB!=null);
   if(curB!=null){ const pl=soortPl(curB); $('noTxt').textContent=pl+' niet houden'; $('yesTxt').textContent=pl+' houden'; }
@@ -1958,10 +1958,10 @@ function renderCard(soft){
 // modelnaam binnen de serie leesbaar maken: serienaam weg, rest met hoofdletter (BUTTERFLY ARM 24 -> Arm 24)
 // product zonder foto: groot kruis, uitleg en een knop om verder te gaan (data-act="next" = volgend product)
 // tekst bij een product zonder foto: bij een leverancier die op basis van de beeldbank wordt gecollectioneerd (planning, veld collectioneren in suppliers.json) gaat het om de beeldbank
-const nofotoTekst=()=>'Collectioneren van dit product is uitgesteld: '+(SUP&&SUP.collectioneren==='beeldbank'?'er staat nog geen foto van dit product op de beeldbank':'we hebben nog geen foto van dit product');
-const NOFOTO=()=>'<div class="nofoto"><svg class="x" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="6" y1="6" x2="94" y2="94"/><line x1="94" y1="6" x2="6" y2="94"/></svg><b>'+nofotoTekst()+'</b><button type="button" data-act="next">Verder</button></div>';
+const nofotoTekst=v=>v&&v.img!=null&&fotoVanAnder(v)?(SUP&&SUP.collectioneren==='beeldbank'?'Op de foto van de beeldbank staat een andere uitvoering':'We hebben nog geen foto van deze uitvoering'):'Collectioneren van dit product is uitgesteld: '+(SUP&&SUP.collectioneren==='beeldbank'?'er staat nog geen foto van dit product op de beeldbank':'we hebben nog geen foto van dit product');
+const NOFOTO=v=>'<div class="nofoto"><svg class="x" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="6" y1="6" x2="94" y2="94"/><line x1="94" y1="6" x2="6" y2="94"/></svg><b>'+nofotoTekst(v)+'</b><button type="button" data-act="next">Verder</button></div>';
 // zelfde melding zonder knop, voor plekken met een eigen navigatie (deck, productkaart)
-const NOFOTO_K=()=>'<div class="nofoto"><svg class="x" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="6" y1="6" x2="94" y2="94"/><line x1="94" y1="6" x2="6" y2="94"/></svg><b>'+nofotoTekst()+'</b></div>';
+const NOFOTO_K=v=>'<div class="nofoto"><svg class="x" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="6" y1="6" x2="94" y2="94"/><line x1="94" y1="6" x2="6" y2="94"/></svg><b>'+nofotoTekst(v)+'</b></div>';
 // heeft dit artikel een bruikbare foto? Een foto van een ander producttype (bijvoorbeeld een barkruk bij een stoel) telt niet
 // het bron-artikel wordt in de hele leverancier gezocht, niet alleen in de eigen serie
 let TYPEN=null, TYPEN_M=null;
@@ -1970,6 +1970,8 @@ function typeVan(code){ if(TYPEN_M!==M){ TYPEN={}; M.forEach(mm=>mm.v.forEach(y=
 const okBron=(x,c)=>{ if(!c||c===x.code) return true; if(typeof modelAan==='function'&&modelAan()) return true; const t=typeVan(c); return !t||!x.type||t===x.type; };
 // één foto hoort bij de uitvoering die erop staat (js/foto-bij-uitvoering.json, alleen geladen als het nieuwe scherm aan staat); een andere uitvoering toont hem niet
 function fotoCodes(x){ const F=((window.BLOM_FOTO_BIJ||{})[SUP?SUP.id:'']), u=F&&IMG[x.img]; if(!u||typeof u!=='string'||u.length>600) return null; return F[u.split('?')[0].split('/').pop()]||null; }
+// het hoofdartikel, of de uitvoering die op de foto staat als het hoofdartikel die foto niet meer toont
+function fotoStart(m,g){ return fotoVanAnder(g.hoofd)&&g.vs.find(v=>fotoVan(m,v))||g.hoofd; }
 function fotoVanAnder(x){ const c=fotoCodes(x); return !!c&&!c.includes(x.code); }
 function fotoVan(m,x){ return !!x&&x.img!=null&&okBron(x,x.imgc)&&!fotoVanAnder(x); }
 // zelfde artikelcode anders geschreven (bijvoorbeeld 140T/1 en 140/T1): de foto hoort bij dit artikel, dus exact
@@ -2086,7 +2088,7 @@ function cardSoortHTML(m){
   const ht=T.find(t=>t.ids.includes(g.hoofd.id))||T[0], rh=modelPrijs(m,tegelArt(m,ht)||g.hoofd);
   const dots=s2=>'<span class="s2d">'+LABELS.map(([n,c],i)=>s2.lab[i]===1?'<i style="--lc:'+c+'" title="'+esc(n)+'"></i>':'').join('')+'</span>';
   const foto='<div class="s1k"><div class="s1foto'+((frAlle||(frDeel&&frT(ct)))?' fr':'')+(fm.html?' fm':'')+(zs.length>1?' zij':'')+'" id="sfoto">'
-      +(!fotoVan(m,pv)?NOFOTO_K():src?'<img src="'+src+'" alt="'+esc(m.fam+' '+art.code)+'" draggable="false">':'<span class="wait">foto laden…</span>')
+      +(!fotoVan(m,pv)?NOFOTO_K(pv):src?'<img src="'+src+'" alt="'+esc(m.fam+' '+art.code)+'" draggable="false">':'<span class="wait">foto laden…</span>')
       +((frAlle||(frDeel&&frT(ct)))?'<span class="frb">'+FLAM+'Brandvertragend</span>':'')
       +kapKnop(m)
       +(src?'<button type="button" class="dzoom" data-szoom="'+m.v.indexOf(pv)+'" aria-label="Foto vergroten" title="Foto vergroten">'+ZOOMICO+'</button>':'')
@@ -2126,7 +2128,7 @@ function cardModelHTML(m){
   // onder de foto: model en uitvoering, de code (met de zijde van de foto) en de stand nu in AFAS met de labels
   const tm=m.v[ST[sp].vi], tl=gm.tl[tm.id]||v.code, td=gm.td[tm.id]||'';
   const foto='<div class="mfoto smfoto">'+tabs+frLabel([v])
-    +'<div class="dimg mimgbox" id="sfoto">'+(!fotoVan(m,pv)?NOFOTO_K():src?'<img src="'+src+'" alt="'+esc(m.fam+' '+v.code)+'" draggable="false">':'<span class="wait">foto laden…</span>')
+    +'<div class="dimg mimgbox" id="sfoto">'+(!fotoVan(m,pv)?NOFOTO_K(pv):src?'<img src="'+src+'" alt="'+esc(m.fam+' '+v.code)+'" draggable="false">':'<span class="wait">foto laden…</span>')
     +(ST.length>1?'<button type="button" class="mar l" data-snav="-1" aria-label="Vorige uitvoering">‹</button><button type="button" class="mar r" data-snav="1" aria-label="Volgende uitvoering">›</button>':'')
     +kapKnop(m)+(src?'<button type="button" class="dzoom" data-szoom="'+m.v.indexOf(pv)+'" aria-label="Foto vergroten" title="Foto vergroten">'+ZOOMICO+'</button>':'')+'</div>'+fm.html
     +'<div class="scap"><div class="sct"><b>'+esc(gm.naam)+' · '+esc(tl)+'</b>'+(ST.length>1?'<span class="num">'+(sp+1)+'/'+ST.length+'</span>':'')+'</div>'
@@ -2165,7 +2167,7 @@ function cardHTML(m){
   const shown=x=>x===k?curVi:m.p[x].idx[0];
   const FP=finPrices(m,k);
   const typeChips=G.length>1?'<div class="types">'+G.map((x,n)=>'<button type="button" class="'+(x===g?'on':'')+'" data-type="'+n+'">'+esc(x.t)+' <span>'+x.pk.length+'</span></button>').join('')+'</div>':'';
-  const slides=g.pk.map(x=>m.v[shown(x)]).map(x=>'<div class="slide">'+(!fotoVan(m,x)?NOFOTO():img(x.img)?'<img src="'+(x===v?sideImg(x):img(x.img))+'" alt="'+esc(m.fam+' '+x.code)+'">':'<span class="wait">foto laden…</span>')+'</div>').join('');
+  const slides=g.pk.map(x=>m.v[shown(x)]).map(x=>'<div class="slide">'+(!fotoVan(m,x)?NOFOTO(x):img(x.img)?'<img src="'+(x===v?sideImg(x):img(x.img))+'" alt="'+esc(m.fam+' '+x.code)+'">':'<span class="wait">foto laden…</span>')+'</div>').join('');
   const lab=fotoDisc(m,v);
   const qtxt=!fotoVan(m,v)?'':v.imgq==='exact'?'Foto: '+esc(v.code):v.imgq==='base'?'Foto: basisuitvoering, hout/afwerking kan afwijken':v.imgq==='fin'?'Foto: zelfde product, frame/afwerking wijkt af':v.imgq==='bekl'?'Foto: zelfde model, bekleding wijkt af':v.imgq==='web'?'Foto: van internet ('+fmt(v.conf||0)+'% zeker)':'Foto: ander artikel uit de serie';
   const thumbs=g.pk.map((x,j)=>{const a=m.v[shown(x)], n=pIn(m,x); return '<button type="button" class="vbtn'+(x===k?' on':'')+'" data-pk="'+x+'" aria-pressed="'+(x===k)+'" title="'+esc(m.p[x].l)+(n?' · in AFAS':' · niet in AFAS')+'"><i class="adot" aria-hidden="true">'+(n?OK(12):NO(12))+'</i>'+(fotoVan(m,a)&&img(a.img)?'<img src="'+img(a.img)+'" alt="">':'<span class="ni"></span>')+'<span>'+(j+1)+'</span></button>'}).join('');
@@ -2583,7 +2585,7 @@ const ovZicht=()=>'<div class="ovz"><span class="eye">'+(OV.G.reduce((n,g)=>n+g.
   +'<div class="dseg" role="group" aria-label="Zichtbaarheid">'+[['niet','Niet online'],['intern','Intern'],['klant','Klanten']].map(([o,l])=>'<button type="button" class="'+(OV.oc===o?'on':'')+'" data-ovoc="'+o+'" data-ovk="'+o+'" aria-pressed="'+(OV.oc===o)+'">'+l+'</button>').join('')+'</div>'
   +'<div class="dlbs" role="group" aria-label="Labels">'+LABELS.map(([n,c],j)=>{ const on=OV.lab[j]===1; return '<button type="button" class="dlb'+(on?' on':'')+'" style="--lc:'+c+'" data-ovlab="'+j+'" data-ovk="l'+j+'" aria-pressed="'+on+'">'+(on?'<span class="ck">'+CK+'</span>':'<span class="dot"></span>')+n+'</button>'; }).join('')+'</div></div>';
 function ovScherm1(){ const {m,kop,G}=OV, src=fotoVan(m,kop)?sideImg(kop):null, een=ovAlleK().length===1, V=G.flatMap(g=>g.vs), n=V.length;
-  return '<div class="ovk"><div class="ovfoto" id="ovfoto">'+(!fotoVan(m,kop)?NOFOTO_K():src?'<img src="'+src+'" alt="'+esc(m.fam)+'" draggable="false">':'<span class="wait">foto laden…</span>')+(src?'<button type="button" class="dzoom" aria-label="Foto vergroten" title="Foto vergroten">'+ZOOMICO+'</button>':'')+'</div>'
+  return '<div class="ovk"><div class="ovfoto" id="ovfoto">'+(!fotoVan(m,kop)?NOFOTO_K(kop):src?'<img src="'+src+'" alt="'+esc(m.fam)+'" draggable="false">':'<span class="wait">foto laden…</span>')+(src?'<button type="button" class="dzoom" aria-label="Foto vergroten" title="Foto vergroten">'+ZOOMICO+'</button>':'')+'</div>'
     +'<div class="ovt"><div class="ovnm">'+esc(ovNaam())+'</div><p>'+esc((SUP.short||SUP.name)+' · '+m.fam)+(een&&n>1?' · alle '+n+' versies':'')+'</p>'+'</div>'+(een?ovPrijsblok(V,n>1?'Prijs van alle '+n+' versies':'Prijs'):OV.sf?ovPrijsblok(V,'Prijs van alle uitvoeringen',true):OV.deel.length>1?ovPrijsblok(OV.deel,'Prijs '+((ovAlleK().find(k=>k.vs.includes(kop))||{}).naam||ovSoort(soortVan(m,kop))).toLowerCase()+', '+OV.deel.length+' versies',true):ovPrijsblok([kop],'Prijs van de versie op de foto: '+ovVs(kop),true))+(een?ovZicht():'')+'</div>'; }
 function ovScherm2(){ const {m,kop,G,sf}=OV, src=sideImg(kop), kanV=vs=>vs.length>1&&PRIJS()&&prState==='ok';
   const vink=(st,wat,sl,nm)=>[[1,'✓','opnemen'],[0,'✕','niet opnemen']].map(([w,x,l])=>'<button type="button" class="'+(st===w?'on':'')+'" '+wat+' data-w="'+w+'" data-ovk="'+sl+w+'" aria-pressed="'+(st===w)+'" aria-label="'+esc(nm)+' '+l+'">'+x+'</button>').join('');
@@ -3016,7 +3018,7 @@ function modelCard(k0,top){
   const pv=tegelFoto(m,modelTegel(mu,cur.id),cur), fm=fotoMelding(m,cur,pv);
   const {zs,z}=modelZij(mu,pv), src=!fotoVan(m,pv)?null:z?img(pv.zijden[z].img):img(pv.img), pos=zs.indexOf(z);
   const foto='<div class="mfoto"><div class="mtabs">'+zs.map(s=>'<button type="button"'+att+'class="'+(s===z?'on':'')+'" data-mz="'+s+'" aria-pressed="'+(s===z)+'">'+ZK[s]+'</button>').join('')+'</div>'+frLabel(vs)
-    +'<div class="dimg mimgbox" data-mswipe="1">'+(!fotoVan(m,pv)?NOFOTO_K():src?'<img src="'+src+'" alt="'+esc(mu.naam+' '+cur.code)+'" draggable="false">':'<span class="wait">foto laden…</span>')
+    +'<div class="dimg mimgbox" data-mswipe="1">'+(!fotoVan(m,pv)?NOFOTO_K(pv):src?'<img src="'+src+'" alt="'+esc(mu.naam+' '+cur.code)+'" draggable="false">':'<span class="wait">foto laden…</span>')
     +(top&&zs.length>1?'<button type="button" class="mar l" data-mzn="-1" aria-label="Vorige zijde">‹</button><button type="button" class="mar r" data-mzn="1" aria-label="Volgende zijde">›</button>':'')
     +(top&&src?'<button type="button" class="dzoom" data-dzoom="'+k0+'" aria-label="Foto vergroten" title="Foto vergroten (Z)">'+ZOOMICO+'</button>':'')+'</div>'+fm.html
     +'<div class="mfoot"><span><b>'+esc(fm.code)+'</b>'+(z?' · '+ZK[z]:'')+'</span>'+(zs.length>1?'<span class="mdots">'+zs.map(s=>'<i class="'+(s===z?'on':'')+'"></i>').join('')+'<em>'+(pos+1)+'/'+zs.length+'</em></span>':'')+'</div></div>';
@@ -3069,7 +3071,7 @@ function deckCard(k,top){
       return x?esc(x.blom):nv?'<span title="'+esc(nv.w||'')+'">'+esc(nv.n)+'</span> <span class="vst dnv">Voorstel</span>':esc(shortTitle(m,k)); })();
   return '<div class="dcard '+(top?'top'+(d.enter?' enter':''):'under')+'"'+(top?' id="dcard"':'')+'>'
     +(top?'<span class="dst yes" id="sYes">'+(has?'HOUDEN':'OPNEMEN')+'</span><span class="dst no" id="sNo">NIET</span><span class="dst up" id="sUp">MEER INFO</span>':'')
-    +'<div class="dimg">'+frLabel(p.idx.map(i=>m.v[i]).filter(v=>!d.ex[v.id]).concat(p.idx.every(i=>d.ex[m.v[i].id])?p.idx.map(i=>m.v[i]):[]))+(!fotoVan(m,a)?NOFOTO_K():img(a.img)?'<img src="'+img(a.img)+'" alt="'+esc(m.fam+' '+plabel(m,k))+'" draggable="false">'+(top?'<button type="button" class="dzoom" data-dzoom="'+k+'" aria-label="Foto vergroten" title="Foto vergroten (Z)">'+ZOOMICO+'</button>':''):'<span class="wait">foto laden…</span>')+'</div>'
+    +'<div class="dimg">'+frLabel(p.idx.map(i=>m.v[i]).filter(v=>!d.ex[v.id]).concat(p.idx.every(i=>d.ex[m.v[i].id])?p.idx.map(i=>m.v[i]):[]))+(!fotoVan(m,a)?NOFOTO_K(a):img(a.img)?'<img src="'+img(a.img)+'" alt="'+esc(m.fam+' '+plabel(m,k))+'" draggable="false">'+(top?'<button type="button" class="dzoom" data-dzoom="'+k+'" aria-label="Foto vergroten" title="Foto vergroten (Z)">'+ZOOMICO+'</button>':''):'<span class="wait">foto laden…</span>')+'</div>'
     +'<div class="dmeta">'
     +'<div class="dtype">'+esc(p.t||'Artikel')+'</div><div class="dname">'+naam+'</div>'
     +'<div class="dline2"><span class="dline">'+esc(SUP.short||SUP.name)+' · '+[...new Set(p.idx.map(i=>m.v[i].code))].map(esc).join(' · ')+'</span>'
@@ -3541,7 +3543,7 @@ function renderS2(alleenHtml){ if(!S2) return; if(!S2.uz) S2.uz=[]; const {m,b,g
   const spec=belowHTML(m,art,'',{zonderOmschrijving:true,alleenSpec:true}).replace('<details class="box">','<details class="box s2spec"'+(S2.spec?' open':'')+'>');
   const H='<div class="s2h0"><button type="button" class="s2back" id="s2Back" aria-label="Terug naar stap 1">‹</button><b>'+esc(m.fam)+' <span>'+esc(soortNaam(b))+'</span></b>'+(soortTel(m,S[si],S)[1]>1?'<span class="s2n">soort '+soortTel(m,S[si],S).join(' van ')+'</span>':'')+'</div>'
     +'<div class="s2b" id="s2b">'
-      +'<div class="s1k"><div class="s2foto'+((frAlle||(frDeel&&frT(ct)))?' fr':'')+(fm.html?' fm':'')+'" id="s2foto">'+(!fotoVan(m,pv)?NOFOTO_K():src?'<img src="'+src+'" alt="'+esc(m.fam+' '+art.code)+'" draggable="false">':'<span class="wait">foto laden…</span>')+kapKnop(m)
+      +'<div class="s1k"><div class="s2foto'+((frAlle||(frDeel&&frT(ct)))?' fr':'')+(fm.html?' fm':'')+'" id="s2foto">'+(!fotoVan(m,pv)?NOFOTO_K(pv):src?'<img src="'+src+'" alt="'+esc(m.fam+' '+art.code)+'" draggable="false">':'<span class="wait">foto laden…</span>')+kapKnop(m)
         +((frAlle||(frDeel&&frT(ct)))?'<span class="frb">'+FLAM+'Brandvertragend</span>':'')
         +(T.length>1?'<button type="button" class="mar l" data-s2n="-1" aria-label="Vorige uitvoering">‹</button><button type="button" class="mar r" data-s2n="1" aria-label="Volgende uitvoering">›</button>':'')+fm.html+'</div>'
       +'<div class="s2cap">'+capKop(art,g.tl[ct.main]||'',z,st)
