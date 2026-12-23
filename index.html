@@ -1518,7 +1518,7 @@ document.addEventListener('toggle',e=>{ if(e.target&&e.target.classList&&e.targe
 function toast(t,ms){const e=$('toast');e.textContent=t;e.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>e.hidden=true,ms||2600)}
 const OP_LIVE=!!(window.BLOM_CONFIG&&BLOM_CONFIG.omgeving==='live');   // live adres (niet de testversie)
 document.documentElement.classList.toggle('op-live',OP_LIVE);
-const EENSCHERM=!OP_LIVE&&window.BLOM_EENSCHERM!==false;   // beoordelen en uitvoeringen kiezen op één scherm, met lijstweergave
+const EENSCHERM=window.BLOM_EENSCHERM!==false;   // beoordelen en uitvoeringen kiezen op één scherm, met lijstweergave
 document.documentElement.classList.toggle('eenscherm',EENSCHERM);
 const keyOf=n=>'p-'+n.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,60);
 const LABELS=[['Hospitality','var(--rood)'],['Care','var(--roze)'],['Student housing','var(--geel)'],['Leisure','var(--groen)'],['Smart living','var(--blauw)']];
@@ -2575,11 +2575,11 @@ function bindCard(m){
    (bank: zitmaat, tafel: vorm, fauteuil: vaste stand of relax). Eén regel voor alle leveranciers, geen codes. Is er maar één keuze, dan geen scherm 2.
    Alleen bij 'obv Beeldbank' toont de app uitsluitend artikelen die online staan (ovAlleenOnline); de data zelf blijft ongewijzigd.
    De ✓ en ✕ zijn gewone keuzes (houden of niet houden) in het serierecord; er is geen aparte opslag. */
-const OV_LIVE=false;
+const OV_LIVE=true;
 var OV=null, OVPAS=null, OVPASB=null, OVKEY=null, OVOUD=null;   // OVPAS en OVPASB = serie en foto die vanuit Resultaten worden aangepast
 function ovAan(){ return OP_LIVE?OV_LIVE:window.BLOM_VOORSTEL!==''; }
 // oplossing C (gebruiker, 23 december 2026): het oude scherm blijft, met een lijntekening op maat bij elke uitvoering zonder foto. Het nieuwe scherm van oplossing A staat hier uit
-const OPL_C=!OP_LIVE;   // live blijft zoals het is
+const OPL_C=true;   // tekeningen op maat, ook in live
 function voorstel(){ return !OPL_C&&ovAan()&&modelAan(); }
 // maakt voor elke uitvoering zonder foto een lijntekening uit js/stippellijn-maten.json en zet die op de plek van de foto; komt er een echte foto, dan verdwijnt de tekening vanzelf
 let TEKEN_P=null; function tekenLijst(){ return TEKEN_P||(TEKEN_P=fetch('js/stippellijn-maten.json',{cache:'no-cache'}).then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); }).then(x=>{ window.BLOM_TEKEN=x.maten||{}; window.BLOM_MAATF=x.fotos||{}; }).catch(e=>{ TEKEN_P=null; console.warn('[lijntekening]',e); })); }
@@ -2648,7 +2648,7 @@ function bovenFoto(m,g,ct,pv){ if(!schetsLev()||TEKEN_ALG[SUP.id]||(fotoVan(m,pv
 function bovenMeld(m,g,ct,pv,art,fm){ const t=g.tiles.find(x=>x.ids.includes(pv.id)); if(!schetsLev()||pv.tek||!t||t===ct) return fm;
   return {code:art.code, html:'<div class="fmeld ftek" role="note"><span>Op de foto: <b>'+esc(g.tl[t.main]||pv.code)+'</b>. Gekozen: <b>'+esc(g.tl[ct.main]||art.code)+'</b></span></div>'}; }
 let ovWoordenP=null;
-function ovWoorden(){ return ovWoordenP||(ovWoordenP=fetch('js/woordenlijst-keuzes.json',{cache:'no-cache'}).then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); }).then(x=>{ window.BLOM_WOORDEN=x; return fetch('js/niet-op-beeldbank.json',{cache:'no-cache'}).then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); }); }).then(x=>{ window.BLOM_NIET_BB=x.niet||{}; window.BLOM_LR=x.linksRechts||{}; return fetch('js/links-werken-niet.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}); }).then(x=>{ window.BLOM_LINK_UIT=new Set(x.links||[]); return fetch('js/foto-bij-uitvoering.json',{cache:'no-cache'}).then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); }); }).then(x=>{ window.BLOM_FOTO_BIJ=x.foto||{}; }).catch(e=>{ ovWoordenP=null; console.warn('[woordenlijst]',e); })); }
+function ovWoorden(){ return ovWoordenP||(ovWoordenP=fetch('js/woordenlijst-keuzes.json',{cache:'no-cache'}).then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); }).then(x=>{ window.BLOM_WOORDEN=x; return fetch('js/niet-op-beeldbank.json',{cache:'no-cache'}).then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); }); }).then(x=>{ window.BLOM_NIET_BB=x.niet||{}; window.BLOM_LR=x.linksRechts||{}; window.BLOM_BLIJFT=x.blijftLive||{}; return fetch('js/links-werken-niet.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}); }).then(x=>{ window.BLOM_LINK_UIT=new Set(x.links||[]); return fetch('js/foto-bij-uitvoering.json',{cache:'no-cache'}).then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); }); }).then(x=>{ window.BLOM_FOTO_BIJ=x.foto||{}; }).catch(e=>{ ovWoordenP=null; console.warn('[woordenlijst]',e); })); }
 if(ovAan()) ovWoorden();   // alvast ophalen, dan is de lijst er als een leverancier opent
 // kopie van de series met alleen de artikelen die online staan; m.weg = de rest (id en soort), zodat eerdere keuzes daarop bewaard blijven
 // regel (gebruiker, 23 december 2026): alleen de uitvoering die op de beeldbank staat, maar daarvan wel alle maten. Bank met armleuningen op de beeldbank: alle zitmaten met armleuningen, niet die zonder.
@@ -2671,7 +2671,9 @@ const linksRechts=v=>EENSCHERM&&v&&SUP&&((window.BLOM_LR||{})[SUP.id]||[]).inclu
 function opFoto(m,x,opBB){ const k=uitvDelen(m,x).kern; return m.v.some(y=>opBB(y)&&uitvDelen(m,y).kern===k&&vanBB(y)&&fotoVan(m,y)); }
 function ovAlleenOnline(ms,id){ const niet=new Set((window.BLOM_NIET_BB||{})[id||SUP.id]||[]);   // online in AFAS, maar niet op de beeldbank (js/niet-op-beeldbank.json)
   const opBB=x=>x.online&&!niet.has(x.code);
-  return ms.map(m=>{ const nr=new Map(), v=[], weg=[], bb=EENSCHERM?m.v.filter(x=>opBB(x)&&opFoto(m,x,opBB)):[]; m.v.forEach((x,i)=>{ if(opBB(x)||(bb.length&&andereMaat(m,x,bb))){ nr.set(i,v.length); v.push(Object.assign({},x)); } else weg.push({id:x.id,b:m.p[x.p].t||''}); });
+  // live: wat iemand al op 'houden' had gezet toen de nieuwe opzet live ging, blijft zichtbaar (gebruiker, 23 december 2026: 'Keuzes mogen absoluut niet weg')
+  const blijft=new Set(OP_LIVE?(window.BLOM_BLIJFT||{})[id||SUP.id]||[]:[]);
+  return ms.map(m=>{ const nr=new Map(), v=[], weg=[], bb=EENSCHERM?m.v.filter(x=>opBB(x)&&opFoto(m,x,opBB)):[]; m.v.forEach((x,i)=>{ if(opBB(x)||blijft.has(x.code)||(bb.length&&andereMaat(m,x,bb))){ nr.set(i,v.length); v.push(Object.assign({},x)); } else weg.push({id:x.id,b:m.p[x.p].t||''}); });
   const p=m.p.map(q=>Object.assign({},q,{idx:q.idx.filter(i=>nr.has(i)).map(i=>nr.get(i))})).filter(q=>q.idx.length); p.forEach((q,k)=>q.idx.forEach(i=>{ v[i].p=k; })); return Object.assign({},m,{v,p,weg}); }).filter(m=>m.v.length); }
 // eigen foto: gebruiken meer uitvoeringen dezelfde foto, dan hoort hij bij het artikel waarvan de code in de bestandsnaam staat, anders bij het eerste
 // v.sf = algemene foto van de serie (herkomst onbekend artikel): die hoort bij geen enkele uitvoering
