@@ -2999,7 +2999,7 @@ const zonderMaat=p=>{ let x=p; MAAT_IN.forEach(re=>{ x=x.replace(re,' '); }); re
 function alleenMaat(m,g){ const zonder=t=>{ const a=tegelArt(m,t)||mvOf(m,t.main), naam=(a&&a.kort)||g.tl[t.main]||''; return naam.split(' · ').map(p=>p.trim()).filter(p=>p&&!MAATDEEL.test(p)).map(zonderMaat).filter(Boolean).join(' · ')||'Standaard'; };
   const namen=new Set(g.tiles.map(zonder)); return namen.size===1; }
 function fotoMelding(m,cur,pv){ const geen={html:'',code:cur.code}; if(!pv||!fotoVan(m,pv)) return geen;
-  if(pv.tek) return {code:cur.code, html:'<div class="fmeld ftek" role="note"><span>Lijntekening op maat, nog geen foto</span></div>'};
+  if(pv.tek) return {code:cur.code, html:'<div class="fmeld ftek" role="note"><span>Lijntekening op maat, details geschat, nog geen foto</span></div>'};
   const hf=String(pv.hf||''); if(!hf) return geen;
   // eigen melding uit Supabase: herkomst_foto 'Melding: <tekst>' toont die tekst letterlijk, bijvoorbeeld bij een kussen op een foto van de stoel (gebruiker, 21 december 2026)
   const em=hf.match(/^Melding:\s*(.+?)\s*$/); if(em) return {code:cur.code, html:'<div class="fmeld" role="note">'+FMELD_ICO+'<span><b>Let op:</b> '+esc(em[1])+'</span></div>'};
