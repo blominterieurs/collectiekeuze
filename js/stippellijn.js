@@ -64,6 +64,19 @@
     const nd = naad ? '<path d="' + naad + '" fill="none" stroke="' + lt + '" stroke-width="' + (.6 * sch).toFixed(2) + '" opacity=".45"/>' : '';
     return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="' + [vx, y0 - (vol - ho) / 2, br, vol].map(c).join(' ') + '" width="' + Math.round(br * 4) + '" height="' + Math.round(vol * 4) + '" font-family="Arial, sans-serif"><g fill="none" stroke="' + lt + '" stroke-linecap="round" stroke-linejoin="round"><path d="' + dik.join('') + '" stroke-width="' + (1.25 * sch).toFixed(2) + '"/>' + (stip.length ? '<path d="' + stip.join('') + '" stroke-width="' + (.9 * sch).toFixed(2) + '" stroke-dasharray="' + (2.6 * sch).toFixed(1) + ' ' + (2.6 * sch).toFixed(1) + '" opacity=".42"/>' : '') + '</g>' + nd + maten + diep + '</svg>';
   }
-  const api = { teken, modellen: Object.keys(MODEL) };
+  // echte foto met maatlijnen. soort: 'voor' = recht van voren (lijnen op de foto), 'schuin' = alleen hoogte als lijn, 'tekst' = alleen tekst
+  // o: b, d, h, zh (cm); px = [breedte, hoogte] van de foto; rand = [links, boven, rechts, onder] van het meubel op de foto; url = foto (data-adres)
+  function foto(o) {
+    const c = x => x.toFixed(1), cm = x => String(x).replace('.', ',') + ' cm', K = '#6E6E6E', [x0, y0, x1, y1] = o.rand, s = o.soort === 'voor' ? o.b / (x1 - x0) : (o.h || 80) / (y1 - y0);
+    const W = (x1 - x0) * s, H = (y1 - y0) * s, voorz = o.soort === 'voor', lijnen = o.soort !== 'tekst', ml = voorz ? W * .24 + 8 : lijnen ? W * .3 : 0, mr = lijnen ? W * (voorz ? .29 : .33) + 8 : 0, br = W + ml + mr, sch = Math.max(br, H * 1.45) / 300, fs = 11.5 * sch, g = 9 * sch, L = [];
+    if (voorz) L.push([[0, g], [W, g], cm(o.b), 0], [[-g, 0], [-g, -H * o.zh / o.h], cm(o.zh), -1]);
+    if (lijnen) L.push([[W + g, 0], [W + g, -H], cm(o.h), 1]);
+    const pijl = (p, q) => { const h = Math.atan2(q[1] - p[1], q[0] - p[0]), l = 4.6 * sch, w = .38; return 'M' + c(p[0]) + ' ' + c(p[1]) + 'L' + c(p[0] + l * Math.cos(h - w)) + ' ' + c(p[1] + l * Math.sin(h - w)) + 'L' + c(p[0] + l * Math.cos(h + w)) + ' ' + c(p[1] + l * Math.sin(h + w)) + 'Z'; };
+    const m = L.map(([p, q, tx, k]) => '<path d="M' + p.map(c).join(' ') + 'L' + q.map(c).join(' ') + '" fill="none" stroke="' + K + '" stroke-width="' + (.8 * sch).toFixed(2) + '"/><path d="' + pijl(p, q) + pijl(q, p) + '" fill="' + K + '"/><text x="' + c((p[0] + q[0]) / 2 + k * 5 * sch) + '" y="' + c((p[1] + q[1]) / 2 + (k ? fs * .35 : fs * 1.25)) + '" text-anchor="' + (k > 0 ? 'start' : k < 0 ? 'end' : 'middle') + '" font-size="' + fs.toFixed(1) + '" fill="' + K + '">' + tx + '</text>').join('');
+    const R = voorz ? ['diepte ' + cm(o.d)] : [[o.b && 'breedte ' + cm(o.b), !lijnen && o.h && 'hoogte ' + cm(o.h), o.d && 'diepte ' + cm(o.d)].filter(Boolean).join(' · '), o.zh ? 'zithoogte ' + cm(o.zh) : ''].filter(Boolean), ty = voorz ? g + fs * 2.45 : g + fs * .7;
+    const tk = R.map((x, i) => '<text x="' + c(W / 2) + '" y="' + c(ty + i * fs * 1.2) + '" text-anchor="middle" font-size="' + (fs * .88).toFixed(1) + '" fill="' + K + '">' + x + '</text>').join(''), on = ty + (R.length - 1) * fs * 1.2 + fs * .6, bo = -H - y0 * s - 2 * sch, ho = on - bo;
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="' + [-ml, bo, br, ho].map(c).join(' ') + '" width="' + Math.round(br * 1400 / br) + '" height="' + Math.round(ho * 1400 / br) + '" font-family="Arial, sans-serif"><image href="' + o.url + '" x="' + c(-x0 * s) + '" y="' + c(-H - y0 * s) + '" width="' + (o.px[0] * s).toFixed(2) + '" height="' + (o.px[1] * s).toFixed(2) + '"/>' + m + tk + '</svg>';
+  }
+  const api = { teken, foto, modellen: Object.keys(MODEL) };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.STIPPELLIJN = api;
 })(typeof window !== 'undefined' ? window : globalThis);

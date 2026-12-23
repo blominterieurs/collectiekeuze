@@ -388,5 +388,367 @@
     "schaal": 228
    }
   }
- }
+ },
+ "fotos": {
+  "havee": {
+   "Santo-standaard 3 zitbank": {
+    "soort": "voor",
+    "b": 182,
+    "d": 80,
+    "h": 82,
+    "zh": 44,
+    "foto": "9857c85050295628d613b471c26848a9.png",
+    "px": [
+     1000,
+     486
+    ],
+    "rand": [
+     32,
+     26,
+     967,
+     453
+    ]
+   },
+   "STONE 3 ½ zitbank": {
+    "soort": "voor",
+    "b": 236,
+    "d": 81,
+    "h": 80,
+    "zh": 44,
+    "foto": "b1d604340b6f2a787015b4e091db5542.png",
+    "px": [
+     1000,
+     360
+    ],
+    "rand": [
+     6,
+     7,
+     993,
+     352
+    ]
+   },
+   "SAND 3 zit + armen": {
+    "soort": "voor",
+    "b": 228,
+    "d": 90,
+    "h": 79,
+    "zh": 44,
+    "foto": "152d8d54cbe848b0e92bf193b6a46978.png",
+    "px": [
+     1000,
+     355
+    ],
+    "rand": [
+     7,
+     4,
+     990,
+     352
+    ]
+   },
+   "SKY 3½ zitbank incl. armen": {
+    "soort": "voor",
+    "b": 230,
+    "d": 81,
+    "h": 78,
+    "zh": 44,
+    "foto": "1bfa87718f546f0df781eb3680b991c9.png",
+    "px": [
+     1000,
+     336
+    ],
+    "rand": [
+     1,
+     0,
+     999,
+     336
+    ]
+   },
+   "SOURCE 4 zitbank": {
+    "soort": "voor",
+    "b": 245,
+    "d": 84,
+    "h": 84,
+    "zh": 44,
+    "foto": "c532ad9e9b444b9ecfbd1325569de7a8.png",
+    "px": [
+     1000,
+     339
+    ],
+    "rand": [
+     0,
+     0,
+     1000,
+     339
+    ]
+   },
+   "2350 3 zitbank": {
+    "soort": "voor",
+    "b": 190,
+    "d": 90,
+    "h": 84,
+    "zh": 44,
+    "foto": "925eea9b0e27a6843ae615b13ec99a00.png",
+    "px": [
+     1000,
+     419
+    ],
+    "rand": [
+     0,
+     0,
+     1000,
+     419
+    ]
+   },
+   "Bologna-standaard 2 zitbank": {
+    "soort": "voor",
+    "b": 139,
+    "d": 80,
+    "h": 82,
+    "zh": 44,
+    "foto": "01d189403d3d0cb7b00cd966dc6a6eb2.png",
+    "px": [
+     1000,
+     543
+    ],
+    "rand": [
+     2,
+     0,
+     999,
+     543
+    ]
+   },
+   "BAY 3½ zitbank incl. armen": {
+    "soort": "voor",
+    "b": 222,
+    "d": 86.5,
+    "h": 78.5,
+    "zh": 44,
+    "foto": "5c5a63b1dde3174318b391234f6d91ae.png",
+    "px": [
+     1000,
+     357
+    ],
+    "rand": [
+     2,
+     1,
+     999,
+     357
+    ]
+   },
+   "COAST 3½ zitbank incl. armen": {
+    "soort": "voor",
+    "b": 228,
+    "d": 87,
+    "h": 82,
+    "zh": 44,
+    "foto": "fd8d89df95733514e0e6fe586d406096.png",
+    "px": [
+     1000,
+     364
+    ],
+    "rand": [
+     1,
+     1,
+     998,
+     364
+    ]
+   },
+   "PACIFIC 3 zitbank incl. armen": {
+    "soort": "schuin",
+    "b": 212,
+    "d": 88,
+    "h": 77,
+    "zh": 43,
+    "foto": "d011cca51b83259e3ee5020967329a7a.png",
+    "px": [
+     1000,
+     440
+    ],
+    "rand": [
+     1,
+     0,
+     999,
+     440
+    ]
+   },
+   "1150 Fauteuil": {
+    "soort": "schuin",
+    "b": 68,
+    "d": 80,
+    "h": 89,
+    "zh": 43.5,
+    "foto": "77ee18bc3b9c39b474cdb08ee427a5d7.png",
+    "px": [
+     1000,
+     995
+    ],
+    "rand": [
+     0,
+     0,
+     999,
+     995
+    ]
+   },
+   "1959 Fauteuil rug laag": {
+    "soort": "schuin",
+    "b": 70,
+    "d": 79,
+    "h": 80,
+    "zh": 44,
+    "foto": "69d70c7541254fbbc84037a52af420ce.png",
+    "px": [
+     992,
+     1000
+    ],
+    "rand": [
+     0,
+     0,
+     992,
+     1000
+    ]
+   },
+   "1963 Fauteuil rug laag": {
+    "soort": "schuin",
+    "b": 68,
+    "d": 75,
+    "h": 84,
+    "zh": 43.5,
+    "foto": "ddda7639304c2f7e344b9f4d00c9c4ac.png",
+    "px": [
+     865,
+     887
+    ],
+    "rand": [
+     0,
+     0,
+     865,
+     887
+    ]
+   },
+   "1963 Fauteuil rug hoog": {
+    "soort": "schuin",
+    "b": 68,
+    "d": 75,
+    "h": 102,
+    "zh": 43.5,
+    "foto": "c318a2e2dd90ed9a8dfd822736244789.png",
+    "px": [
+     749,
+     1000
+    ],
+    "rand": [
+     0,
+     1,
+     749,
+     1000
+    ]
+   },
+   "EASY Fauteuil": {
+    "soort": "schuin",
+    "b": 66,
+    "d": 86,
+    "h": 76,
+    "zh": 44,
+    "foto": "aace52eb11297a260d5eab6fde015a23.png",
+    "px": [
+     1000,
+     827
+    ],
+    "rand": [
+     1,
+     1,
+     999,
+     826
+    ]
+   },
+   "Mr & Mrs.Dune Fauteuil rug hoog inclusief armen": {
+    "soort": "schuin",
+    "b": 72,
+    "d": 87,
+    "h": 98.5,
+    "zh": 46,
+    "foto": "e835bc150f0350574df8aec07f26f65a.png",
+    "px": [
+     902,
+     1000
+    ],
+    "rand": [
+     2,
+     0,
+     902,
+     999
+    ]
+   },
+   "Mr & Mrs.Cliff Fauteuil rug hoog frame": {
+    "soort": "schuin",
+    "b": 65,
+    "d": 87,
+    "h": 98.5,
+    "zh": 46,
+    "foto": "12c704821547484de7683c27025f3887.png",
+    "px": [
+     908,
+     1000
+    ],
+    "rand": [
+     0,
+     0,
+     908,
+     1000
+    ]
+   },
+   "Mr & Mrs.Cliff Fauteuil rug laag frame": {
+    "soort": "schuin",
+    "b": 65,
+    "d": 87,
+    "h": 84.5,
+    "zh": 46,
+    "foto": "e23ab50741d3da3ebf767521fe15c203.png",
+    "px": [
+     991,
+     1000
+    ],
+    "rand": [
+     0,
+     0,
+     991,
+     1000
+    ]
+   },
+   "Mr & Mrs.Shell Fauteuil rug hoog": {
+    "soort": "schuin",
+    "b": 65,
+    "h": 98,
+    "zh": 46,
+    "foto": "431763c3f6da4f4c133e9c3769a1313f.png",
+    "px": [
+     886,
+     962
+    ],
+    "rand": [
+     0,
+     0,
+     886,
+     962
+    ]
+   },
+   "Coral 4 Supplement/Hocker": {
+    "soort": "tekst",
+    "b": 47,
+    "h": 45,
+    "foto": "2eb4a752f891e57c8ca6a4f021ccfec1.png",
+    "px": [
+     1000,
+     456
+    ],
+    "rand": [
+     0,
+     1,
+     1000,
+     456
+    ]
+   }
+  }
+ },
+ "uitleg_fotos": "Maatlijnen bij de echte foto: hoort bij precies deze foto (bestandsnaam), bij een andere foto verschijnen ze niet. Maten uit de Havee prijslijst 2026, circamaten zoals 84/85 als het midden; Shell uit collectie.artikelen. Milaan staat er bewust niet bij: de bank op de foto is breder dan de 2-zits van 139 cm. Shell lage rug ook niet: op die foto staat de hoge rug."
 }
