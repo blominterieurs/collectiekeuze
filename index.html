@@ -2630,6 +2630,8 @@ function ovPas(){ const o=$('sSwipe').querySelector('.ov2'), k=o&&o.querySelecto
     const vrij=mn.clientHeight-(k.getBoundingClientRect().bottom-mn.getBoundingClientRect().top+mn.scrollTop)-10, min=!f?0:[170,120,90][i];
     if(vrij>=min||i===eind){ if(f) f.style.height=i===3?'':Math.max(90,Math.min(vrij,460))+'px'; return; } } }
 window.addEventListener('resize',()=>{ if(OV&&OV.twee) ovPas(); });
+// oplossing B: volgende of vorige uitvoering met een eigen foto
+function ovToon(m,d,van){ const F=OV.fotos, n=F.findIndex(v=>ovFk(v)===ovFk(van)); OV.kop=F[(n+d+F.length)%F.length]; OV.deel=ovDeel(m,OV.kop); OV.sf=ovAlleK().filter(k=>k.vs.some(v=>OV.deel.includes(v))).length>1; OV.vuil=true; renderOv(m,true); }
 function renderOv(m,soft){ const oud=OV&&OV.m===m?OV:null; if(!oud) soft=false; cur=m; curB=null; ovStart(m,oud); curVi=m.v.indexOf(OV.kop);
   const sec=$('sSwipe'), keep=$('main').scrollTop, foc=document.activeElement&&document.activeElement.dataset?document.activeElement.dataset.ovk:null, c0=counts(D,M), done=c0.w+c0.n, nB=OV.B.length, K=ovAlleK(), n=K.filter(k=>OV.aan[k.key]).length;
   sec.innerHTML=(OV.twee?'':vergelijkHTML())+'<div class="ov'+(OV.twee?' ov2':'')+'"><div class="ovkp">serie '+Math.min(done+1,M.length)+' van '+M.length+(nB>1?' · soort '+(OV.B.findIndex(b=>b.key===OV.key)+1)+' van '+nB:'')+'</div>'+(OV.twee?ovScherm2():ovScherm1())+'</div>';
@@ -2637,7 +2639,7 @@ function renderOv(m,soft){ const oud=OV&&OV.m===m?OV:null; if(!oud) soft=false; 
   $('noIco').innerHTML=OV.twee?'':NO(20); $('yesIco').innerHTML=OK(20); $('bNo').disabled=$('bYes').disabled=false; $('bUndo').disabled=!hist.length||OV.twee; updPbar(null); updMini(); $('main').scrollTop=soft?keep:0;
   const Q=(s,f)=>sec.querySelectorAll(s).forEach(x=>x.onclick=()=>{ f(x); OV.vuil=true; renderOv(m,true); });
   Q('[data-ovm]',x=>{ OV.op[x.dataset.ovm]=!OV.op[x.dataset.ovm]; }); Q('[data-ovb]',x=>{ OV.ber=OV.ber===x.dataset.ovb?null:x.dataset.ovb; }); Q('[data-ovs]',x=>{ const g=OV.G[+x.dataset.ovs], w=x.dataset.w==='1'; (x.dataset.n!=null?[g.ks[+x.dataset.n]]:g.ks).forEach(k=>{ OV.aan[k.key]=w||(!OV.sf&&!OV.vrij&&k.vs.includes(OV.kop)); }); }); Q('[data-ovd]',x=>{ OV.op['k'+x.dataset.ovd]=x.getAttribute('aria-expanded')!=='true'; }); Q('[data-ovoc]',x=>{ OV.oc=x.dataset.ovoc; }); Q('[data-ovlab]',x=>{ const j=+x.dataset.ovlab; OV.lab[j]=OV.lab[j]?0:1; });
-  sec.querySelectorAll('[data-ovf]').forEach(x=>x.onclick=e=>{ e.stopPropagation(); const F=OV.fotos, n=F.findIndex(v=>ovFk(v)===ovFk(OV.kop)); OV.kop=F[(n+ +x.dataset.ovf+F.length)%F.length]; OV.deel=ovDeel(m,OV.kop); OV.sf=ovAlleK().filter(k=>k.vs.some(v=>OV.deel.includes(v))).length>1; OV.vuil=true; renderOv(m,true); });
+  sec.querySelectorAll('[data-ovf]').forEach(x=>x.onclick=e=>{ e.stopPropagation(); ovToon(m,+x.dataset.ovf,OV.kop); });
   sec.querySelectorAll('[data-ovft]').forEach(x=>x.onclick=()=>openZoom(m,+x.dataset.ovft));
   const zf=$('ovfoto'); if(zf&&sideImg(OV.kop)) zf.onclick=()=>openZoom(m,curVi);
   if(OV.twee) ovPas();
@@ -2657,10 +2659,17 @@ function ovJa(){ const {m,kop,G,aan,sf}=OV; if(!OV.twee&&ovAlleK().length>1){ OV
   if(!houd.size){ toast('Zet minstens één uitvoering op ✓, of ga terug en kies Nee',3500); return; }
   ovSchrijf(houd); }
 
+// foto groot vanuit het nieuwe scherm: Blom-naam en uitvoering, bladeren alleen als er meer foto's zijn
+function ovZoom(m,v){ const F=OV.vrij?OV.fotos:[], n=F.findIndex(x=>ovFk(x)===ovFk(v)), zeker=!OV.sf||OV.vrij||(!!fotoCodes(v)&&!fotoVanAnder(v)), wat=zeker&&v.uitv&&v.uitv!=='Standaard'?ovUitv(v):'';
+  $('zi').classList.remove('groot'); $('zi').innerHTML='<img src="'+sideImg(v)+'" alt="'+esc(blomNaam(v)||m.fam)+'">';
+  $('zt').innerHTML=esc(blomNaam(v)||ovNaam())+(wat||n>=0?'<small>'+esc([wat,n>=0?(n+1)+' van '+F.length:''].filter(Boolean).join(' · '))+'</small>':'')+sideBtns(v,'data-zzz');
+  $('zt').querySelectorAll('[data-zzz]').forEach(b=>b.onclick=()=>{ SIDE=b.dataset.zzz; renderOv(m,true); ovZoom(m,v); });
+  $('zp').hidden=$('zn').hidden=n<0; const ga=d=>()=>{ ovToon(m,d,v); ovZoom(m,OV.kop); }; $('zp').onclick=ga(-1); $('zn').onclick=ga(1); $('zoom').hidden=false; }
 /* ---------------- foto schermvullend ---------------- */
 // vi: het artikel waarvan de foto groot komt (seriekaart met modellen: de foto van de tegel, niet per se het getoonde artikel)
 function openZoom(m,vi){ const i=vi==null?curVi:vi, v=m.v[i], g=grpOf(m,i), pos=g.pk.indexOf(v.p);
   if(!sideImg(v)) return;
+  if(OV&&OV.m===m&&view==='swipe') return ovZoom(m,v);   // nieuw scherm: eigen opmaak, zonder leverancierscode en teller van de oude kaart
   $('zi').classList.remove('groot');
   $('zi').innerHTML='<img src="'+sideImg(v)+'" alt="'+esc(m.fam+' '+v.code)+'">';
   const zm=modelAan()?fotoMelding(m,m.v[curVi],v):null;
