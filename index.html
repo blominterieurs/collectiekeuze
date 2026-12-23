@@ -1500,7 +1500,7 @@ img[src^="data:image/svg"]{object-position:center!important}
 <script src="js/vendor/supabase-2.118.0.js"></script>
 <script src="js/config.js"></script>
 <script src="js/blom-supabase.js"></script>
-<script src="js/stippellijn.js?v=6"></script>
+<script src="js/stippellijn.js?v=8"></script>
 <script>
 (function(){
 const $=id=>document.getElementById(id);
@@ -2580,16 +2580,40 @@ let TEKEN_P=null; function tekenLijst(){ return TEKEN_P||(TEKEN_P=fetch('js/stip
 // standaardregel (gebruiker, 23 december 2026): een artikel zonder foto krijgt een tekening op maat. Geen vorm in stippellijn-maten.json, dan een algemene vorm per productsoort;
 // ontbreken de maten of is de vorm niet af te leiden (hoekdeel, element), dan geen tekening
 const TEKEN_ALG={};
-function algMaat(m,v){ const d=v.dim||[], q=m.p[v.p]||{}, t=(q.t||v.type||'').toLowerCase(), x=[v.uitv,v.title,q.l].filter(Boolean).join(' ').toLowerCase().replace(/,/g,'.'), n=re=>{ const y=re.exec(x); return y?+y[1]:null; };
-  const b=d[0]||n(/ø ?(\d+(?:\.\d+)?)/), h=d[6]||n(/(?:hoogte|\bh) (\d+(?:\.\d+)?) cm/), dp=d[2]||b, zh=d[4]; if(!b||!h||h<15) return null; const o=(model,e)=>Object.assign({model,b,d:dp,h,alg:1},e);
-  if(/blad|onderstel|onderdeel|accessoire/.test(t)) return null;
-  if(/tafel|bureau$/.test(t)) return o('algtafel',{rond:/ø|rond|ellips|ovaal/.test(x)&&!/rechthoek/.test(x)?1:0});
-  if(/kast|dressoir|^rek$|rolblok/.test(t)) return o('algkast',{rij:Math.max(1,Math.min(8,n(/(\d) (?:ordnerhoog|oh\b|lades)/)||Math.round(h/42))),kol:/rolblok/.test(t)?1:Math.max(1,Math.min(5,Math.round(b/70)))});
-  if(/hoek|element|chaise|ottomane|\bcl\b|sofa\b/.test(x)) return null;
-  if(/poef|hocker|voetenbank/.test(t)||/zonder rug/.test(x)) return o('algpoef');
-  if(/bank|fauteuil/.test(t)){ const z=n(/(\d(?:\.\d)?)[- ]?zits/)||(/fauteuil/.test(t)?1:0); if(!z) return null; const arm=/zonder arm|armen geen/.test(x)?0:n(/(\d) armleuning/)??n(/armen (\d)/)??(/één arm/.test(x)?1:2); return o('algbank',{zh:zh||undefined,arm,n:Math.max(1,Math.min(4,Math.floor(z)))}); }
-  if(/stoel|kruk/.test(t)&&zh&&!/slede|draai|kruisvoet|wielen|kuip|zwenk/.test(x)) return o('algstoel',{zh,arm:/met arm|armstoel/.test(x+t)?1:0});
-  return null; }
+const VORM={};
+// algemene vorm per productsoort. geschat = maat of vorm niet uit de gegevens af te leiden: wel een tekening in de lijst, geen maattekening bovenaan
+function algVorm(m,v){ const sl=SUP.id+'|'+v.id; if(sl in VORM) return VORM[sl]; const d=v.dim||[], q=m.p[v.p]||{}, x0=[v.uitv,v.title,q.l].filter(Boolean).join(' ').toLowerCase().replace(/(\d),(\d)/g,'$1.$2').replace(/½/g,'.5').replace(/(\d) \.5/g,'$1.5'), x=x0+' '+String(v.desc||'').toLowerCase();
+  let t=(q.t||v.type||'').toLowerCase(); const soortLamp=/(wand|hang|tafel|vloer|plafond)lamp/.exec(x0); if(t==='lamp'&&soortLamp) t=soortLamp[0]; if(t==='tafel'&&/bureau/.test(x0)) t='bureau';
+  const n=re=>{ const y=re.exec(x0); return y?+y[1]:null; }, m3=/(\d+(?:\.\d+)?) ?[x×] ?(\d+(?:\.\d+)?)(?: ?[x×] ?(\d+(?:\.\d+)?))?/.exec(x0), plat=/lamp|spiegel/.test(t);
+  let b=d[0]||n(/ø ?(\d+(?:\.\d+)?)/)||(m3?+m3[1]:null)||n(/\bb (\d+(?:\.\d+)?) cm/)||(/tafel|bureau|bank/.test(t)?n(/(\d{2,3}) cm/):null), h=d[6]||n(/(?:hoogte|\bh) (\d+(?:\.\d+)?) cm/)||(m3&&m3[3]?+m3[3]:null)||(m3&&plat?+m3[2]:null), dp=d[2]||(m3&&!plat?+m3[2]:null)||null, zh=d[4]||n(/zithoogte (\d+(?:\.\d+)?)/);
+  // hoogte die bij de soort niet kan (stoel van 26 cm): niet gebruiken, liever de verstelbare hoogte uit de maten, anders geschat
+  const gr=/bar.*kruk/.test(t)?[60,140]:/stoel|fauteuil/.test(t)?[55,145]:/bank$|slaapbank/.test(t)&&!/zonder rug|voetenbank/.test(x0+t)?[45,145]:/kast|dressoir/.test(t)?[30,260]:null; if(gr&&h&&(h<gr[0]||h>gr[1])) h=null;
+  if(gr&&!h){ const y=/hoogte (\d+(?:[.,]\d+)?)(?:-(\d+(?:[.,]\d+)?))? cm/.exec((v.sizes||[]).filter(z=>/^hoogte/i.test(z)).join(' ').toLowerCase()), k=z=>+z.replace(',','.'); if(y) h=Math.round((k(y[1])+k(y[2]||y[1]))/2); if(h&&(h<gr[0]||h>gr[1])) h=null; }
+  const hoog=/hoge rug|rug hoog|hoofdsteun/.test(x), geenArm=/zonder arm|armen geen/.test(x), arm=geenArm?0:/armleuning|met arm|armstoel|\barm\b/.test(x+' '+t)?1:null;
+  const voet=/wiel|bureaustoel/.test(x+t)?'wiel':/slede/.test(x)?'slede':/kruisvoet|draai|teens|stervoet|vijfteenvoet|kolom/.test(x)?'kruis':'poten';
+  let g=0; const o=(model,db,dh,e)=>{ if(!b){ b=db; g=1; } if(!h){ h=dh; g=1; } return VORM[sl]=Object.assign({model,b,d:dp||Math.min(b,80),h,alg:1},e,g||(e&&e.geschat)?{geschat:1}:{}); };
+  if(/spiegel/.test(t)) return o('algspiegel',60,80,{rond:/rond|ø|ovaal/.test(x0)?1:0});
+  if(/lamp|kroonluchter/.test(t)){ const k=/kroon/.test(t)?'kroon':/hang/.test(t)?'hang':/tafel/.test(t)?'tafel':/vloer/.test(t)?'vloer':/plafond/.test(t)?'plafond':'wand', w={kroon:[80,70],hang:[40,90],tafel:[28,50],vloer:[40,150],plafond:[40,16],wand:[18,28]}[k]; if(k==='hang'&&h&&h<30) h=h*2.2,g=1; if(k==='vloer'&&h&&h<60) h=null; return o('alglamp',w[0],w[1],{soort:k}); }
+  if(/scherm/.test(t)) return o('algscherm',150,170);
+  if(/onderdeel|blad$|legbord/.test(t)) return o('algplank',100,5,{geschat:1});
+  if(/onderstel/.test(t)) return o('algtafel',70,72,{geschat:1});
+  if(/tafel|bureau$/.test(t)){ const laag=/salon|bijzet|hoektafel|banktafel/.test(t+x0); return o('algtafel',laag?80:160,laag?42:75,{rond:/ø|rond|ellips|ovaal/.test(x0)&&!/rechthoek/.test(x0)?1:0}); }
+  if(/bureauwand|^wall$/.test(t)) return o('algkast',150,130,{rij:1,kol:2});
+  if(/kast|dressoir|^rek$|rolblok/.test(t)) return o('algkast',120,/dressoir|tv/.test(t)?80:140,{rij:Math.max(1,Math.min(8,n(/(\d) (?:ordnerhoog|oh\b|lades)/)||Math.round((h||120)/42))),kol:/rolblok/.test(t)?1:Math.max(1,Math.min(5,Math.round((b||120)/70)))});
+  if(/zitzak/.test(t)) return o('algzitzak',90,75);
+  if(/poef|hocker|voetenbank|swing|kussen/.test(t)||(/bank/.test(t)&&/zonder rug/.test(x0))) return o('algpoef',55,45);
+  if(/bank|chaise|element/.test(t)){ const hoek=/hoek/.test(x0), los=/hoek|element|chaise|ottomane|\bcl\b|\bsofa\b|ligdeel/.test(x0+' '+t), z=n(/(\d(?:\.\d)?)[- ]?zits?/)||(los?1:2), a2=geenArm||(los&&!/arm/.test(x0))?0:n(/(\d) armleuning/)??n(/armen (\d)/)??(/één arm/.test(x0)?1:2);
+    return o('algbank',Math.round(z*58+a2*16),hoog?102:82,{zh:zh||44,arm:a2,hoek:hoek&&los?1:0,n:Math.max(1,Math.min(4,Math.floor(z))),geschat:los?1:0}); }
+  if(/fauteuil|schommel/.test(t)){ const open=/houten arm|armleuning(en)? met handgreep|houten frame/.test(x), a2=arm==null?1:arm; return open||voet==='slede'?o('algstoel',66,hoog?108:86,{zh:zh||45,arm:a2,voet}):o('algfauteuil',70,hoog?108:84,{zh:zh||44,arm:a2,voet}); }
+  if(/kruk/.test(t)){ const bar=/bar/.test(t), z=zh||(bar?(h&&h>92?Math.min(80,h-24):h||76):(h||46)); return o('algstoel',42,bar?100:46,{zh:z,arm:arm||0,voet,open:/open rug/.test(x)?1:0}); }
+  if(/stoel/.test(t)) return o('algstoel',arm?57:48,hoog?100:82,{zh:zh||46,arm:arm||0,voet,open:/open rug/.test(x)?1:0});
+  return VORM[sl]=null; }
+const algMaat=(m,v)=>{ const o=algVorm(m,v); return o&&!o.geschat?o:null; };
+// tekening in de lijst en de blokjes: altijd schematisch, nooit een foto (gebruiker, 23 december 2026). Eerst de eigen vorm, dan die van dezelfde uitvoering in een andere maat, dan de algemene vorm
+function lijstMaat(m,v){ if(!v) return null; const vast=schetsLev()?schetsMaat(m,v):null; if(vast||!EENSCHERM) return vast;
+  const L=!TEKEN_ALG[SUP.id]&&(window.BLOM_TEKEN||{})[SUP.id], srt=y=>(m.p[y.p]||{}).t||y.type||'', d=v.dim||[];
+  if(L&&d[0]&&d[6]){ const z=m.v.filter(y=>L[y.code]&&!L[y.code].alg&&srt(y)===srt(v)).map(y=>L[y.code]); if(z.length&&new Set(z.map(y=>y.model)).size===1) return {model:z[0].model,b:d[0],d:d[2]||z[0].d,h:d[6],zh:d[4]||z[0].zh,schaal:z[0].schaal,arm:z[0].model==='damien'?2:undefined,n:z[0].model==='damien'?2:undefined}; }
+  return algVorm(m,v); }
 function tekenAlg(){ if(!EENSCHERM||!window.STIPPELLIJN||!SUP) return; const T=window.BLOM_TEKEN||(window.BLOM_TEKEN={}), F=(window.BLOM_MAATF||{})[SUP.id]||{}, vast=T[SUP.id], L=vast||{}; let n=0;
   M.forEach(m=>m.v.forEach(v=>{ if(L[v.code]||F[v.code]||fotoVan(m,v)) return; const o=algMaat(m,v); if(o){ L[v.code]=o; n++; } }));
   if(n&&!vast){ T[SUP.id]=L; TEKEN_ALG[SUP.id]=1; } }
@@ -2601,18 +2625,15 @@ function schetsLev(){ return !!(OPL_C&&SUP&&window.STIPPELLIJN&&(window.BLOM_TEK
 function schetsMaat(m,v){ const L=window.BLOM_TEKEN[SUP.id], F=(window.BLOM_MAATF||{})[SUP.id]||{}; if(L[v.code]) return L[v.code]; const f=F[v.code]; if(!f||!f.b||!f.h) return null;
   const z=m.v.map(x=>L[x.code]).filter(Boolean), md=new Set(z.map(x=>x.model)); if(md.size!==1) return null; return {model:z[0].model,b:f.b,d:f.d,h:f.h,zh:f.zh,schaal:z[0].schaal,arm:z[0].model==='damien'?2:undefined,n:z[0].model==='damien'?2:undefined}; }
 // liggen de hoogtes ver uiteen (lage en hoge kast), dan elke tekening op eigen schaal: anders wordt de regel te hoog
-const schaalLos=A=>Math.max(...A.map(x=>x.h))>1.5*Math.min(...A.map(x=>x.h));
-// kleine tekening zonder maten voor de lijst; zonder tekening de foto van de uitvoering zelf
-function schetsKlein(m,g,t){ const xs=t.ids.map(id=>mvOf(m,id)).filter(Boolean), v=schetsLev()?xs.find(x=>schetsMaat(m,x)):null;
-  if(v){ const k=SUP.id+'|klein|'+v.code; if(!SCHETS[k]){ let A=g.vs.map(x=>schetsMaat(m,x)).filter(Boolean); if(schaalLos(A)) A=[schetsMaat(m,v)]; const sv=STIPPELLIJN.teken(Object.assign({},schetsMaat(m,v),{kaal:1,maten:false,schaal:Math.max(...A.map(x=>x.b)),top:Math.max(...A.map(x=>x.h))})); SCHETS[k]=sv?'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(sv):'-'; }
-    if(SCHETS[k]!=='-') return '<img src="'+SCHETS[k]+'" alt="Schematische tekening" draggable="false">'; }
-  const f=xs.find(x=>fotoVan(m,x)&&!x.tek&&img(x.img)); return f?'<img src="'+img(f.img)+'" alt="'+esc(f.code)+'" draggable="false">':''; }
-function schets(m,g,t){ if(!schetsLev()) return ''; const xs=t.ids.map(id=>mvOf(m,id)).filter(Boolean), v=xs.find(x=>schetsMaat(m,x));
-  if(!v&&TEKEN_ALG[SUP.id]){ const f=xs.find(x=>fotoVan(m,x)&&!x.tek&&img(x.img)); return f?'<span class="schets"><img src="'+img(f.img)+'" alt="'+esc(f.code)+'" draggable="false"></span>':''; }
-  if(!v) return g.tiles.some(q=>q.ids.some(id=>{ const x=mvOf(m,id); return x&&schetsMaat(m,x); }))?'<span class="schets leeg">Nog geen tekening</span>':'';
-  const k=SUP.id+'|'+v.code; if(!SCHETS[k]){ const A=g.vs.map(x=>schetsMaat(m,x)).filter(Boolean), b=Math.max(...A.map(x=>x.b)); const s=STIPPELLIJN.teken(Object.assign({},schetsMaat(m,v),{kaal:1,schaal:Math.max(b,115),top:Math.max(...A.map(x=>x.h))})); SCHETS[k]=s?'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s):'-'; }
-  const vb=/viewBox%3D%22([^%]*(?:%20[^%]*){3})%22/.exec(SCHETS[k]), ma=vb?vb[1].split('%20'):null;
-  return SCHETS[k]==='-'?'':'<span class="schets"'+(ma?' style="aspect-ratio:'+ma[2]+'/'+ma[3]+'"':'')+'><img src="'+SCHETS[k]+'" alt="Schematische tekening" draggable="false"></span>'; }
+const schaalLos=A=>A.some(x=>x.geschat)||Math.max(...A.map(x=>x.h))>1.5*Math.min(...A.map(x=>x.h));
+// kleine tekening voor de lijst (zonder maten) en de blokjes (met maten, behalve als ze geschat zijn)
+function schetsTeken(m,g,t,met){ const v=[tegelArt(m,t),...t.ids.map(id=>mvOf(m,id))].find(x=>x&&lijstMaat(m,x)); if(!v) return ''; const k=SUP.id+'|'+(met?'':'klein|')+v.id; if(!SCHETS[k]){ const o=lijstMaat(m,v); let A=g.vs.map(x=>lijstMaat(m,x)).filter(Boolean); if(schaalLos(A)) A=[o]; const b=Math.max(...A.map(x=>x.b)), sv=STIPPELLIJN.teken(Object.assign({},o,{kaal:1,maten:met&&!o.geschat?undefined:false,schaal:met&&!o.geschat?Math.max(b,115):b,top:Math.max(...A.map(x=>x.h))})); SCHETS[k]=sv?'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(sv):'-'; }
+  return SCHETS[k]==='-'?'':SCHETS[k]; }
+function schetsKlein(m,g,t){ const u=window.STIPPELLIJN?schetsTeken(m,g,t,false):''; return u?'<img src="'+u+'" alt="Schematische tekening" draggable="false">':''; }
+function schets(m,g,t){ if(!window.STIPPELLIJN||!(schetsLev()||EENSCHERM)) return ''; const u=schetsTeken(m,g,t,true);
+  if(!u) return g.tiles.some(q=>q.ids.some(id=>lijstMaat(m,mvOf(m,id))))?'<span class="schets leeg">Nog geen tekening</span>':'';
+  const vb=/viewBox%3D%22([^%]*(?:%20[^%]*){3})%22/.exec(u), ma=vb?vb[1].split('%20'):null;
+  return '<span class="schets"'+(ma?' style="aspect-ratio:'+ma[2]+'/'+ma[3]+'"':'')+'><img src="'+u+'" alt="Schematische tekening" draggable="false"></span>'; }
 // de foto bovenaan: van deze uitvoering, anders de echte foto van de uitvoering die er het meest op lijkt
 function bovenFoto(m,g,ct,pv){ if(!schetsLev()||TEKEN_ALG[SUP.id]||(fotoVan(m,pv)&&!pv.tek)) return pv; const w=t=>String(g.tl[t.main]||'').split(' · '), wc=w(ct); let best=null, bn=-1;
   g.tiles.forEach(t=>{ const x=tegelFoto(m,t,mvOf(m,t.main)); if(!x||!fotoVan(m,x)||x.tek) return; const n=w(t).filter(a=>wc.includes(a)).length; if(n>bn){ bn=n; best=x; } }); return best||pv; }
@@ -3664,7 +3685,7 @@ function s2Paneel(m,g,t){ const E=s2Delen(m,t), tabs=[PRIJS()?['prijs','Prijzen'
 // lijst: vak van de tekening, zo dat ook de laagste uitvoering minstens TEK_MIN pixels hoog is (afspraak 23 december 2026); alle tekeningen van een soort op dezelfde schaal
 const TEK_MIN=42;
 // heel brede tafels: hooguit 150 px breed, dan mag de tekening lager zijn
-function s2Vak(m,g){ const A=schetsLev()?g.vs.map(x=>schetsMaat(m,x)).filter(x=>x&&x.b&&x.h):[]; if(!A.length) return '';
+function s2Vak(m,g){ const A=g.vs.map(x=>lijstMaat(m,x)).filter(x=>x&&x.b&&x.h); if(!A.length) return '';
   if(schaalLos(A)) return ' style="--tekw:'+Math.min(142,Math.ceil(Math.max(...A.map(x=>x.b*1.03/x.h))*48))+'px;--tekh:48px"';
   const b=Math.max(...A.map(x=>x.b)), hs=A.map(x=>x.h), k=Math.min(TEK_MIN/Math.min(...hs),150/(b*1.03)); return ' style="--tekw:'+Math.ceil(b*1.03*k)+'px;--tekh:'+Math.ceil((Math.max(...hs)+b*.03)*k)+'px"'; }
 function s2Maten(m,v){ const d=v.dim||[], sm=schetsLev()?schetsMaat(m,v):null, a=[d[0]!=null?d[0]:sm&&sm.b,d[2],d[6]!=null?d[6]:sm&&sm.h]; return a.some(x=>x!=null)?a.map(x=>x!=null?fmt(x):'–').join(' × '):(v.maatk||'–'); }
@@ -3739,7 +3760,7 @@ function renderS2(alleenHtml){ if(!S2) return; if(!S2.uz) S2.uz=[]; const een=!a
     const pr=PRIJS()&&prState==='ok'?modelPrijs(m,v):null, vk=pr&&pr[5]?eur(pr[5]):'–', ink=pr&&pr[3]?eur(pr[3]):'–';
     return '<div class="s2r'+(t===ct?' nu':'')+(um&&!on?' uzx':'')+(inU?' uzk':'')+'" data-s2t="'+esc(t.main)+'" role="button" tabindex="0" aria-pressed="'+(t===ct)+'" title="'+esc(vol)+'">'
       +'<button type="button" class="s2x" data-s2x="'+esc(t.main)+'" aria-expanded="'+(S2.open===t.main)+'" aria-label="Prijzen en specificaties van '+esc(nm)+'" title="Prijzen, specificaties en uitvoeringen"><i>›</i></button>'
-      +'<span class="s2rs">'+(schetsKlein(m,g,t)||'<i>Geen foto</i>')+'</span><span class="s2rn">'+esc(kort+(extra?' · '+extra:''))+'</span>'
+      +'<span class="s2rs">'+(schetsKlein(m,g,t)||'<i>Geen tekening</i>')+'</span><span class="s2rn">'+esc(kort+(extra?' · '+extra:''))+'</span>'
       +(PRIJS()?'<span class="s2rp s2ri">'+ink+'</span><b class="s2rp">'+vk+'</b>':'')
       +(um?'<button type="button" class="s2kb uzb" data-s2k="'+esc(t.main)+'" role="checkbox" aria-checked="'+inU+'"'+(on?'':' disabled')+' aria-label="'+esc(nm)+' in de uitzondering"><i class="s2k">'+(inU?'U':'')+'</i></button>'
         :'<button type="button" class="s2kb" data-s2k="'+esc(t.main)+'" role="checkbox" aria-checked="'+on+'" aria-label="'+esc(nm)+' houden"><i class="s2k">'+(on?CK:'')+'</i></button>')+'</div>'+(S2.open===t.main?s2Paneel(m,g,t):''); };
@@ -3770,7 +3791,7 @@ function renderS2(alleenHtml){ if(!S2) return; if(!S2.uz) S2.uz=[]; const een=!a
       +'<div class="s2cap">'+capKop(art,st)
         +'<div class="s2c2"><span class="eye">Labels nu</span>'+(labNu.length?esc(labNu.join(', ')):'geen')+'</div></div></div>'
       +'<div class="s2kies">'+(een&&!fzk?'':'<div class="mlh"><span class="eye">'+(een?'Uitvoeringen':kiesTxt)+'</span>'+(fzk?'<span class="sfz">'+esc(fzk)+'</span>':'')+'</div>')+keuze
-        +'<p class="mcap">'+(keuze.includes('<img src="data:image/svg')?(een?'Vink '+(lijst?'rechts':'rechtsboven')+' uit wat je niet houdt':'Vink rechtsboven aan wat je houdt')+'. '+(T.some(t=>t.ids.some(id=>{ const o=schetsLev()&&schetsMaat(m,mvOf(m,id)); return o&&o.alg; }))?'De tekening is algemeen: de maten kloppen, de vorm is geschat.':lijst?'De tekeningen zijn schematisch en onderling op schaal.':'De tekeningen zijn schematisch: maten kloppen, details zijn geschat.'):(een?'Vink '+(lijst?'rechts':'rechtsboven')+' uit wat je niet houdt':'Vink rechtsboven aan wat je houdt')+'; tik op een '+(lijst?'regel':'tegel')+' om die '+esc(soortNaam(b))+' op de foto te zien.')+'</p></div>'
+        +'<p class="mcap">'+(keuze.includes('<img src="data:image/svg')?(een?'Vink '+(lijst?'rechts':'rechtsboven')+' uit wat je niet houdt':'Vink rechtsboven aan wat je houdt')+'. '+(T.some(t=>t.ids.some(id=>{ const o=lijstMaat(m,mvOf(m,id)); return o&&o.geschat; }))?'De tekening is algemeen: vorm en maten zijn geschat.':T.some(t=>t.ids.some(id=>{ const o=lijstMaat(m,mvOf(m,id)); return o&&o.alg; }))?'De tekening is algemeen: de maten kloppen, de vorm is geschat.':lijst?'De tekeningen zijn schematisch en onderling op schaal.':'De tekeningen zijn schematisch: maten kloppen, details zijn geschat.'):(een?'Vink '+(lijst?'rechts':'rechtsboven')+' uit wat je niet houdt':'Vink rechtsboven aan wat je houdt')+'; tik op een '+(lijst?'regel':'tegel')+' om die '+esc(soortNaam(b))+' op de foto te zien.')+'</p></div>'
       +spec
     +'</div>'
     +'<div class="s2f'+(S2.um?' uzm':'')+'">'+(PRIJS()&&!S2.um?'<div class="pbar s2lint">'+lintHTML(m,art)+'</div>':'')
