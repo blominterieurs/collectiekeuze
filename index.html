@@ -1500,7 +1500,7 @@ img[src^="data:image/svg"]{object-position:center!important}
 <script src="js/vendor/supabase-2.118.0.js"></script>
 <script src="js/config.js"></script>
 <script src="js/blom-supabase.js"></script>
-<script src="js/stippellijn.js?v=8"></script>
+<script src="js/stippellijn.js?v=9"></script>
 <script>
 (function(){
 const $=id=>document.getElementById(id);
@@ -1580,10 +1580,8 @@ async function loadSup(id){
   if(ovAan()) await ovWoorden();
   if(OPL_C) await tekenLijst();
   if(SUP.id!==s.id) return;   // intussen een andere leverancier gekozen
-  // beeldbankregel voor elke leverancier (gebruiker, 21 en 23 december 2026): alleen wat online is en op de beeldbank staat.
-  // Staat van een leverancier niets op de beeldbank (Pedrali), dan blijft de lijst zoals hij is.
-  const opBB=ovAan()&&(ovBeeldbank()||EENSCHERM)?ovAlleenOnline(DATA.models):null;
-  M=DATA.models; if(opBB&&(opBB.length||ovBeeldbank())){ M=opBB; const V=M.flatMap(m=>m.v), eerst=SUP.variants0==null?SUP.variants||0:SUP.variants0; SUP.variants0=eerst; if(SUP.nietOpgenomen0==null&&SUP.nietOpgenomen!=null) SUP.nietOpgenomen0=SUP.nietOpgenomen; if(SUP.nietOpgenomen0!=null) SUP.nietOpgenomen=SUP.nietOpgenomen0+DATA.models.reduce((n,m)=>n+m.v.length,0)-V.length; SUP.models=M.length; SUP.variants=V.length; SUP.inAfas=V.filter(v=>v.inA).length; }
+  // beeldbankregel, alleen als er op basis van de beeldbank gecollectioneerd wordt (planning, veld collectioneren; gebruiker, 23 december 2026)
+  M=DATA.models; if(ovAan()&&ovBeeldbank()){ M=ovAlleenOnline(DATA.models); const V=M.flatMap(m=>m.v), eerst=SUP.variants0==null?SUP.variants||0:SUP.variants0; SUP.variants0=eerst; if(SUP.nietOpgenomen0==null&&SUP.nietOpgenomen!=null) SUP.nietOpgenomen0=SUP.nietOpgenomen; if(SUP.nietOpgenomen0!=null) SUP.nietOpgenomen=SUP.nietOpgenomen0+DATA.models.reduce((n,m)=>n+m.v.length,0)-V.length; SUP.models=M.length; SUP.variants=V.length; SUP.inAfas=V.filter(v=>v.inA).length; }
   if(EENSCHERM) uitvAanvullen();
   byId={}; M.forEach((m,i)=>{m.i=i; byId[m.id]=m; zelfdeCode(m); if(HOUTCODE_SUPS[DATA.sup]) afwerkingUitCode(m); zusterFoto(m);});
   // live: geen knop 'Bekijk als productkaart online collectie' op de swipekaart; geen naamvoorstellen tonen, alleen Blom-namen die in AFAS staan (op het testadres blijven de voorstellen zichtbaar)
@@ -1856,7 +1854,7 @@ async function progOther(s){ const k=s.id; PROG[k]={busy:1};
     let c={}; try{ c=JSON.parse(ls.get('blom-ck-'+me.key+'-'+k)||'{}')||{} }catch(e){}
     if(col){ try{ const sn=await col.doc(me.key+'--'+k).get(); if(sn.exists){ const mc=(sn.data()||{}).c||{}; c=Object.assign({},c); schoonOp(c,mc); for(const x in mc){ if(x===GEWIST) continue; if(!c[x]||(mc[x].t||'')>(c[x].t||'')) c[x]=mc[x]; } } }catch(e){} }
     // zelfde beeldbankregel als bij het openen, zodat aantallen en voortgang op de startpagina kloppen
-    let ms=data.models; if(EENSCHERM&&ovAan()){ await ovWoorden(); const z=ovAlleenOnline(ms,k); if(z.length){ ms=z; const V=z.flatMap(m=>m.v); s.models=z.length; s.variants=V.length; s.inAfas=V.filter(v=>v.inA).length; } }
+    let ms=data.models; if(EENSCHERM&&ovAan()&&s.collectioneren==='beeldbank'){ await ovWoorden(); const z=ovAlleenOnline(ms,k); { ms=z; const V=z.flatMap(m=>m.v); s.models=z.length; s.variants=V.length; s.inAfas=V.filter(v=>v.inA).length; } }
     const r=counts(c,ms); PROG[k]={d:r.w+r.n,t:ms.length}; }
   catch(e){ PROG[k]={err:1}; }
   if(view==='home') renderHome(); }
@@ -2583,7 +2581,7 @@ const TEKEN_ALG={};
 const VORM={};
 // algemene vorm per productsoort. geschat = maat of vorm niet uit de gegevens af te leiden: wel een tekening in de lijst, geen maattekening bovenaan
 function algVorm(m,v){ const sl=SUP.id+'|'+v.id; if(sl in VORM) return VORM[sl]; const d=v.dim||[], q=m.p[v.p]||{}, x0=[v.uitv,v.title,q.l].filter(Boolean).join(' ').toLowerCase().replace(/(\d),(\d)/g,'$1.$2').replace(/½/g,'.5').replace(/(\d) \.5/g,'$1.5'), x=x0+' '+String(v.desc||'').toLowerCase();
-  let t=(q.t||v.type||'').toLowerCase(); const soortLamp=/(wand|hang|tafel|vloer|plafond)lamp/.exec(x0); if(t==='lamp'&&soortLamp) t=soortLamp[0]; if(t==='tafel'&&/bureau/.test(x0)) t='bureau';
+  let t=(q.t||v.type||'').toLowerCase(); const soortLamp=/(wand|hang|tafel|vloer|plafond)lamp/.exec(x0); if(t==='lamp'&&soortLamp) t=soortLamp[0]; if(t==='tafel'&&/bureau/.test(x0)) t='bureau'; if(!t){ const c=String(m.cat||'').toLowerCase(); t=/tafel/.test(c+x0)?'tafel':/kruk/.test(c+x0)?'barkruk':/bank/.test(x0)?'bank':/fauteuil/.test(c)?'fauteuil':/stoel/.test(c)?'stoel':/kast/.test(c)?'kast':/lamp|verlicht/.test(c)?'lamp':''; }
   const n=re=>{ const y=re.exec(x0); return y?+y[1]:null; }, m3=/(\d+(?:\.\d+)?) ?[x×] ?(\d+(?:\.\d+)?)(?: ?[x×] ?(\d+(?:\.\d+)?))?/.exec(x0), plat=/lamp|spiegel/.test(t);
   let b=d[0]||n(/ø ?(\d+(?:\.\d+)?)/)||(m3?+m3[1]:null)||n(/\bb (\d+(?:\.\d+)?) cm/)||(/tafel|bureau|bank/.test(t)?n(/(\d{2,3}) cm/):null), h=d[6]||n(/(?:hoogte|\bh) (\d+(?:\.\d+)?) cm/)||(m3&&m3[3]?+m3[3]:null)||(m3&&plat?+m3[2]:null), dp=d[2]||(m3&&!plat?+m3[2]:null)||null, zh=d[4]||n(/zithoogte (\d+(?:\.\d+)?)/);
   // hoogte die bij de soort niet kan (stoel van 26 cm): niet gebruiken, liever de verstelbare hoogte uit de maten, anders geschat
@@ -2592,6 +2590,8 @@ function algVorm(m,v){ const sl=SUP.id+'|'+v.id; if(sl in VORM) return VORM[sl];
   const hoog=/hoge rug|rug hoog|hoofdsteun/.test(x), geenArm=/zonder arm|armen geen/.test(x), arm=geenArm?0:/armleuning|met arm|armstoel|\barm\b/.test(x+' '+t)?1:null;
   const voet=/wiel|bureaustoel/.test(x+t)?'wiel':/slede/.test(x)?'slede':/kruisvoet|draai|teens|stervoet|vijfteenvoet|kolom/.test(x)?'kruis':'poten';
   let g=0; const o=(model,db,dh,e)=>{ if(!b){ b=db; g=1; } if(!h){ h=dh; g=1; } return VORM[sl]=Object.assign({model,b,d:dp||Math.min(b,80),h,alg:1},e,g||(e&&e.geschat)?{geschat:1}:{}); };
+  if(/plant/.test(t)) return o('algplant',Math.round((h||120)*.5),120,{geschat:b?0:1});
+  if(/pot$/.test(t)) return o('algpot',40,45);
   if(/spiegel/.test(t)) return o('algspiegel',60,80,{rond:/rond|ø|ovaal/.test(x0)?1:0});
   if(/lamp|kroonluchter/.test(t)){ const k=/kroon/.test(t)?'kroon':/hang/.test(t)?'hang':/tafel/.test(t)?'tafel':/vloer/.test(t)?'vloer':/plafond/.test(t)?'plafond':'wand', w={kroon:[80,70],hang:[40,90],tafel:[28,50],vloer:[40,150],plafond:[40,16],wand:[18,28]}[k]; if(k==='hang'&&h&&h<30) h=h*2.2,g=1; if(k==='vloer'&&h&&h<60) h=null; return o('alglamp',w[0],w[1],{soort:k}); }
   if(/scherm/.test(t)) return o('algscherm',150,170);
@@ -2640,13 +2640,16 @@ function bovenFoto(m,g,ct,pv){ if(!schetsLev()||TEKEN_ALG[SUP.id]||(fotoVan(m,pv
 function bovenMeld(m,g,ct,pv,art,fm){ const t=g.tiles.find(x=>x.ids.includes(pv.id)); if(!schetsLev()||pv.tek||!t||t===ct) return fm;
   return {code:art.code, html:'<div class="fmeld ftek" role="note"><span>Op de foto: <b>'+esc(g.tl[t.main]||pv.code)+'</b>. Gekozen: <b>'+esc(g.tl[ct.main]||art.code)+'</b></span></div>'}; }
 let ovWoordenP=null;
-function ovWoorden(){ return ovWoordenP||(ovWoordenP=fetch('js/woordenlijst-keuzes.json',{cache:'no-cache'}).then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); }).then(x=>{ window.BLOM_WOORDEN=x; return fetch('js/niet-op-beeldbank.json',{cache:'no-cache'}).then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); }); }).then(x=>{ window.BLOM_NIET_BB=x.niet||{}; window.BLOM_HELE_SERIE=x.heleSerie||[]; return fetch('js/links-werken-niet.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}); }).then(x=>{ window.BLOM_LINK_UIT=new Set(x.links||[]); return fetch('js/foto-bij-uitvoering.json',{cache:'no-cache'}).then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); }); }).then(x=>{ window.BLOM_FOTO_BIJ=x.foto||{}; }).catch(e=>{ ovWoordenP=null; console.warn('[woordenlijst]',e); })); }
+function ovWoorden(){ return ovWoordenP||(ovWoordenP=fetch('js/woordenlijst-keuzes.json',{cache:'no-cache'}).then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); }).then(x=>{ window.BLOM_WOORDEN=x; return fetch('js/niet-op-beeldbank.json',{cache:'no-cache'}).then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); }); }).then(x=>{ window.BLOM_NIET_BB=x.niet||{}; return fetch('js/links-werken-niet.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}); }).then(x=>{ window.BLOM_LINK_UIT=new Set(x.links||[]); return fetch('js/foto-bij-uitvoering.json',{cache:'no-cache'}).then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); }); }).then(x=>{ window.BLOM_FOTO_BIJ=x.foto||{}; }).catch(e=>{ ovWoordenP=null; console.warn('[woordenlijst]',e); })); }
 if(ovAan()) ovWoorden();   // alvast ophalen, dan is de lijst er als een leverancier opent
 // kopie van de series met alleen de artikelen die online staan; m.weg = de rest (id en soort), zodat eerdere keuzes daarop bewaard blijven
+// regel (gebruiker, 23 december 2026): alleen de uitvoering die op de beeldbank staat, maar daarvan wel alle maten. Bank met armleuningen op de beeldbank: alle zitmaten met armleuningen, niet die zonder.
+// zelfde uitvoering = zelfde serie, productsoort en omschrijving zonder de maten; verschilt er geen maat, dan is het een ander artikel en komt het niet mee
+const BBMAAT=/^(?:\d+(?:,\d+)?-zits?(?: \(loveseat\))?|loveseat|breed|smal|(?:(?:b|h|d|l|zithoogte|hoogte|vaste hoogte) )?ø? ?\d+(?:[.,]\d+)?(?: ?[x×] ?\d+(?:[.,]\d+)?)*(?: ?cm)?)$/i;
+function uitvDelen(m,x){ const q=m.p[x.p]||{}, t=(q.t||x.type||'').toLowerCase(), L=(x.uitv||String(q.l||'').split(' · ').filter(z=>z.toLowerCase()!==t).join(' · ')).toLowerCase().split(' · ').map(z=>z.trim()).filter(Boolean); return {kern:t+'|'+L.filter(z=>!BBMAAT.test(z)).join(' · '),maat:L.filter(z=>BBMAAT.test(z)).join(' · ')}; }
 function ovAlleenOnline(ms,id){ const niet=new Set((window.BLOM_NIET_BB||{})[id||SUP.id]||[]);   // online in AFAS, maar niet op de beeldbank (js/niet-op-beeldbank.json)
-  // hele serie (gebruiker, 23 december 2026, Havee): staat er een artikel op de beeldbank, dan alle uitvoeringen van die serie, maar alleen van dezelfde productsoort (bank op de beeldbank: wel alle banken, niet de fauteuil)
-  const heel=EENSCHERM&&(window.BLOM_HELE_SERIE||[]).includes(id||SUP.id), opBB=x=>x.online&&!niet.has(x.code);
-  return ms.map(m=>{ const nr=new Map(), v=[], weg=[], srt=x=>(m.p[x.p]||{}).t||x.type||'', mee=new Set(heel?m.v.filter(opBB).map(srt):[]); m.v.forEach((x,i)=>{ if(opBB(x)||mee.has(srt(x))){ nr.set(i,v.length); v.push(Object.assign({},x)); } else weg.push({id:x.id,b:m.p[x.p].t||''}); });
+  const opBB=x=>x.online&&!niet.has(x.code);
+  return ms.map(m=>{ const nr=new Map(), v=[], weg=[], mee=new Set(EENSCHERM?m.v.filter(opBB).map(x=>uitvDelen(m,x).kern):[]); m.v.forEach((x,i)=>{ const u=mee.size&&!opBB(x)?uitvDelen(m,x):null; if(opBB(x)||(u&&u.maat&&mee.has(u.kern))){ nr.set(i,v.length); v.push(Object.assign({},x)); } else weg.push({id:x.id,b:m.p[x.p].t||''}); });
   const p=m.p.map(q=>Object.assign({},q,{idx:q.idx.filter(i=>nr.has(i)).map(i=>nr.get(i))})).filter(q=>q.idx.length); p.forEach((q,k)=>q.idx.forEach(i=>{ v[i].p=k; })); return Object.assign({},m,{v,p,weg}); }).filter(m=>m.v.length); }
 // eigen foto: gebruiken meer uitvoeringen dezelfde foto, dan hoort hij bij het artikel waarvan de code in de bestandsnaam staat, anders bij het eerste
 // v.sf = algemene foto van de serie (herkomst onbekend artikel): die hoort bij geen enkele uitvoering
