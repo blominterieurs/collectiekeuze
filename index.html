@@ -1490,6 +1490,7 @@ async function loadSup(id){
     const nodig=new Set(); M.forEach(m=>m.v.forEach(v=>{ if(v.img!=null) nodig.add(v.img); const z=v.zijden||{}; for(const s in z) if(z[s]&&z[s].img!=null) nodig.add(z[s].img); }));
     FOTOS_VOL=[...nodig].every(i=>DATA.fotos[i]!=null);
     if(FOTOS_VOL){ for(let n=0;n<(DATA.chunks||0);n++) loadedChunks[n]=Promise.resolve(true); M.forEach(m=>(m.ch||[]).forEach(c=>{ loadedChunks[c]=Promise.resolve(true); })); } }
+  serieFotos();
   forced=null; hist=[]; cur=null; PR=null; prState='wait';
   $('hSup').textContent=SUP.short||SUP.name; $('hDate').textContent='geïmporteerd op '+dstr(); $('hDate').title='Momentopname: data geïmporteerd op '+dstr();
   D=loadLocal(); TEAM={}; subscribe(); loadPrices();
@@ -1911,6 +1912,10 @@ const okBron=(x,c)=>{ if(!c||c===x.code) return true; if(typeof modelAan==='func
 function fotoVan(m,x){ return !!x&&x.img!=null&&okBron(x,x.imgc); }
 // zelfde artikelcode anders geschreven (bijvoorbeeld 140T/1 en 140/T1): de foto hoort bij dit artikel, dus exact
 const codeN=c=>String(c||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+// foto van de serie voor uitvoeringen die zelf geen foto hebben, zonder melding (gebruiker, 23 december 2026). Lake: op de beeldbank staat Northam alleen als hoekopstelling; dezelfde foto als op de productpagina van Havee
+const SERIEFOTO={havee:{Lake:{soort:'Bank',foto:'js/foto/lake-hoekopstelling.jpg'}}};
+function serieFotos(){ const L=SUP&&SERIEFOTO[SUP.id]; if(!L) return; M.forEach(m=>{ const f=L[m.fam]; if(!f) return; const k='serie-'+m.id; IMG[k]=f.foto;
+  m.v.forEach(v=>{ if((v.img!=null&&!v.tek&&v.img!==k)||(v.t||v.soort||(m.p[v.p]||{}).t)!==f.soort) return; v.img=k; v.imgc=v.code; v.imgq='exact'; v.hf=''; v.tek=false; delete v.zijden; delete v.zijde; delete v.sf; }); }); }
 function zelfdeCode(m){ m.v.forEach(y=>{ const fix=e=>{ if(!e||e.img==null||!e.imgc||e.imgc===y.code||codeN(e.imgc)!==codeN(y.code)) return;
   e.why=['Foto hoort bij dit artikel: '+e.imgc+' is dezelfde code als '+y.code+'.'].concat((e.why||[]).filter(w=>!/^Foto is van artikel|staat niet in de prijslijst/.test(w)));
   e.imgq='exact'; e.imgc=y.code; e.conf=Math.max(e.conf||0,95); };
