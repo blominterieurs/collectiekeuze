@@ -60,7 +60,27 @@
       "Mr & Mrs.Shell Fauteuil rug hoog": {"model": "shell", "b": 65, "h": 98, "zh": 46, "hoofd": 1},
       "Mr & Mrs.Shell Fauteuil rug laag": {"model": "shell", "b": 65, "h": 84, "zh": 46},
       "Coral 4 Supplement/Hocker": {"model": "coral", "b": 47, "h": 45, "zh": 45},
-      "Milaan-standaard 2 zitbank": {"model": "milaan", "b": 139, "h": 82, "zh": 44, "d": 80}
+      "Milaan-standaard 2 zitbank": {"model": "milaan", "b": 139, "h": 82, "zh": 44, "d": 80},
+      "Mr & Mrs.Dune Fauteuil rug laag Exclusief armen": {"model": "dune", "zonderArm": 1, "b": 55, "d": 87, "h": 84.5, "zh": 46},
+      "Mr & Mrs.Dune Fauteuil rug hoog Exclusief armen": {"model": "dune", "zonderArm": 1, "b": 55, "d": 87, "h": 98.5, "zh": 46},
+      "SAND-hoekopstelling Loveseat + 1 arm": {"model": "sand", "b": 120, "d": 90, "h": 79, "zh": 44, "arm": 1, "schaal": 258},
+      "Milaan-hoge rug 3 ½ zitbank": {"model": "milaan", "b": 214, "d": 80, "h": 91, "zh": 44, "schaal": 214},
+      "Milaan-hoge rug 3 zitbank": {"model": "milaan", "b": 194, "d": 80, "h": 91, "zh": 44, "schaal": 214},
+      "Milaan-hoge rug 2 ½ zitbank": {"model": "milaan", "b": 167, "d": 80, "h": 91, "zh": 44, "schaal": 214},
+      "Milaan-hoge rug 2 zitbank": {"model": "milaan", "b": 139, "d": 80, "h": 91, "zh": 44, "schaal": 214},
+      "PACIFIC 3 ½ zitbank excl. armen": {"model": "pacific", "b": 232, "d": 88, "h": 77, "zh": 43, "zonderArm": 1, "schaal": 232},
+      "PACIFIC 3 zitbank excl. armen": {"model": "pacific", "b": 212, "d": 88, "h": 77, "zh": 43, "zonderArm": 1, "schaal": 232},
+      "PACIFIC 2 ½ zitbank excl. armen": {"model": "pacific", "b": 192, "d": 88, "h": 77, "zh": 43, "zonderArm": 1, "schaal": 232},
+      "PACIFIC 2 zitbank excl. armen": {"model": "pacific", "b": 172, "d": 88, "h": 77, "zh": 43, "zonderArm": 1, "schaal": 232},
+      "PACIFIC Loveseat excl. armen": {"model": "pacific", "b": 127, "d": 88, "h": 77, "zh": 43, "zonderArm": 1, "schaal": 232},
+      "SKY 4 zitbank excl. armen": {"model": "sky", "b": 235, "d": 81, "h": 78, "zh": 44, "zonderArm": 1, "schaal": 250},
+      "SKY 3½ zitbank excl. armen": {"model": "sky", "b": 215, "d": 81, "h": 78, "zh": 44, "zonderArm": 1, "schaal": 250},
+      "SKY 3 zitbank excl. armen": {"model": "sky", "b": 195, "d": 81, "h": 78, "zh": 44, "zonderArm": 1, "schaal": 250},
+      "SKY 2½ zitbank excl. armen": {"model": "sky", "b": 175, "d": 81, "h": 78, "zh": 44, "zonderArm": 1, "schaal": 250},
+      "Bologna-hoge rug 3 ½ zitbank": {"model": "bologna", "b": 214, "d": 80, "h": 91, "zh": 44, "schaal": 214},
+      "Bologna-hoge rug 3 zitbank": {"model": "bologna", "b": 194, "d": 80, "h": 91, "zh": 44, "schaal": 214},
+      "Bologna-hoge rug 2 ½ zitbank": {"model": "bologna", "b": 167, "d": 80, "h": 91, "zh": 44, "schaal": 214},
+      "Bologna-hoge rug 2 zitbank": {"model": "bologna", "b": 139, "d": 80, "h": 91, "zh": 44, "schaal": 214}
     },
     "sofabed": {
       "Damien 10SN": {"model": "damien", "b": 75, "d": 100, "h": 90, "zh": 53, "arm": 0, "n": 1, "schaal": 216},
@@ -109,5 +129,6 @@
   },
   "uitleg_fotos": "Maatlijnen bij de echte foto: hoort bij precies deze foto (bestandsnaam), bij een andere foto verschijnen ze niet. Maten uit de Havee prijslijst 2026, circamaten zoals 84/85 als het midden; Shell uit collectie.artikelen. Milaan staat er bewust niet bij: de bank op de foto is breder dan de 2-zits van 139 cm. Shell lage rug ook niet: op die foto staat de hoge rug.",
   "uitleg_sofabed": "Mina (Damien): maten uit collectie.artikelen. Breedte zonder armleuningen = breedte met 2 armen min 2 x 16 cm (196 en 180 cm voor de 2-zits). Hoekdeel 90C: kant van de zijrug (links) is een aanname. Chaise longue LCHL: armleuning links, van voren gelijk aan de 1-zits, daarom diepte erbij.",
-  "uitleg_fauteuils": "Shell: breedte en zithoogte uit collectie.artikelen, hoogte uit AFAS (980 en 840 mm), diepte onbekend. Milaan: maten van de 2-zits, vorm van de foto (daarop staat een bredere bank)."
+  "uitleg_fauteuils": "Shell: breedte en zithoogte uit collectie.artikelen, hoogte uit AFAS (980 en 840 mm), diepte onbekend. Milaan: maten van de 2-zits, vorm van de foto (daarop staat een bredere bank).",
+  "uitleg_hele_serie": "Uitvoeringen die sinds 23 december 2026 meekomen met de hele serie: vorm van hetzelfde model, maten uit de Havee prijslijst 2026. Dune zonder armleuningen: hoogte en diepte van de uitvoering met armleuningen. Sand met een armleuning: getekend met de armleuning links."
 }
