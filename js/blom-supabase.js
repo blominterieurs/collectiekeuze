@@ -382,6 +382,14 @@
       maatk: r.maat_kort || '', mk: r.model_kenmerken || '', kc: !!r.kort_controleren, kr: r.kort_reden || '', hf: r.herkomst_foto || '', fk: r.foto_klopt_pct == null ? null : Number(r.foto_klopt_pct) }); });
     return uit;
   };
+  /* Keuzes per AFAS-artikel (frame, pootkleur, blad) uit artikel_opties: {AFAS-nummer: [[optie, [[naam, meerprijs, kleur], ...]], ...]}.
+     De rol zonder prijzen krijgt van de database geen meerprijzen. */
+  window.blomOpties = async (supId) => {
+    const V = VERSIE || 'v1', uit = {};
+    const rijen = await alles(() => sb.from('artikel_opties_app').select('afas_nr,optie,keuzes').eq('versie', V).eq('leverancier', supId).order('afas_nr').order('optie'));
+    rijen.forEach(r => { (uit[r.afas_nr] = uit[r.afas_nr] || []).push([r.optie, r.keuzes || []]); });
+    return uit;
+  };
   window.blomBrandvertragend = async (supId, supNaam) => {
     const V = VERSIE || 'v1', fr = {}, nfr = {}, oms = {};
     // de beoordelaar zonder prijzen mag de tabel prijzen niet lezen: die krijgt alleen artikelnummer en uitvoering via een functie

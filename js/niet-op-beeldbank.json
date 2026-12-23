@@ -1,5 +1,6 @@
 {
  "uitleg": "Artikelen die online staan maar niet op de beeldbank (nagekeken 22-12-2026). Geldt in test voor elke leverancier met artikelen op de beeldbank; de app toont ze dan niet. Staat een artikel er later wel op, haal de code hier weg.",
+ "heleSerie": ["havee"],
  "niet": {
   "jms": [
    "A940D"
