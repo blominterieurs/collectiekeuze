@@ -2667,9 +2667,11 @@ function andereMaat(m,x,bb){ const u=uitvDelen(m,x), gelijk=bb.map(y=>({y,d:uitv
   return gelijk.every(o=>o.d.maat!==u.maat); }
 // één artikelnummer in AFAS voor links en rechts (code 'Damien 160SL/160SR'): één regel, met 'links of rechts' erbij (js/niet-op-beeldbank.json)
 const linksRechts=v=>EENSCHERM&&v&&SUP&&((window.BLOM_LR||{})[SUP.id]||[]).includes(v.code)?'links of rechts':'';
+// andere maten komen er alleen bij voor de uitvoering die op de beeldbankfoto staat (gebruiker, 23 december 2026). Kolba: 6 met armleuningen op de foto, 2 zonder als onderliggend nummer = 8, niet 12
+function opFoto(m,x,opBB){ const k=uitvDelen(m,x).kern; return m.v.some(y=>opBB(y)&&uitvDelen(m,y).kern===k&&vanBB(y)&&fotoVan(m,y)); }
 function ovAlleenOnline(ms,id){ const niet=new Set((window.BLOM_NIET_BB||{})[id||SUP.id]||[]);   // online in AFAS, maar niet op de beeldbank (js/niet-op-beeldbank.json)
   const opBB=x=>x.online&&!niet.has(x.code);
-  return ms.map(m=>{ const nr=new Map(), v=[], weg=[], bb=EENSCHERM?m.v.filter(opBB):[]; m.v.forEach((x,i)=>{ if(opBB(x)||(bb.length&&andereMaat(m,x,bb))){ nr.set(i,v.length); v.push(Object.assign({},x)); } else weg.push({id:x.id,b:m.p[x.p].t||''}); });
+  return ms.map(m=>{ const nr=new Map(), v=[], weg=[], bb=EENSCHERM?m.v.filter(x=>opBB(x)&&opFoto(m,x,opBB)):[]; m.v.forEach((x,i)=>{ if(opBB(x)||(bb.length&&andereMaat(m,x,bb))){ nr.set(i,v.length); v.push(Object.assign({},x)); } else weg.push({id:x.id,b:m.p[x.p].t||''}); });
   const p=m.p.map(q=>Object.assign({},q,{idx:q.idx.filter(i=>nr.has(i)).map(i=>nr.get(i))})).filter(q=>q.idx.length); p.forEach((q,k)=>q.idx.forEach(i=>{ v[i].p=k; })); return Object.assign({},m,{v,p,weg}); }).filter(m=>m.v.length); }
 // eigen foto: gebruiken meer uitvoeringen dezelfde foto, dan hoort hij bij het artikel waarvan de code in de bestandsnaam staat, anders bij het eerste
 // v.sf = algemene foto van de serie (herkomst onbekend artikel): die hoort bij geen enkele uitvoering
