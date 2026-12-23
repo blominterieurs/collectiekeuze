@@ -1,0 +1,230 @@
+{
+ "uitleg": "Naamregel voor de keuzes, in de geest van docs/standaard-korte-uitvoeringsnaam.md. 1 splitsen op ' · ', 2 maat, armleuning en links/rechts weg, 3 woorden vervangen (delen), 4 elk kenmerk een soort geven (herkennen, eerste treffer telt), 5 op volgorde zetten, 6 blijft er niets over: Standaard. Een kenmerk zonder soort telt als overig en komt op de controlelijst. Woorden horen hier, niet in de code.",
+ "delen": [
+  {
+   "van": "^element 2 ?[x×] ?15 graden$",
+   "naar": "Schuin element (2 × 15°)"
+  },
+  {
+   "van": "^sofa(-| )?element$|^sofa$",
+   "naar": "Ligdeel"
+  },
+  {
+   "van": "^hoekelement rond of recht$",
+   "naar": "Hoekdeel, rond of recht"
+  },
+  {
+   "van": "^hoekelement$",
+   "naar": "Hoekdeel"
+  },
+  {
+   "van": "^hoekbank, onderdeel hoekelement, rond of recht$",
+   "naar": "Hoekdeel, rond of recht · voor hoekbank"
+  },
+  {
+   "van": "^hoekbank, onderdeel sofa$",
+   "naar": "Ligdeel · voor hoekbank"
+  },
+  {
+   "van": "^hoekbank, onderdeel (.+)$",
+   "naar": "$1 · voor hoekbank"
+  },
+  {
+   "van": "^hoekopstelling$",
+   "naar": "voor hoekbank",
+   "leverancier": "havee"
+  },
+  {
+   "van": "\\blongchair\\b",
+   "naar": "chaise longue"
+  },
+  {
+   "van": "^(\\d(?:,\\d+)?) zits$",
+   "naar": "$1-zits"
+  },
+  {
+   "van": "^draaibaar autoreturn",
+   "naar": "Draaibaar, draait vanzelf terug"
+  },
+  {
+   "van": "^swivel-onderstel",
+   "naar": "Draaibaar onderstel"
+  },
+  {
+   "van": "^hoogte-instelbaar \\(comfort-click\\)$",
+   "naar": "Hoogte met klik instelbaar"
+  },
+  {
+   "van": "^slingerverstelbaar$",
+   "naar": "Hoogte met slinger verstelbaar"
+  },
+  {
+   "van": "^elektrisch zit/sta$",
+   "naar": "Elektrisch zit-sta"
+  },
+  {
+   "van": "\\b1 la$",
+   "naar": "1 lade"
+  },
+  {
+   "van": " ; ",
+   "naar": ", "
+  },
+  {
+   "van": "zwarte / houten plint",
+   "naar": "zwarte of houten plint"
+  }
+ ],
+ "soorten": [
+  {
+   "van": "^element$",
+   "naar": "Hoekdeel",
+   "leverancier": "sofabed"
+  }
+ ],
+ "volgorde": [
+  "vorm",
+  "bekleding",
+  "rug",
+  "stand",
+  "onderstel",
+  "overig",
+  "plaats"
+ ],
+ "herkennen": [
+  {
+   "soort": "plaats",
+   "patroon": "^voor hoekbank$"
+  },
+  {
+   "soort": "rug",
+   "patroon": "^(?!.*zitting).*(rug|hoofdsteun)"
+  },
+  {
+   "soort": "stand",
+   "patroon": "relax|vaste stand|^vast$|draaib|draait|draaiv|verstel|instelb|elektrisch|opsta|beensteun|gasveer|kantel|zit-sta"
+  },
+  {
+   "soort": "onderstel",
+   "patroon": "poot|poten|voet|slede|onderstel|kolom|plint|sokkel|wiel|frame|\\bspin\\b|freischw|ophang|\\bzuil"
+  },
+  {
+   "soort": "vorm",
+   "patroon": "\\d\\s?-?\\s?zits|loveseat|rond|ova|vierkant|rechthoek|driehoek|zeshoek|asymm|hoek|ligdeel|element|longue|ottomane|\\bbank|klein|groot|middel|hoog|laag|medium|\\bxl|enkel|dubbel|deur|\\bla(de|den)?\\b|schuif|ordner|\\boh\\b|\\bkap|lamp|tafel|recht|smal|breed|module|poef|\\bbol|ring|bedbank"
+  },
+  {
+   "soort": "bekleding",
+   "patroon": "gestoffeerd|hout|leer|leren|multiplex|laminaat|fineer|riet|touw|jute|keramiek|marmer|kuip|schaal|metaal|metalen|staal|stalen|alumin|beuken|eiken|essen|zitting|zitkussen|rand"
+  },
+  {
+   "soort": "overig",
+   "patroon": "stapelbaar|akoestisch|\\bbies\\b|nagels|demontabel|handgreep|bariatrisch"
+  }
+ ],
+ "indeling": [
+  {
+   "uitleg": "Banken alleen op zitmaat (gebruiker, 22 december 2026). Geldt als de meeste versies een zitmaat hebben; de rest komt onder de naam bij rest.",
+   "soort": "^(?!voeten).*bank$",
+   "kenmerk": "^(\\d+(?:,\\d+)?-zits( \\(loveseat\\))?|loveseat)$",
+   "rest": "Overige opstellingen en delen"
+  }
+ ],
+ "materialen": [
+  {"van": "^(beech, faia|faia, beech|faggio, beech).*$", "naar": "Beuken"},
+  {"van": "^beech( wood)?$", "naar": "Beuken"},
+  {"van": "^faia acabada, stained beech.*$", "naar": "Beuken, gebeitst"},
+  {"van": "^(ash, freixo|freixo, ash|frassino, ash).*$", "naar": "Essen"},
+  {"van": "^(rovere, oakwood|oak( wood)?)$", "naar": "Eiken"},
+  {"van": "^(am\\.|american) walnut( wood)?$", "naar": "Amerikaans walnoot"},
+  {"van": "^american walnut (\\(.*\\))$", "naar": "Amerikaans walnoot $1"},
+  {"van": "^ash feet with stain finish$", "naar": "Essen poten, gebeitst"},
+  {"van": "^standard finish$", "naar": "Standaard afwerking"},
+  {"van": "^premium finish$", "naar": "Premium afwerking"},
+  {"van": "^painted$", "naar": "Gelakt"},
+  {"van": "^sin tapizado, without upholstery.*$", "naar": "Zonder bekleding"},
+  {"van": "^natural solid oak$", "naar": "Massief eiken, naturel"},
+  {"van": "^natural oak$", "naar": "Eiken, naturel"},
+  {"van": "^natural oak (\\([^)]*\\)).*$", "naar": "Eiken, naturel $1"},
+  {"van": "^smoke-stained solid oak$", "naar": "Massief eiken, rookkleurig gebeitst"},
+  {"van": "^smoke-stained oak$", "naar": "Eiken, rookkleurig gebeitst"},
+  {"van": "^smoke-stained oak (\\([^)]*\\)).*$", "naar": "Eiken, rookkleurig gebeitst $1"},
+  {"van": "^black stained solid oak$", "naar": "Massief eiken, zwart gebeitst"},
+  {"van": "^black stained oak$", "naar": "Eiken, zwart gebeitst"},
+  {"van": "^black stained oak (\\([^)]*\\)).*$", "naar": "Eiken, zwart gebeitst $1"},
+  {"van": "^stained solid oak$", "naar": "Massief eiken, gebeitst"},
+  {"van": "^stained oak$", "naar": "Eiken, gebeitst"},
+  {"van": "^stained oak (\\([^)]*\\)).*$", "naar": "Eiken, gebeitst $1"},
+  {"van": "^painted solid oak$", "naar": "Massief eiken, gelakt"},
+  {"van": "^painted oak$", "naar": "Eiken, gelakt"},
+  {"van": "^painted oak (\\([^)]*\\)).*$", "naar": "Eiken, gelakt $1"},
+  {"van": "^lacquered solid oak$", "naar": "Massief eiken, gelakt"},
+  {"van": "^lacquered oak$", "naar": "Eiken, gelakt"},
+  {"van": "^lacquered oak (\\([^)]*\\)).*$", "naar": "Eiken, gelakt $1"},
+  {"van": "^solid oak$", "naar": "Massief eiken"},
+  {"van": "^natural solid ash$", "naar": "Massief essen, naturel"},
+  {"van": "^natural ash$", "naar": "Essen, naturel"},
+  {"van": "^natural ash (\\([^)]*\\)).*$", "naar": "Essen, naturel $1"},
+  {"van": "^smoke-stained solid ash$", "naar": "Massief essen, rookkleurig gebeitst"},
+  {"van": "^smoke-stained ash$", "naar": "Essen, rookkleurig gebeitst"},
+  {"van": "^smoke-stained ash (\\([^)]*\\)).*$", "naar": "Essen, rookkleurig gebeitst $1"},
+  {"van": "^black stained solid ash$", "naar": "Massief essen, zwart gebeitst"},
+  {"van": "^black stained ash$", "naar": "Essen, zwart gebeitst"},
+  {"van": "^black stained ash (\\([^)]*\\)).*$", "naar": "Essen, zwart gebeitst $1"},
+  {"van": "^stained solid ash$", "naar": "Massief essen, gebeitst"},
+  {"van": "^stained ash$", "naar": "Essen, gebeitst"},
+  {"van": "^stained ash (\\([^)]*\\)).*$", "naar": "Essen, gebeitst $1"},
+  {"van": "^painted solid ash$", "naar": "Massief essen, gelakt"},
+  {"van": "^painted ash$", "naar": "Essen, gelakt"},
+  {"van": "^painted ash (\\([^)]*\\)).*$", "naar": "Essen, gelakt $1"},
+  {"van": "^lacquered solid ash$", "naar": "Massief essen, gelakt"},
+  {"van": "^lacquered ash$", "naar": "Essen, gelakt"},
+  {"van": "^lacquered ash (\\([^)]*\\)).*$", "naar": "Essen, gelakt $1"},
+  {"van": "^solid ash$", "naar": "Massief essen"},
+  {"van": "^natural solid beech$", "naar": "Massief beuken, naturel"},
+  {"van": "^natural beech$", "naar": "Beuken, naturel"},
+  {"van": "^natural beech (\\([^)]*\\)).*$", "naar": "Beuken, naturel $1"},
+  {"van": "^smoke-stained solid beech$", "naar": "Massief beuken, rookkleurig gebeitst"},
+  {"van": "^smoke-stained beech$", "naar": "Beuken, rookkleurig gebeitst"},
+  {"van": "^smoke-stained beech (\\([^)]*\\)).*$", "naar": "Beuken, rookkleurig gebeitst $1"},
+  {"van": "^black stained solid beech$", "naar": "Massief beuken, zwart gebeitst"},
+  {"van": "^black stained beech$", "naar": "Beuken, zwart gebeitst"},
+  {"van": "^black stained beech (\\([^)]*\\)).*$", "naar": "Beuken, zwart gebeitst $1"},
+  {"van": "^stained solid beech$", "naar": "Massief beuken, gebeitst"},
+  {"van": "^stained beech$", "naar": "Beuken, gebeitst"},
+  {"van": "^stained beech (\\([^)]*\\)).*$", "naar": "Beuken, gebeitst $1"},
+  {"van": "^painted solid beech$", "naar": "Massief beuken, gelakt"},
+  {"van": "^painted beech$", "naar": "Beuken, gelakt"},
+  {"van": "^painted beech (\\([^)]*\\)).*$", "naar": "Beuken, gelakt $1"},
+  {"van": "^lacquered solid beech$", "naar": "Massief beuken, gelakt"},
+  {"van": "^lacquered beech$", "naar": "Beuken, gelakt"},
+  {"van": "^lacquered beech (\\([^)]*\\)).*$", "naar": "Beuken, gelakt $1"},
+  {"van": "^solid beech$", "naar": "Massief beuken"},
+  {"van": "^black$", "naar": "Zwart"},
+  {"van": "^black frame$", "naar": "Zwart frame"},
+  {"van": "^white or black frame$", "naar": "Wit of zwart frame"},
+  {"van": "^white or black frame only$", "naar": "Alleen het frame, wit of zwart"},
+  {"van": "^steel frame only$", "naar": "Alleen het frame, staal"},
+  {"van": "^frame only for (.+)$", "naar": "Alleen het frame, voor $1"},
+  {"van": "^other colors$", "naar": "Andere kleuren"},
+  {"van": "^other colors frame$", "naar": "Frame in andere kleur"},
+  {"van": "^other colors aluminium$", "naar": "Aluminium in andere kleur"},
+  {"van": "^chromium plated$", "naar": "Verchroomd"},
+  {"van": "^chromium plated steel$", "naar": "Verchroomd staal"},
+  {"van": "^nude aluminum$", "naar": "Blank aluminium"},
+  {"van": "^polished aluminium$", "naar": "Gepolijst aluminium"},
+  {"van": "^painted aluminium$", "naar": "Gelakt aluminium"},
+  {"van": "^matt painted aluminium$", "naar": "Mat gelakt aluminium"},
+  {"van": "^black and white aluminium$", "naar": "Zwart en wit aluminium"},
+  {"van": "^painted steel$", "naar": "Gelakt staal"},
+  {"van": "^antique brass$", "naar": "Antiek messing"},
+  {"van": "^outdoor painting$", "naar": "Buitenlak"},
+  {"van": "^hpl$", "naar": "HPL"},
+  {"van": "^hpl (\\d+ mm)$", "naar": "HPL $1"},
+  {"van": "^painting epoxy$", "naar": "Epoxylak"},
+  {"van": "^plywood$", "naar": "Multiplex"},
+  {"van": "^hpl other colors$", "naar": "HPL, andere kleuren"},
+  {"van": "^hpl white or black$", "naar": "HPL, wit of zwart"},
+  {"van": "^polished stainless steel$", "naar": "Gepolijst rvs"},
+  {"van": "^brushed stainless steel$", "naar": "Geborsteld rvs"}
+ ]
+}

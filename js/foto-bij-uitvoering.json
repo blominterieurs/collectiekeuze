@@ -1,0 +1,85 @@
+{
+ "uitleg": "Eén foto hoort bij de uitvoering die erop staat. Per leverancier: bestandsnaam van de foto en de codes die deze foto mogen tonen; andere uitvoeringen tonen hem niet. Alleen opnemen als zeker is wat er op de foto staat. Een andere, nieuwe foto valt hier niet onder en verschijnt vanzelf.",
+ "foto": {
+  "havee": {
+   "fd8d89df95733514e0e6fe586d406096.png": [
+    "COAST 3½ zitbank incl. armen"
+   ],
+   "1bfa87718f546f0df781eb3680b991c9.png": [
+    "SKY 3½ zitbank incl. armen"
+   ],
+   "c532ad9e9b444b9ecfbd1325569de7a8.png": [
+    "SOURCE 4 zitbank"
+   ],
+   "9857c85050295628d613b471c26848a9.png": [
+    "Santo-standaard 3 zitbank"
+   ],
+   "b1d604340b6f2a787015b4e091db5542.png": [
+    "STONE 3 ½ zitbank"
+   ],
+   "d011cca51b83259e3ee5020967329a7a.png": [
+    "PACIFIC 3 zitbank incl. armen"
+   ],
+   "152d8d54cbe848b0e92bf193b6a46978.png": [
+    "SAND 3 zit + armen"
+   ],
+   "925eea9b0e27a6843ae615b13ec99a00.png": [
+    "2350 3 zitbank"
+   ],
+   "01d189403d3d0cb7b00cd966dc6a6eb2.png": [
+    "Bologna-standaard 2 zitbank"
+   ],
+   "5c5a63b1dde3174318b391234f6d91ae.png": [
+    "BAY 3½ zitbank incl. armen"
+   ]
+  },
+  "sofabed": {
+   "14b94e889334b7dce5fab5d0729d0425.png": [
+    "Glamora bedbank 140"
+   ],
+   "9b7e4c4b23d50be3e45c8d022b225dda.png": [
+    "Damien 1402"
+   ],
+   "6fb09544823307e5347ca8a48e70f703.png": [
+    "Piu bedbank 160 medium arm"
+   ],
+   "ac7496f67f2c0f30a64c05512247f819.png": [
+    "Piu bedbank 160 M + longchair"
+   ]
+  },
+  "contractin": {
+   "79b95ede5a63bd7a77a3a9e29ffd2ab4.png": [
+    "Gent Metal/A-armchair"
+   ],
+   "cbf95391ad3f7a135961337e52e06ca5.png": [
+    "Verve/S-chair"
+   ]
+  },
+  "brees": {
+   "2edb1e91d3aa4f0550a7ce9eb9979f7d.png": [
+    "THOR CLOUDY ASYMMETRISCH EETTAFEL"
+   ],
+   "2579caacf013442185dbd9a3b395753c.png": [
+    "LIBRA SALONTAFEL - OVAAL"
+   ]
+  },
+  "piaval-contract": {
+   "384ce2692f4175391dfdb9d6c67b95b1.png": [
+    "48-13/3"
+   ],
+   "3a8a7db4f9ace2bbfbb482d1d4c54c6c.png": [
+    "118/B5"
+   ]
+  },
+  "piaval-care": {
+   "4c671de21b9ca03b5bb3ff3f1a132334.png": [
+    "121-11/1"
+   ]
+  },
+  "xo-interiors": {
+   "bbc58f25c901b2e52de329e7d0eb4e30.png": [
+    "453DR"
+   ]
+  }
+ }
+}

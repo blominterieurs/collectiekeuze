@@ -1,0 +1,154 @@
+{
+ "uitleg": "Artikelen die online staan maar niet op de beeldbank (nagekeken 22-12-2026). Alleen bij obv Beeldbank: zo'n artikel telt niet als uitvoering op de beeldbank. Staat een artikel er later wel op, haal de code hier weg.",
+ "niet": {
+  "jms": [
+   "A940D"
+  ],
+  "contractin": [
+   "Bristol/A-armchair",
+   "Roma/S-chair"
+  ],
+  "theuns": [
+   "NAPOLI D5 + PL D5",
+   "NAPOLI D5 HANG",
+   "NAPOLI D4 + SOK D4-TV4",
+   "NAPOLI D4 + PL D4-TV4",
+   "NAPOLI D4 HANG",
+   "NAPOLI D3 + SOK D3-TV3",
+   "NAPOLI D3 + PL D3-TV3",
+   "NAPOLI D3 HANG",
+   "NAPOLI D2 + SOK D2",
+   "NAPOLI D2 + PL D2",
+   "NAPOLI D2 HANG",
+   "NAPOLI VIT3 + SOK VI-BERG3",
+   "NAPOLI VIT3 + PL VIT-BERG3",
+   "CHESTER D3"
+  ],
+  "neo-style": [
+   "DOMO 20",
+   "DOMO 30"
+  ],
+  "softline": [
+   "2-474",
+   "2-327"
+  ]
+ },
+ "uitlegLinksRechts": "Eén artikelnummer in AFAS en op de beeldbank geldt voor links en rechts (bijvoorbeeld 10.14.0002.17 = Damien 160SL/160SR). De app toont één regel met 'links of rechts'. Damien 80SL (10.14.0002.21): in AFAS staat alleen 'Damien', de prijslijst zegt 80SL / 80SR.",
+ "linksRechts": {
+  "sofabed": [
+   "Damien 80SL",
+   "Damien 140SL",
+   "Damien 160SL",
+   "Damien LCHL",
+   "Damien POUL",
+   "Glamora bedbank 140 1 arm L/R",
+   "Glamora bedbank 160 1 arm L/R",
+   "Glamora longchair 1 arm L/R"
+  ]
+ },
+ "uitlegBlijftLive": "Alleen in live: artikelen die al waren gekozen toen de nieuwe opzet live ging (23-12-2026) en die de beeldbankregel anders zou verbergen. Ze blijven zichtbaar, zodat geen keuze uit beeld verdwijnt.",
+ "blijftLive": {
+  "contractin": [
+   "Bristol/A-armchair"
+  ],
+  "estetica": [
+   "LOFTY WOOD",
+   "MERANO ARM",
+   "MODALTO WOOD BAR STOOL",
+   "MOLTEO WOOD",
+   "MOLTEO WOOD BAR STOOL",
+   "MOLY COUNTER STOOL",
+   "MOLY WOOD",
+   "MOLY WOOD BAR STOOL",
+   "MOLY WOOD COUNTER STOOL",
+   "NEVA"
+  ],
+  "fameg": [
+   "A-10",
+   "A-10/1",
+   "A-1413/1",
+   "A-1602",
+   "A-1603",
+   "A-1604",
+   "A-1605",
+   "A-1802/2",
+   "A-1803/1",
+   "A-2320/1",
+   "A-2320/2",
+   "A-811",
+   "A-811/1",
+   "A-811/2",
+   "AM-1802/1",
+   "B-1803/1",
+   "B-1803/2",
+   "B-1803/3",
+   "B-2320",
+   "B-2320/1",
+   "B-2320/2",
+   "B-811",
+   "B-811/2",
+   "B-9/1",
+   "B-9/4",
+   "BM-1801",
+   "BST-1413",
+   "BST-1605",
+   "BST-1803/1",
+   "BST-2320",
+   "BST-811",
+   "BST-811/2"
+  ],
+  "havee": [
+   "1959 Fauteuil rug hoog",
+   "Mr & Mrs.Cliff Fauteuil rug hoog * Kruisvoet zwart",
+   "Mr & Mrs.Cliff Fauteuil rug laag * Kruisvoet zwart",
+   "Mr & Mrs.Dune Fauteuil rug hoog Exclusief armen",
+   "Mr & Mrs.Dune Fauteuil rug laag Exclusief armen",
+   "Mr & Mrs.Shell Hocker",
+   "STONE Loveseat incl. I"
+  ],
+  "jms": [
+   "A1340",
+   "A938",
+   "A939",
+   "A940 GV VB",
+   "A940D",
+   "A966",
+   "A966C",
+   "A968M",
+   "A975",
+   "A976",
+   "A976M",
+   "A977",
+   "A983",
+   "A983D",
+   "A989M",
+   "A990C",
+   "M1054WUU CRCR",
+   "M1054WUU STST",
+   "M1056WUU STST",
+   "M1058WUU STST",
+   "M1060MUU STST",
+   "M1060MWUU CRCR",
+   "M1060MWUU STST",
+   "M1060WUU CRCR",
+   "M1060WUU STST",
+   "M1066UU CR",
+   "M1100",
+   "M1102",
+   "M1104",
+   "M1104D",
+   "M1105D",
+   "M1125UUW",
+   "M1126UUW",
+   "M1128UUW",
+   "M1140 ST",
+   "M1142 ST",
+   "M1143 ST",
+   "M1144 ST",
+   "M1254",
+   "M1256",
+   "M1322UU",
+   "SG1066UU"
+  ]
+ }
+}
