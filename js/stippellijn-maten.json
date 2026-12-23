@@ -387,6 +387,137 @@
     "zh": 44,
     "schaal": 228
    }
+  },
+  "sofabed": {
+   "Damien 10SN": {
+    "model": "damien",
+    "b": 75,
+    "d": 100,
+    "h": 90,
+    "zh": 53,
+    "arm": 0,
+    "n": 1,
+    "schaal": 216
+   },
+   "Damien 13SN": {
+    "model": "damien",
+    "b": 85,
+    "d": 100,
+    "h": 90,
+    "zh": 53,
+    "arm": 0,
+    "n": 1,
+    "schaal": 216
+   },
+   "Damien 10SNRLX": {
+    "model": "damien",
+    "b": 75,
+    "d": 100,
+    "h": 90,
+    "zh": 53,
+    "arm": 0,
+    "n": 1,
+    "schaal": 216
+   },
+   "Damien 13SNRLX": {
+    "model": "damien",
+    "b": 85,
+    "d": 100,
+    "h": 90,
+    "zh": 53,
+    "arm": 0,
+    "n": 1,
+    "schaal": 216
+   },
+   "Damien 80SN": {
+    "model": "damien",
+    "b": 100,
+    "d": 100,
+    "h": 90,
+    "zh": 53,
+    "arm": 0,
+    "n": 1,
+    "schaal": 216
+   },
+   "Damien 140SN": {
+    "model": "damien",
+    "b": 164,
+    "d": 100,
+    "h": 90,
+    "zh": 53,
+    "arm": 0,
+    "n": 2,
+    "schaal": 216
+   },
+   "Damien 160SN": {
+    "model": "damien",
+    "b": 184,
+    "d": 100,
+    "h": 90,
+    "zh": 53,
+    "arm": 0,
+    "n": 2,
+    "schaal": 216
+   },
+   "Damien 80SL": {
+    "model": "damien",
+    "b": 116,
+    "d": 100,
+    "h": 90,
+    "zh": 53,
+    "arm": 1,
+    "n": 1,
+    "schaal": 216
+   },
+   "Damien 140SL": {
+    "model": "damien",
+    "b": 180,
+    "d": 100,
+    "h": 90,
+    "zh": 53,
+    "arm": 1,
+    "n": 2,
+    "schaal": 216
+   },
+   "Damien 160SL": {
+    "model": "damien",
+    "b": 200,
+    "d": 100,
+    "h": 90,
+    "zh": 53,
+    "arm": 1,
+    "n": 2,
+    "schaal": 216
+   },
+   "Damien 802": {
+    "model": "damien",
+    "b": 132,
+    "d": 100,
+    "h": 90,
+    "zh": 53,
+    "arm": 2,
+    "n": 1,
+    "schaal": 216
+   },
+   "Damien 1602": {
+    "model": "damien",
+    "b": 216,
+    "d": 100,
+    "h": 90,
+    "zh": 53,
+    "arm": 2,
+    "n": 2,
+    "schaal": 216
+   },
+   "Damien POUL": {
+    "model": "damien",
+    "b": 80,
+    "d": 105,
+    "h": 49,
+    "zh": 49,
+    "poef": 1,
+    "schaal": 216
+   }
   }
  },
  "fotos": {
@@ -748,7 +879,28 @@
      456
     ]
    }
+  },
+  "sofabed": {
+   "Damien 1402": {
+    "soort": "voor",
+    "b": 196,
+    "d": 100,
+    "h": 90,
+    "zh": 53,
+    "foto": "9b7e4c4b23d50be3e45c8d022b225dda.png",
+    "px": [
+     1000,
+     453
+    ],
+    "rand": [
+     0,
+     0,
+     1000,
+     453
+    ]
+   }
   }
  },
- "uitleg_fotos": "Maatlijnen bij de echte foto: hoort bij precies deze foto (bestandsnaam), bij een andere foto verschijnen ze niet. Maten uit de Havee prijslijst 2026, circamaten zoals 84/85 als het midden; Shell uit collectie.artikelen. Milaan staat er bewust niet bij: de bank op de foto is breder dan de 2-zits van 139 cm. Shell lage rug ook niet: op die foto staat de hoge rug."
+ "uitleg_fotos": "Maatlijnen bij de echte foto: hoort bij precies deze foto (bestandsnaam), bij een andere foto verschijnen ze niet. Maten uit de Havee prijslijst 2026, circamaten zoals 84/85 als het midden; Shell uit collectie.artikelen. Milaan staat er bewust niet bij: de bank op de foto is breder dan de 2-zits van 139 cm. Shell lage rug ook niet: op die foto staat de hoge rug.",
+ "uitleg_sofabed": "Mina (Damien): maten uit collectie.artikelen. Breedte zonder armleuningen = breedte met 2 armen min 2 x 16 cm (196 en 180 cm voor de 2-zits). Hoekdeel 90C en chaise longue LCHL nog niet getekend: vorm en kant van de armleuning niet bekend."
 }
