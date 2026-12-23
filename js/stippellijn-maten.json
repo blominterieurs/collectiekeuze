@@ -63,6 +63,10 @@
       "Milaan-standaard 2 zitbank": {"model": "milaan", "b": 139, "h": 82, "zh": 44, "d": 80},
       "Mr & Mrs.Dune Fauteuil rug laag Exclusief armen": {"model": "dune", "zonderArm": 1, "b": 55, "d": 87, "h": 84.5, "zh": 46},
       "Mr & Mrs.Dune Fauteuil rug hoog Exclusief armen": {"model": "dune", "zonderArm": 1, "b": 55, "d": 87, "h": 98.5, "zh": 46},
+      "SAND-hoekopstelling 2 zit + 1 arm": {"model": "sand", "b": 160, "d": 90, "h": 79, "zh": 44, "arm": 1, "schaal": 258},
+      "SAND-hoekopstelling 2 ½ zit + 1 arm": {"model": "sand", "b": 190, "d": 90, "h": 79, "zh": 44, "arm": 1, "schaal": 258},
+      "SAND-hoekopstelling 3 zit + 1 arm": {"model": "sand", "b": 220, "d": 90, "h": 79, "zh": 44, "arm": 1, "schaal": 258},
+      "SAND-hoekopstelling 3 ½ zit + 1 arm": {"model": "sand", "b": 250, "d": 90, "h": 79, "zh": 44, "arm": 1, "schaal": 258},
       "SAND-hoekopstelling Loveseat + 1 arm": {"model": "sand", "b": 120, "d": 90, "h": 79, "zh": 44, "arm": 1, "schaal": 258},
       "Milaan-hoge rug 3 ½ zitbank": {"model": "milaan", "b": 214, "d": 80, "h": 91, "zh": 44, "schaal": 214},
       "Milaan-hoge rug 3 zitbank": {"model": "milaan", "b": 194, "d": 80, "h": 91, "zh": 44, "schaal": 214},
@@ -130,5 +134,5 @@
   "uitleg_fotos": "Maatlijnen bij de echte foto: hoort bij precies deze foto (bestandsnaam), bij een andere foto verschijnen ze niet. Maten uit de Havee prijslijst 2026, circamaten zoals 84/85 als het midden; Shell uit collectie.artikelen. Milaan staat er bewust niet bij: de bank op de foto is breder dan de 2-zits van 139 cm. Shell lage rug ook niet: op die foto staat de hoge rug.",
   "uitleg_sofabed": "Mina (Damien): maten uit collectie.artikelen. Breedte zonder armleuningen = breedte met 2 armen min 2 x 16 cm (196 en 180 cm voor de 2-zits). Hoekdeel 90C: kant van de zijrug (links) is een aanname. Chaise longue LCHL: armleuning links, van voren gelijk aan de 1-zits, daarom diepte erbij.",
   "uitleg_fauteuils": "Shell: breedte en zithoogte uit collectie.artikelen, hoogte uit AFAS (980 en 840 mm), diepte onbekend. Milaan: maten van de 2-zits, vorm van de foto (daarop staat een bredere bank).",
-  "uitleg_hele_serie": "Uitvoeringen die sinds 23 december 2026 meekomen met de hele serie: vorm van hetzelfde model, maten uit de Havee prijslijst 2026. Dune zonder armleuningen: hoogte en diepte van de uitvoering met armleuningen. Sand met een armleuning: getekend met de armleuning links."
+  "uitleg_hele_serie": "Uitvoeringen die sinds 23 december 2026 meekomen met de hele serie: vorm van hetzelfde model, maten uit de Havee prijslijst 2026. Dune zonder armleuningen: hoogte en diepte van de uitvoering met armleuningen. Sand met een armleuning: getekend met de armleuning links, breedte = met twee armleuningen min 8 cm (armleuning in de prijslijst; klopt met loveseat 128 en 120)."
 }
