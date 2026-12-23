@@ -2652,12 +2652,22 @@ function ovWoorden(){ return ovWoordenP||(ovWoordenP=fetch('js/woordenlijst-keuz
 if(ovAan()) ovWoorden();   // alvast ophalen, dan is de lijst er als een leverancier opent
 // kopie van de series met alleen de artikelen die online staan; m.weg = de rest (id en soort), zodat eerdere keuzes daarop bewaard blijven
 // regel (gebruiker, 23 december 2026): alleen de uitvoering die op de beeldbank staat, maar daarvan wel alle maten. Bank met armleuningen op de beeldbank: alle zitmaten met armleuningen, niet die zonder.
-// zelfde uitvoering = zelfde serie, productsoort en omschrijving zonder de maten; verschilt er geen maat, dan is het een ander artikel en komt het niet mee
+// product > maat mag, product > maat > subuitvoering (zonder armen, andere rug, ander model) niet: het beeldbankartikel is leidend.
+// zelfde uitvoering = zelfde serie, productsoort en kenmerken; alleen een echte maat mag verschillen, en die maat staat zelf nog niet op de beeldbank:
+// zitmeubel = aantal zits; barkruk = zithoogte (8 cm of meer verschil); tafel, kast en overig = afmeting. Een stoel of fauteuil die een paar cm scheelt is een ander model. Bij twijfel niet tonen.
 const BBMAAT=/^(?:\d+(?:,\d+)?-zits?(?: \(loveseat\))?|loveseat|breed|smal|(?:(?:b|h|d|l|zithoogte|hoogte|vaste hoogte) )?ø? ?\d+(?:[.,]\d+)?(?: ?[x×] ?\d+(?:[.,]\d+)?)*(?: ?cm)?)$/i;
 function uitvDelen(m,x){ const q=m.p[x.p]||{}, t=(q.t||x.type||'').toLowerCase(), L=(x.uitv||String(q.l||'').split(' · ').filter(z=>z.toLowerCase()!==t).join(' · ')).toLowerCase().split(' · ').map(z=>z.trim()).filter(Boolean); return {kern:t+'|'+L.filter(z=>!BBMAAT.test(z)).join(' · '),maat:L.filter(z=>BBMAAT.test(z)).join(' · ')}; }
+const bbTekst=x=>String(x.desc||'').toLowerCase().replace(/counterhoogte|barhoogte/g,'').replace(/ø?\s*\d+(?:[.,]\d+)?(?:\s*(?:cm|mm))?/g,'').replace(/[^a-zà-ÿ]+/g,' ').trim();
+const bbZits=s=>(s.match(/\d+(?:,\d+)?(?=-zits)|loveseat|breed|smal/)||[''])[0], bbZith=s=>{ const h=s.match(/zithoogte (\d+(?:[.,]\d+)?)/); return h?+h[1].replace(',','.'):null; };
+function andereMaat(m,x,bb){ const u=uitvDelen(m,x), gelijk=bb.map(y=>({y,d:uitvDelen(m,y)})).filter(o=>o.d.kern===u.kern); if(!u.maat||!gelijk.length) return false;
+  const z=bbZits(u.maat); if(z) return gelijk.every(o=>bbZits(o.d.maat)&&bbZits(o.d.maat)!==z);
+  const t=u.kern.split('|')[0], zelfde=gelijk.filter(o=>bbTekst(o.y)===bbTekst(x)); if(!zelfde.length) return false;
+  if(/kruk/.test(t)){ const h=bbZith(u.maat); return h!=null&&gelijk.every(o=>{ const k=bbZith(o.d.maat); return k!=null&&Math.abs(k-h)>=8; }); }
+  if(/stoel|fauteuil|bank|sofa|zetel|poef|hocker/.test(t)) return false;
+  return gelijk.every(o=>o.d.maat!==u.maat); }
 function ovAlleenOnline(ms,id){ const niet=new Set((window.BLOM_NIET_BB||{})[id||SUP.id]||[]);   // online in AFAS, maar niet op de beeldbank (js/niet-op-beeldbank.json)
   const opBB=x=>x.online&&!niet.has(x.code);
-  return ms.map(m=>{ const nr=new Map(), v=[], weg=[], mee=new Set(EENSCHERM?m.v.filter(opBB).map(x=>uitvDelen(m,x).kern):[]); m.v.forEach((x,i)=>{ const u=mee.size&&!opBB(x)?uitvDelen(m,x):null; if(opBB(x)||(u&&u.maat&&mee.has(u.kern))){ nr.set(i,v.length); v.push(Object.assign({},x)); } else weg.push({id:x.id,b:m.p[x.p].t||''}); });
+  return ms.map(m=>{ const nr=new Map(), v=[], weg=[], bb=EENSCHERM?m.v.filter(opBB):[]; m.v.forEach((x,i)=>{ if(opBB(x)||(bb.length&&andereMaat(m,x,bb))){ nr.set(i,v.length); v.push(Object.assign({},x)); } else weg.push({id:x.id,b:m.p[x.p].t||''}); });
   const p=m.p.map(q=>Object.assign({},q,{idx:q.idx.filter(i=>nr.has(i)).map(i=>nr.get(i))})).filter(q=>q.idx.length); p.forEach((q,k)=>q.idx.forEach(i=>{ v[i].p=k; })); return Object.assign({},m,{v,p,weg}); }).filter(m=>m.v.length); }
 // eigen foto: gebruiken meer uitvoeringen dezelfde foto, dan hoort hij bij het artikel waarvan de code in de bestandsnaam staat, anders bij het eerste
 // v.sf = algemene foto van de serie (herkomst onbekend artikel): die hoort bij geen enkele uitvoering
