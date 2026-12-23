@@ -1261,6 +1261,13 @@ body.swv #what{display:none}
 .ov2.k1 .ovr>span>b+small{margin-right:10px}.ov2.k1 .ovkp{display:none}.ov2.k1{padding-top:8px}.ov2.k1 .ovt2{padding:6px 12px}.ov2.k1 .ovt2 .ovnm{font-size:19px}.ov2.k1 .ovt2 p:not(.ovopf){display:none}.ov2.k1 .ovr{padding:2px 12px}.ov2.k1 .ovsub{padding-left:18px}.ov2.k1 .ovr>span>small+small{display:none}.ov2.k1 .ovr em{padding:7px 0}.ov2.k1 .ovr button:not(.ovm):not(.ovft){height:32px}.ov2.k1 .ovz{gap:5px;padding:6px 12px}.ov2.k1 .dseg button{height:30px}.ov2.k1 .ovz .eye{display:none}
 .ov2.k3 .ovf2{position:absolute;top:4px;right:6px;width:104px;height:58px!important}.ov2.k3 .ovf2 img{padding:0}.ov2.k3 .ovf2 .dzoom{display:none}.ov2.k3 .ovt2{border-top:0;min-height:66px;padding-right:118px}.ov2.k2 .ovsub .ovm{display:none}.ov2.k2 .dlb{height:26px;padding:0 6px;font-size:11.5px}
 img[src^="data:image/svg"]{object-position:center!important}
+.schets{display:block;height:104px;margin:2px 0 4px}.schets img{display:block;width:100%;height:100%;object-fit:contain}
+.schets.leeg{display:grid;place-items:center;font-size:11.5px;color:var(--n700,#6e6e6e);border:1px dashed var(--n500)}
+.ssoort:has(.schets) .s1foto{height:230px}.ssoort:has(.schets) .s1tiles{gap:6px}.ssoort:has(.schets) .s1c{padding:8px 10px}
+.s2b:has(.schets)>.s1k{flex:none}.s2b:has(.schets)>.s1k>.s2foto{flex:none;height:220px;min-height:0}
+.s2c>.schets{margin-right:-34px;padding:0 30px 0 4px}
+.s1c>.schets{margin-right:0;padding:0}
+.s2tiles:has(.schets){align-items:stretch}.s2kies .s2tiles .s2c:has(.schets){padding-left:9px}
 .fmeld.ftek{color:var(--ink);background:#fff;border-color:var(--n300)}
 .ovpr{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
 .ovpas{min-height:36px;padding:0 12px;border:1px solid var(--ink);background:#fff;font:500 12.5px/1 var(--body);color:var(--ink);cursor:pointer}
@@ -1457,7 +1464,7 @@ img[src^="data:image/svg"]{object-position:center!important}
 <script src="js/vendor/supabase-2.118.0.js"></script>
 <script src="js/config.js"></script>
 <script src="js/blom-supabase.js"></script>
-<script src="js/stippellijn.js"></script>
+<script src="js/stippellijn.js?v=2"></script>
 <script>
 (function(){
 const $=id=>document.getElementById(id);
@@ -2101,7 +2108,8 @@ function cardSoortHTML(m){
   const LEEN_FOTO=false;
   let pv=tegelFoto(m,ct,v), leen=null;
   if(LEEN_FOTO&&!fotoVan(m,pv)){ const tb=T.map(t=>({t,f:tegelFoto(m,t,mvOf(m,t.main))})).find(x=>fotoVan(m,x.f)); if(tb){ pv=tb.f; leen=(g.tl&&g.tl[tb.t.main])||tb.f.uitv||tb.f.code; } }
-  const fm=leen?{code:art.code, html:'<div class="fmeld" role="note">'+FMELD_ICO+'<span><b>Let op:</b> dit is de foto van uitvoering '+esc(leen)+'. Van deze uitvoering is nog geen foto.</span></div>'}:fotoMelding(m,art,pv);
+  if(!leen) pv=bovenFoto(m,g,ct,pv);
+  const fm=leen?{code:art.code, html:'<div class="fmeld" role="note">'+FMELD_ICO+'<span><b>Let op:</b> dit is de foto van uitvoering '+esc(leen)+'. Van deze uitvoering is nog geen foto.</span></div>'}:bovenMeld(m,g,ct,pv,art,fotoMelding(m,art,pv));
   const zs=sidesOf(pv), z=sideKey(pv), src=sideImg(pv), st=tegelStand(m,ct);
   const ht=T.find(t=>t.ids.includes(g.hoofd.id))||T[0], rh=modelPrijs(m,tegelArt(m,ht)||g.hoofd);
   const dots=s2=>'<span class="s2d">'+LABELS.map(([n,c],i)=>s2.lab[i]===1?'<i style="--lc:'+c+'" title="'+esc(n)+'"></i>':'').join('')+'</span>';
@@ -2118,8 +2126,8 @@ function cardSoortHTML(m){
       +'<div class="s2c2"><span class="eye">Labels nu</span>'+labelsNu(st.lab)+'</div></div></div>';
   const its=T.map(t=>{ const s2=tegelStand(m,t), fr=fz.tegel[t.main], x=mvOf(m,t.main);
     const mpx=inkTag(m,t);
-    return '<button type="button" class="s2c s1c'+(t===ct?' nu':'')+'" data-vi="'+m.v.indexOf(x)+'" aria-pressed="'+(t===ct)+'" title="Toon deze uitvoering op de foto">'
-      +'<b class="s2tt">'+esc(g.tl[t.main]||'')+'</b>'+(blomNaam(x)?'<span class="s2bn">'+esc(blomNaam(x))+'</span>':'')
+    return '<button type="button" class="s2c s1c'+(t===ct?' nu':'')+'" data-vi="'+m.v.indexOf(x)+'" aria-pressed="'+(t===ct)+'" title="Kies deze uitvoering">'
+      +schets(m,g,t)+'<b class="s2tt">'+esc(g.tl[t.main]||'')+'</b>'+(blomNaam(x)?'<span class="s2bn">'+esc(blomNaam(x))+'</span>':'')
       +(T.length>4?'<span class="s1cr"><span class="s2code">'+esc(tegelCodeMaat(m,t))+(t===ht?' · Hoofdartikel':'')+'</span>'+mpx+'</span>':'<span class="s2code">'+esc(tegelCodeMaat(m,t))+(t===ht?' · Hoofdartikel':'')+'</span>'+mpx)
       +(fr?'<span class="s2fr">'+esc(fr)+'</span>':'')
       +(frDeel&&frT(t)?'<span class="frb st">'+FLAM+'Brandvertragend</span>':'')
@@ -2131,7 +2139,7 @@ function cardSoortHTML(m){
     +foto
     +'<div class="smods"><div class="mlh"><span class="eye">Uitvoeringen van de '+esc(plural(curB,2))+' · '+T.length+'</span>'+(fkop?'<span class="sfz">'+esc(fkop)+'</span>':'')+'</div>'
     +'<div class="s2tiles s1tiles">'+its+'</div>'
-    +'<p class="mcap snote">Tik op een uitvoering om hem op de foto te zien. Welke je houdt, kies je na '+esc(soortPl(curB))+' houden.</p></div>'
+    +'<p class="mcap snote">'+(its.includes('<img src="data:image/svg')?'De tekeningen zijn schematisch: maten kloppen, details zijn geschat.':'Tik op een uitvoering om hem op de foto te zien.')+' Welke je houdt, kies je na '+esc(soortPl(curB))+' houden.</p></div>'
     +belowHTML(m,art,'',{zonderOmschrijving:true,prijsBox:'',soort:curB})
     +'</div>';
 }
@@ -2514,6 +2522,20 @@ function voorstel(){ return !OPL_C&&ovAan()&&modelAan(); }
 let TEKEN_P=null; function tekenLijst(){ return TEKEN_P||(TEKEN_P=fetch('js/stippellijn-maten.json',{cache:'no-cache'}).then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); }).then(x=>{ window.BLOM_TEKEN=x.maten||{}; window.BLOM_MAATF=x.fotos||{}; }).catch(e=>{ TEKEN_P=null; console.warn('[lijntekening]',e); })); }
 function tekenFotos(){ const L=(window.BLOM_TEKEN||{})[SUP.id]; if(!OPL_C||!L||!window.STIPPELLIJN) return; M.forEach(m=>m.v.forEach(v=>{ const o=L[v.code]; if(!o||(fotoVan(m,v)&&!v.tek)) return; const svg=STIPPELLIJN.teken(o); if(!svg) return; const k='teken-'+v.code;
   IMG[k]='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg.replace('</svg>','<desc>'+esc(v.code)+'</desc></svg>')); v.img=k; v.imgc=v.code; v.imgq='exact'; v.tek=true; v.hf=''; delete v.zijden; delete v.zijde; delete v.sf; })); }
+// keuzeblokjes met een schematische tekening, de echte foto bovenaan (gebruiker, 23 december 2026). De uitvoering die op de foto staat heeft geen eigen regel in 'maten': model van een ander artikel in de serie, maten van de foto
+const SCHETS={};
+function schetsLev(){ return !!(OPL_C&&SUP&&window.STIPPELLIJN&&(window.BLOM_TEKEN||{})[SUP.id]); }
+function schetsMaat(m,v){ const L=window.BLOM_TEKEN[SUP.id], F=(window.BLOM_MAATF||{})[SUP.id]||{}; if(L[v.code]) return L[v.code]; const f=F[v.code]; if(!f||!f.b||!f.h) return null;
+  const z=m.v.map(x=>L[x.code]).filter(Boolean), md=new Set(z.map(x=>x.model)); if(md.size!==1) return null; return {model:z[0].model,b:f.b,d:f.d,h:f.h,zh:f.zh,schaal:z[0].schaal,arm:z[0].model==='damien'?2:undefined,n:z[0].model==='damien'?2:undefined}; }
+function schets(m,g,t){ if(!schetsLev()) return ''; const xs=t.ids.map(id=>mvOf(m,id)).filter(Boolean), v=xs.find(x=>schetsMaat(m,x));
+  if(!v) return g.tiles.some(q=>q.ids.some(id=>{ const x=mvOf(m,id); return x&&schetsMaat(m,x); }))?'<span class="schets leeg">Nog geen tekening</span>':'';
+  const k=SUP.id+'|'+v.code; if(!SCHETS[k]){ const A=g.vs.map(x=>schetsMaat(m,x)).filter(Boolean), b=Math.max(...A.map(x=>x.b)); const s=STIPPELLIJN.teken(Object.assign({},schetsMaat(m,v),{kaal:1,schaal:Math.max(b,150),top:Math.max(...A.map(x=>x.h))})); SCHETS[k]=s?'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s):'-'; }
+  return SCHETS[k]==='-'?'':'<span class="schets"><img src="'+SCHETS[k]+'" alt="Schematische tekening" draggable="false"></span>'; }
+// de foto bovenaan: van deze uitvoering, anders de echte foto van de uitvoering die er het meest op lijkt
+function bovenFoto(m,g,ct,pv){ if(!schetsLev()||(fotoVan(m,pv)&&!pv.tek)) return pv; const w=t=>String(g.tl[t.main]||'').split(' · '), wc=w(ct); let best=null, bn=-1;
+  g.tiles.forEach(t=>{ const x=tegelFoto(m,t,mvOf(m,t.main)); if(!x||!fotoVan(m,x)||x.tek) return; const n=w(t).filter(a=>wc.includes(a)).length; if(n>bn){ bn=n; best=x; } }); return best||pv; }
+function bovenMeld(m,g,ct,pv,art,fm){ const t=g.tiles.find(x=>x.ids.includes(pv.id)); if(!schetsLev()||pv.tek||!t||t===ct) return fm;
+  return {code:art.code, html:'<div class="fmeld ftek" role="note"><span>Op de foto: <b>'+esc(g.tl[t.main]||pv.code)+'</b>. Gekozen: <b>'+esc(g.tl[ct.main]||art.code)+'</b></span></div>'}; }
 let ovWoordenP=null;
 function ovWoorden(){ return ovWoordenP||(ovWoordenP=fetch('js/woordenlijst-keuzes.json',{cache:'no-cache'}).then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); }).then(x=>{ window.BLOM_WOORDEN=x; return fetch('js/niet-op-beeldbank.json',{cache:'no-cache'}).then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); }); }).then(x=>{ window.BLOM_NIET_BB=x.niet||{}; return fetch('js/foto-bij-uitvoering.json',{cache:'no-cache'}).then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); }); }).then(x=>{ window.BLOM_FOTO_BIJ=x.foto||{}; }).catch(e=>{ ovWoordenP=null; console.warn('[woordenlijst]',e); })); }
 if(ovAan()) ovWoorden();   // alvast ophalen, dan is de lijst er als een leverancier opent
@@ -3553,7 +3575,7 @@ function s2Raster(g){ const P=g.tiles.map(t=>({t,p:String(g.tl[t.main]||'').spli
   return {rows, cols, cell, rk:s2Koppen(rows), ck:s2Koppen(cols)}; }
 const S2STAND={klant:'Klanten',intern:'Intern',niet:'Niet online',geen:'Niet in AFAS'};
 function renderS2(alleenHtml){ if(!S2) return; if(!S2.uz) S2.uz=[]; const {m,b,g}=S2, S=soortenVan(m), si=S.indexOf(b), pl=soortPl(b), plk=pl.toLowerCase(), T=g.tiles;
-  const ct=T.find(t=>t.main===S2.cur)||T[0], art=tegelArt(m,ct)||mvOf(m,ct.main), pv=tegelFoto(m,ct,art), fm=fotoMelding(m,art,pv), src=sideImg(pv), z=sideKey(pv);
+  const ct=T.find(t=>t.main===S2.cur)||T[0], art=tegelArt(m,ct)||mvOf(m,ct.main), pv=bovenFoto(m,g,ct,tegelFoto(m,ct,art)), fm=bovenMeld(m,g,ct,pv,art,fotoMelding(m,art,pv)), src=sideImg(pv), z=sideKey(pv);
   const frT=t=>!!frLabel(t.ids.map(id=>mvOf(m,id)).filter(Boolean)), frN=T.filter(frT).length, frAlle=frN>0&&frN===T.length, frDeel=frN>0&&!frAlle;
   const fz=frameRegels(m,g), ht=T.find(t=>t.ids.includes(g.hoofd.id))||T[0], rh=modelPrijs(m,tegelArt(m,ht)||g.hoofd);
   const r=PRIJS()&&prState==='ok'?modelPrijs(m,art):null, care=r&&careOn()&&r[7]!=null, leeg=prState==='wait'?'laden…':'–';
@@ -3566,6 +3588,7 @@ function renderS2(alleenHtml){ if(!S2) return; if(!S2.uz) S2.uz=[]; const {m,b,g
     return '<div class="s2c'+(t===ct?' nu':'')+(um&&!on?' uzx':'')+(inU?' uzk':'')+'" data-s2t="'+esc(t.main)+'" role="button" tabindex="0" aria-pressed="'+(t===ct)+'" title="Op de foto: '+esc(tl2)+'">'
       +(um?'<button type="button" class="s2kb uzb" data-s2k="'+esc(t.main)+'" role="checkbox" aria-checked="'+inU+'"'+(on?'':' disabled')+' aria-label="'+esc(tl2+' '+tegelCode(m,t))+' in de uitzondering"><i class="s2k">'+(inU?'U':'')+'</i></button>'
         :'<button type="button" class="s2kb" data-s2k="'+esc(t.main)+'" role="checkbox" aria-checked="'+on+'" aria-label="'+esc(tl2+' '+tegelCode(m,t))+' houden"><i class="s2k">'+(on?CK:'')+'</i></button>')
+      +schets(m,g,t)
       +(titel?'<b class="s2tt">'+esc(tl2)+'</b>'+(blomNaam(mvOf(m,t.main))?'<span class="s2bn">'+esc(blomNaam(mvOf(m,t.main)))+'</span>':'')+'<span class="s2code">'+esc(tegelCodeMaat(m,t))+(t===ht?' · Hoofdartikel':'')+'</span>'
         :'<span class="s2code">'+esc(tegelCode(m,t))+'</span>'+(tegelMaat(m,t)?'<span class="s2mt">'+esc(tegelMaat(m,t))+'</span>':'')+(t===ht?'<span class="s2hf">Hoofdartikel</span>':''))
       +inkTag(m,t)
@@ -3594,7 +3617,7 @@ function renderS2(alleenHtml){ if(!S2) return; if(!S2.uz) S2.uz=[]; const {m,b,g
       +'<div class="s2cap">'+capKop(art,g.tl[ct.main]||'',z,st)
         +'<div class="s2c2"><span class="eye">Labels nu</span>'+(labNu.length?esc(labNu.join(', ')):'geen')+'</div></div></div>'
       +'<div class="s2kies"><div class="mlh"><span class="eye">'+(S2.um?'Kies de '+esc(plk)+' voor de uitzondering':'Kies de '+esc(plk)+' die je houdt')+'</span>'+((kopKenm(g,fz)||fz.kop)?'<span class="sfz">'+esc(kopKenm(g,fz)||fz.kop)+'</span>':'')+'</div>'+keuze
-        +'<p class="mcap">Vink rechtsboven aan wat je houdt; tik op een tegel om die '+esc(soortNaam(b))+' op de foto te zien.</p></div>'
+        +'<p class="mcap">'+(keuze.includes('<img src="data:image/svg')?'Vink rechtsboven aan wat je houdt. De tekeningen zijn schematisch: maten kloppen, details zijn geschat.':'Vink rechtsboven aan wat je houdt; tik op een tegel om die '+esc(soortNaam(b))+' op de foto te zien.')+'</p></div>'
       +spec
     +'</div>'
     +'<div class="s2f'+(S2.um?' uzm':'')+'">'+(PRIJS()&&!S2.um?'<div class="pbar s2lint">'+lintHTML(m,art)+'</div>':'')
@@ -3649,8 +3672,8 @@ function s2Opslaan(niet){ if(!S2) return; const {m,b,g}=S2, prev=D[m.id], t=new 
     const gr=(S2.uz||[]).map(u=>({oc:u.oc,lab:u.lab.slice(),ids:u.tiles.filter(mn=>S2.sel[mn]).flatMap(mn=>{ const tt=g.tiles.find(x=>x.main===mn); return tt?tt.ids:[]; })})).filter(x=>x.ids.length);
     zetSoort(m,b,{s:'wel',t,v,oc:S2.oc,lab:S2.lab.slice(),g:gr}); }
   $('s2').hidden=true; S2=null; stamp(niet?'niet':'wel'); toast(m.fam+' '+soortNaam(b)+(niet?' niet gehouden':' opgeslagen')); after(m,b,prev); }
-function s2Zoom(){ if(!S2) return; const {m,g}=S2, ct=g.tiles.find(t=>t.main===S2.cur)||g.tiles[0], art=tegelArt(m,ct)||mvOf(m,ct.main), pv=tegelFoto(m,ct,art), src=sideImg(pv); if(!src) return;
-  const fm=fotoMelding(m,art,pv), z=sideKey(pv);
+function s2Zoom(){ if(!S2) return; const {m,g}=S2, ct=g.tiles.find(t=>t.main===S2.cur)||g.tiles[0], art=tegelArt(m,ct)||mvOf(m,ct.main), pv=bovenFoto(m,g,ct,tegelFoto(m,ct,art)), src=sideImg(pv); if(!src) return;
+  const fm=bovenMeld(m,g,ct,pv,art,fotoMelding(m,art,pv)), z=sideKey(pv);
   $('zi').classList.remove('groot'); $('zi').innerHTML='<img src="'+src+'" alt="'+esc(m.fam+' '+art.code)+'">';
   $('zt').innerHTML=esc(m.fam+' '+soortNaam(S2.b))+' · '+esc(g.tl[ct.main]||'')+'<small>'+esc(art.code)+(z?' · '+ZK[z]:'')+'</small>'+fm.html;
   $('zp').hidden=$('zn').hidden=true; $('zoom').hidden=false; }
