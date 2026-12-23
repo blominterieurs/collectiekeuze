@@ -32,5 +32,18 @@
    "2-474",
    "2-327"
   ]
+ },
+ "uitlegLinksRechts": "Eén artikelnummer in AFAS en op de beeldbank geldt voor links en rechts (bijvoorbeeld 10.14.0002.17 = Damien 160SL/160SR). De app toont één regel met 'links of rechts'. Damien 80SL (10.14.0002.21): in AFAS staat alleen 'Damien', de prijslijst zegt 80SL / 80SR.",
+ "linksRechts": {
+  "sofabed": [
+   "Damien 80SL",
+   "Damien 140SL",
+   "Damien 160SL",
+   "Damien LCHL",
+   "Damien POUL",
+   "Glamora bedbank 140 1 arm L/R",
+   "Glamora bedbank 160 1 arm L/R",
+   "Glamora longchair 1 arm L/R"
+  ]
  }
 }

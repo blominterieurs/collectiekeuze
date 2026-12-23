@@ -2190,7 +2190,7 @@ function cardSoortHTML(m){
   const its=T.map(t=>{ const fr=fz.tegel[t.main], x=mvOf(m,t.main);
     return '<button type="button" class="s2c s1c'+(t===ct?' nu':'')+'" data-vi="'+m.v.indexOf(x)+'" aria-pressed="'+(t===ct)+'" title="Kies deze uitvoering">'
       +schets(m,g,t)+'<b class="s2tt">'+esc(g.tl[t.main]||tegelCode(m,t))+'</b>'+(blomNaam(x)?'<span class="s2bn">'+esc(blomNaam(x))+'</span>':'')
-      +tegelMaatRegel(m,g,t)
+      +tegelMaatRegel(m,g,t)+(linksRechts(tegelArt(m,t)||mvOf(m,t.main))?'<span class="s2fr">Links of rechts</span>':'')
       +(fr?'<span class="s2fr">'+esc(fr)+'</span>':'')
       +(frDeel&&frT(t)?'<span class="frb st">'+FLAM+'Brandvertragend</span>':'')
       +'</button>'; }).join('');
@@ -2648,7 +2648,7 @@ function bovenFoto(m,g,ct,pv){ if(!schetsLev()||TEKEN_ALG[SUP.id]||(fotoVan(m,pv
 function bovenMeld(m,g,ct,pv,art,fm){ const t=g.tiles.find(x=>x.ids.includes(pv.id)); if(!schetsLev()||pv.tek||!t||t===ct) return fm;
   return {code:art.code, html:'<div class="fmeld ftek" role="note"><span>Op de foto: <b>'+esc(g.tl[t.main]||pv.code)+'</b>. Gekozen: <b>'+esc(g.tl[ct.main]||art.code)+'</b></span></div>'}; }
 let ovWoordenP=null;
-function ovWoorden(){ return ovWoordenP||(ovWoordenP=fetch('js/woordenlijst-keuzes.json',{cache:'no-cache'}).then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); }).then(x=>{ window.BLOM_WOORDEN=x; return fetch('js/niet-op-beeldbank.json',{cache:'no-cache'}).then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); }); }).then(x=>{ window.BLOM_NIET_BB=x.niet||{}; return fetch('js/links-werken-niet.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}); }).then(x=>{ window.BLOM_LINK_UIT=new Set(x.links||[]); return fetch('js/foto-bij-uitvoering.json',{cache:'no-cache'}).then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); }); }).then(x=>{ window.BLOM_FOTO_BIJ=x.foto||{}; }).catch(e=>{ ovWoordenP=null; console.warn('[woordenlijst]',e); })); }
+function ovWoorden(){ return ovWoordenP||(ovWoordenP=fetch('js/woordenlijst-keuzes.json',{cache:'no-cache'}).then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); }).then(x=>{ window.BLOM_WOORDEN=x; return fetch('js/niet-op-beeldbank.json',{cache:'no-cache'}).then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); }); }).then(x=>{ window.BLOM_NIET_BB=x.niet||{}; window.BLOM_LR=x.linksRechts||{}; return fetch('js/links-werken-niet.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}); }).then(x=>{ window.BLOM_LINK_UIT=new Set(x.links||[]); return fetch('js/foto-bij-uitvoering.json',{cache:'no-cache'}).then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); }); }).then(x=>{ window.BLOM_FOTO_BIJ=x.foto||{}; }).catch(e=>{ ovWoordenP=null; console.warn('[woordenlijst]',e); })); }
 if(ovAan()) ovWoorden();   // alvast ophalen, dan is de lijst er als een leverancier opent
 // kopie van de series met alleen de artikelen die online staan; m.weg = de rest (id en soort), zodat eerdere keuzes daarop bewaard blijven
 // regel (gebruiker, 23 december 2026): alleen de uitvoering die op de beeldbank staat, maar daarvan wel alle maten. Bank met armleuningen op de beeldbank: alle zitmaten met armleuningen, niet die zonder.
@@ -2665,6 +2665,8 @@ function andereMaat(m,x,bb){ const u=uitvDelen(m,x), gelijk=bb.map(y=>({y,d:uitv
   if(/kruk/.test(t)){ const h=bbZith(u.maat); return h!=null&&gelijk.every(o=>{ const k=bbZith(o.d.maat); return k!=null&&Math.abs(k-h)>=8; }); }
   if(/stoel|fauteuil|bank|sofa|zetel|poef|hocker/.test(t)) return false;
   return gelijk.every(o=>o.d.maat!==u.maat); }
+// één artikelnummer in AFAS voor links en rechts (code 'Damien 160SL/160SR'): één regel, met 'links of rechts' erbij (js/niet-op-beeldbank.json)
+const linksRechts=v=>EENSCHERM&&v&&SUP&&((window.BLOM_LR||{})[SUP.id]||[]).includes(v.code)?'links of rechts':'';
 function ovAlleenOnline(ms,id){ const niet=new Set((window.BLOM_NIET_BB||{})[id||SUP.id]||[]);   // online in AFAS, maar niet op de beeldbank (js/niet-op-beeldbank.json)
   const opBB=x=>x.online&&!niet.has(x.code);
   return ms.map(m=>{ const nr=new Map(), v=[], weg=[], bb=EENSCHERM?m.v.filter(opBB):[]; m.v.forEach((x,i)=>{ if(opBB(x)||(bb.length&&andereMaat(m,x,bb))){ nr.set(i,v.length); v.push(Object.assign({},x)); } else weg.push({id:x.id,b:m.p[x.p].t||''}); });
@@ -3767,7 +3769,7 @@ function renderS2(alleenHtml){ if(!S2) return; if(!S2.uz) S2.uz=[]; const een=!a
       +schets(m,g,t)
       +(titel?'<b class="s2tt">'+esc(tl2||tegelCode(m,t))+'</b>'+(blomNaam(mvOf(m,t.main))?'<span class="s2bn">'+esc(blomNaam(mvOf(m,t.main)))+'</span>':'')
         :R?'':'<span class="s2code">'+esc(tegelCode(m,t))+'</span>')
-      +tegelMaatRegel(m,g,t)
+      +tegelMaatRegel(m,g,t)+(linksRechts(tegelArt(m,t)||mvOf(m,t.main))?'<span class="s2fr">Links of rechts</span>':'')
       +(fr&&(titel||R)?'<span class="s2fr">'+esc(fr)+'</span>':'')
       +(frDeel&&frT(t)?'<span class="frb st">'+FLAM+(titel||R?'Brandvertragend':'')+'</span>':'')
       +(uz?'<span class="s2uz" title="Uitzondering: eigen zichtbaarheid en labels">afwijkend · '+(S2STAND[uz.oc]||'')+dots(uz)+'</span>':'')+'</div>'; };
@@ -3777,7 +3779,7 @@ function renderS2(alleenHtml){ if(!S2) return; if(!S2.uz) S2.uz=[]; const een=!a
   const kn=nmD.map(p=>algOk?p.filter(x=>!alg.includes(x)):p), zm=kn.map(p=>p.filter(x=>!/^(b|h|d|zithoogte) [\d.,–-]+ cm$/i.test(x))), kn2=zm.every(p=>p.length)&&new Set(zm.map(p=>p.join('·'))).size===new Set(kn.map(p=>p.join('·'))).size?zm:kn;
   const vA=t=>tegelArt(m,t)||mvOf(m,t.main);
   const rij=(t,ti)=>{ const on=!!S2.sel[t.main], um=S2.um, inU=!!(um&&um.sel[t.main]), uz=S2.uz.find(u=>u.tiles.includes(t.main)), v=vA(t), nm=nmD[ti].join(' · '), kort=cap(kn2[ti].join(' · ')), fr=fz.tegel[t.main];
-    const extra=[fr||'',frDeel&&frT(t)?'brandvertragend':'',uz?'uitzondering: '+(S2STAND[uz.oc]||'').toLowerCase():''].filter(Boolean).join(' · '), vol=[nm,extra,blomNaam(v),v.code,s2Maten(m,v),v.desc].filter(Boolean).join(' · ');
+    const extra=[linksRechts(v),fr||'',frDeel&&frT(t)?'brandvertragend':'',uz?'uitzondering: '+(S2STAND[uz.oc]||'').toLowerCase():''].filter(Boolean).join(' · '), vol=[nm,extra,blomNaam(v),v.code,s2Maten(m,v),v.desc].filter(Boolean).join(' · ');
     const pr=PRIJS()&&prState==='ok'?modelPrijs(m,v):null, vk=pr&&pr[5]?eur(pr[5]):'–', ink=pr&&pr[3]?eur(pr[3]):'–';
     return '<div class="s2r'+(t===ct?' nu':'')+(um&&!on?' uzx':'')+(inU?' uzk':'')+'" data-s2t="'+esc(t.main)+'" role="button" tabindex="0" aria-pressed="'+(t===ct)+'" title="'+esc(vol)+'">'
       +'<button type="button" class="s2x" data-s2x="'+esc(t.main)+'" aria-expanded="'+(S2.open===t.main)+'" aria-label="Prijzen en specificaties van '+esc(nm)+'" title="Prijzen, specificaties en uitvoeringen"><i>›</i></button>'
