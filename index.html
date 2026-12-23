@@ -1533,6 +1533,7 @@ async function loadSup(id){
   if(ovAan()) await ovWoorden();
   if(SUP.id!==s.id) return;   // intussen een andere leverancier gekozen
   M=DATA.models; if(ovAan()&&ovBeeldbank()){ M=ovAlleenOnline(DATA.models); const V=M.flatMap(m=>m.v), eerst=SUP.variants0==null?SUP.variants||0:SUP.variants0; SUP.variants0=eerst; if(SUP.nietOpgenomen0==null&&SUP.nietOpgenomen!=null) SUP.nietOpgenomen0=SUP.nietOpgenomen; if(SUP.nietOpgenomen0!=null) SUP.nietOpgenomen=SUP.nietOpgenomen0+DATA.models.reduce((n,m)=>n+m.v.length,0)-V.length; SUP.models=M.length; SUP.variants=V.length; SUP.inAfas=V.filter(v=>v.inA).length; }
+  if(optB()) M.forEach(m=>m.v.forEach(v=>{ if(!v.mod) v.mod=m.fam; if(!v.uitv) v.uitv='Standaard'; }));   // oplossing B: ook zonder ingevulde uitvoering het nieuwe scherm; er wordt niets bedacht, 'Standaard' wordt niet getoond
   byId={}; M.forEach((m,i)=>{m.i=i; byId[m.id]=m; zelfdeCode(m); if(HOUTCODE_SUPS[DATA.sup]) afwerkingUitCode(m); zusterFoto(m);});
   // live: geen knop 'Bekijk als productkaart online collectie' op de swipekaart; geen naamvoorstellen tonen, alleen Blom-namen die in AFAS staan (op het testadres blijven de voorstellen zichtbaar)
   pasCorrectiesToe(SUP.id);
