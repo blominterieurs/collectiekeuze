@@ -1260,8 +1260,6 @@ body.swv #what{display:none}
 .ov2 .ovsub{padding-left:26px}.ov2 .ovr button:not(.ovm):not(.ovft){width:38px;height:36px;font-size:16px}.ov2 .ovr .ovft{width:38px;height:38px}.ov2 .ovz{gap:6px;padding:8px 14px}
 .ov2.k1 .ovr>span>b+small{margin-right:10px}.ov2.k1 .ovkp{display:none}.ov2.k1{padding-top:8px}.ov2.k1 .ovt2{padding:6px 12px}.ov2.k1 .ovt2 .ovnm{font-size:19px}.ov2.k1 .ovt2 p:not(.ovopf){display:none}.ov2.k1 .ovr{padding:2px 12px}.ov2.k1 .ovsub{padding-left:18px}.ov2.k1 .ovr>span>small+small{display:none}.ov2.k1 .ovr em{padding:7px 0}.ov2.k1 .ovr button:not(.ovm):not(.ovft){height:32px}.ov2.k1 .ovz{gap:5px;padding:6px 12px}.ov2.k1 .dseg button{height:30px}.ov2.k1 .ovz .eye{display:none}
 .ov2.k3 .ovf2{position:absolute;top:4px;right:6px;width:104px;height:58px!important}.ov2.k3 .ovf2 img{padding:0}.ov2.k3 .ovf2 .dzoom{display:none}.ov2.k3 .ovt2{border-top:0;min-height:66px;padding-right:118px}.ov2.k2 .ovsub .ovm{display:none}.ov2.k2 .dlb{height:26px;padding:0 6px;font-size:11.5px}
-.ovbl{position:absolute;left:8px;bottom:8px;display:flex;align-items:center;gap:8px;background:#fff;font-size:12.5px;cursor:default}.ovbl button{width:36px;height:36px;border:1px solid var(--n300);background:#fff;color:var(--ink);font-size:17px;line-height:1;cursor:pointer}.ovbl button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}.ov2.k3 .ovbl{display:none}
-.optw{position:fixed;left:8px;bottom:8px;z-index:60;display:flex;border:1px solid var(--ink);background:#fff}.optw button{border:0;background:#fff;color:var(--ink);font:500 12px/1 var(--body);padding:9px 11px;cursor:pointer}.optw button.on{background:var(--ink);color:#fff}@media(max-width:900px){.optw{bottom:auto;top:52px;left:50%;transform:translateX(-50%)}.optw button{padding:5px 9px;font-size:11px}}
 .ovpr{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
 .ovpas{min-height:36px;padding:0 12px;border:1px solid var(--ink);background:#fff;font:500 12.5px/1 var(--body);color:var(--ink);cursor:pointer}
 /* telefoon: geen vastgeplakte fotokaart en in stap 2 schuift alles mee behalve de knoppen, anders blijft er op een telefoon maar een smalle strook over om te scrollen */
@@ -1533,7 +1531,6 @@ async function loadSup(id){
   if(ovAan()) await ovWoorden();
   if(SUP.id!==s.id) return;   // intussen een andere leverancier gekozen
   M=DATA.models; if(ovAan()&&ovBeeldbank()){ M=ovAlleenOnline(DATA.models); const V=M.flatMap(m=>m.v), eerst=SUP.variants0==null?SUP.variants||0:SUP.variants0; SUP.variants0=eerst; if(SUP.nietOpgenomen0==null&&SUP.nietOpgenomen!=null) SUP.nietOpgenomen0=SUP.nietOpgenomen; if(SUP.nietOpgenomen0!=null) SUP.nietOpgenomen=SUP.nietOpgenomen0+DATA.models.reduce((n,m)=>n+m.v.length,0)-V.length; SUP.models=M.length; SUP.variants=V.length; SUP.inAfas=V.filter(v=>v.inA).length; }
-  if(optB()) M.forEach(m=>m.v.forEach(v=>{ if(!v.mod) v.mod=m.fam; if(!v.uitv) v.uitv='Standaard'; }));   // oplossing B: ook zonder ingevulde uitvoering het nieuwe scherm; er wordt niets bedacht, 'Standaard' wordt niet getoond
   byId={}; M.forEach((m,i)=>{m.i=i; byId[m.id]=m; zelfdeCode(m); if(HOUTCODE_SUPS[DATA.sup]) afwerkingUitCode(m); zusterFoto(m);});
   // live: geen knop 'Bekijk als productkaart online collectie' op de swipekaart; geen naamvoorstellen tonen, alleen Blom-namen die in AFAS staan (op het testadres blijven de voorstellen zichtbaar)
   pasCorrectiesToe(SUP.id);
@@ -2498,11 +2495,6 @@ function bindCard(m){
 const OV_LIVE=false;
 var OV=null, OVPAS=null, OVPASB=null, OVKEY=null, OVOUD=null;   // OVPAS en OVPASB = serie en foto die vanuit Resultaten worden aangepast
 function ovAan(){ return OP_LIVE?OV_LIVE:window.BLOM_VOORSTEL!==''; }
-// oplossing A = nieuw scherm alleen waar één foto voor meer uitvoeringen dient; oplossing B = het oude scherm bestaat niet meer. Alleen in test te wisselen (gebruiker, 23 december 2026)
-const OPTIE=(()=>{ if(OP_LIVE) return 'A'; const q=(new URLSearchParams(location.search).get('optie')||'').toUpperCase(); try{ if(q==='A'||q==='B') localStorage.setItem('blom-optie',q); return localStorage.getItem('blom-optie')==='B'?'B':'A'; }catch(e){ return q==='B'?'B':'A'; } })();
-const optB=()=>OPTIE==='B'&&ovAan();
-if(ovAan()&&!OP_LIVE){ const w=document.createElement('div'); w.className='optw'; w.setAttribute('role','group'); w.setAttribute('aria-label','Oplossing kiezen, alleen in test'); w.innerHTML=['A','B'].map(o=>'<button type="button" class="'+(o===OPTIE?'on':'')+'" aria-pressed="'+(o===OPTIE)+'" data-o="'+o+'">Oplossing '+o+'</button>').join('');
-  w.querySelectorAll('button').forEach(b=>b.onclick=()=>{ if(b.dataset.o===OPTIE) return; try{ localStorage.setItem('blom-optie',b.dataset.o); }catch(e){} const u=new URL(location.href); u.searchParams.delete('optie'); location.replace(u.href); }); document.body.appendChild(w); }
 function voorstel(){ return ovAan()&&modelAan(); }
 let ovWoordenP=null;
 function ovWoorden(){ return ovWoordenP||(ovWoordenP=fetch('js/woordenlijst-keuzes.json',{cache:'no-cache'}).then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); }).then(x=>{ window.BLOM_WOORDEN=x; return fetch('js/niet-op-beeldbank.json',{cache:'no-cache'}).then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); }); }).then(x=>{ window.BLOM_NIET_BB=x.niet||{}; return fetch('js/foto-bij-uitvoering.json',{cache:'no-cache'}).then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); }); }).then(x=>{ window.BLOM_FOTO_BIJ=x.foto||{}; }).catch(e=>{ ovWoordenP=null; console.warn('[woordenlijst]',e); })); }
@@ -2526,9 +2518,8 @@ function ovDeel(m,v){ if(!fotoVan(m,v)) return [v]; const s=x=>fotoKey(x.img)||'
 const OVWEG=/(\d\s*cm|\d+\s*[x×]\s*\d+|^(b|h|d|Ø|hoogte|breedte|diepte|zithoogte|maat|afm)(?![a-z]).*\d|armleuning|(^|\s)arm(en)?(\s|$)|^\(?(links|rechts|left|right|linksdraaiend|rechtsdraaiend)\)?$|^(extra )?(breed|smal|normaal)$|^standaard$|^\d+([.,]\d+)?$)/i;
 // naam van een keuze volgens de vaste naamregel (volgorde en soorten staan in de woordenlijst); null = kenmerk niet herkend
 function ovKenmerk(x){ const H=(window.BLOM_WOORDEN||{}).herkennen||[]; const h=H.find(y=>(y.re||(y.re=new RegExp(y.patroon,'i'))).test(x)); return h?h.soort:null; }
-const OVWEGB=new RegExp(OVWEG.source.replace('armleuning|(^|\\s)arm(en)?(\\s|$)|',''),'i');   // oplossing B: met of zonder armleuningen blijft een eigen keuze
-const OVK={}; function ovKeuze(v){ const WEG=optB()?OVWEGB:OVWEG; const sl=(SUP?SUP.id:'')+'|'+(v.uitv||''); if(OVK[sl]!=null) return OVK[sl]; const orde=(window.BLOM_WOORDEN||{}).volgorde||[], plek=x=>{ const n=orde.indexOf(ovKenmerk(x)||'overig'); return n<0?99:n; };
-  const L=String(v.uitv||'').split(' · ').map(x=>x.trim()).filter(x=>x&&(/graden/i.test(x)||!WEG.test(x))).flatMap(x=>ovWoord(x.replace(/\s+(links|rechts)$/i,''),'delen').split(' · '));
+const OVK={}; function ovKeuze(v){ const sl=(SUP?SUP.id:'')+'|'+(v.uitv||''); if(OVK[sl]!=null) return OVK[sl]; const orde=(window.BLOM_WOORDEN||{}).volgorde||[], plek=x=>{ const n=orde.indexOf(ovKenmerk(x)||'overig'); return n<0?99:n; };
+  const L=String(v.uitv||'').split(' · ').map(x=>x.trim()).filter(x=>x&&(/graden/i.test(x)||!OVWEG.test(x))).flatMap(x=>ovWoord(x.replace(/\s+(links|rechts)$/i,''),'delen').split(' · '));
   return OVK[sl]=[...new Set(L)].map((x,i)=>[x,plek(x),i]).sort((a,b)=>a[1]-b[1]||a[2]-b[2]).map(([x],i)=>i?x[0].toLowerCase()+x.slice(1):x).join(' · '); }
 // hele omschrijving van een versie, met dezelfde woorden
 const ovUitv=v=>cap(String(v.uitv||'').split(' · ').map(x=>ovWoord(x.trim(),'delen')).join(' · '));
@@ -2536,13 +2527,7 @@ const ovUitv=v=>cap(String(v.uitv||'').split(' · ').map(x=>ovWoord(x.trim(),'de
 function ovGroepen(basis,vs){ const I=((window.BLOM_WOORDEN||{}).indeling||[]).find(x=>new RegExp(x.soort,'i').test(basis)), gewoon=vs.map(ovKeuze); if(!I) return gewoon;
   const re=new RegExp(I.kenmerk,'i'), zit=gewoon.map(n=>n.split(' · ').find(x=>re.test(x))||''); if(zit.filter(Boolean).length*2<=vs.length) return gewoon; return zit.map(z=>z||I.rest); }
 const ovMaatNr=n=>{ const m=/^(\d+(?:,\d+)?)-zits( \(loveseat\))?$/i.exec(n); return m?+m[1].replace(',','.'):/^loveseat$/i.test(n)?0:null; };
-// oplossing B: hebben versies met dezelfde keuzenaam elk een eigen foto, dan zijn het aparte keuzes (behalve banken: die gaan op zitmaat)
-const ovFk=v=>fotoVan(null,v)&&!v.sf?fotoKey(v.img)||'i'+v.img:null;
-function ovFotoNamen(basis,vs,N){ if(/bank$/i.test(basis)) return N; const f={}; vs.forEach((v,i)=>{ const k=ovFk(v), n=N[i].toLowerCase(); if(k) (f[n]=f[n]||new Set()).add(k); });
-  const R=N.map((n,i)=>{ const s=f[n.toLowerCase()]; return s&&s.size>1?(vs[i].uitv?ovUitv(vs[i]):vs[i].code):n; }), h={};
-  R.forEach((n,i)=>{ const k=ovFk(vs[i]); if(k) (h[n.toLowerCase()]=h[n.toLowerCase()]||new Set()).add(k); });   // nog steeds dezelfde naam bij verschillende foto's: Blom-naam of code erbij
-  return R.map((n,i)=>{ const s=h[n.toLowerCase()]; if(!s||s.size<2) return n; const b=blomNaam(vs[i]), uniek=b&&vs.every(v=>v===vs[i]||blomNaam(v)!==b); return [n==='Standaard'?'':n,uniek?b:vs[i].code].filter(Boolean).join(' · '); }); }
-function ovKeuzes(g){ const o=[], k={}, N=optB()?ovFotoNamen(g.basis,g.vs,ovGroepen(g.basis,g.vs)):ovGroepen(g.basis,g.vs); g.vs.forEach((v,i)=>{ const n=N[i], s=n.toLowerCase(); if(!k[s]){ k[s]={key:g.basis+'|'+s,naam:n?n[0].toUpperCase()+n.slice(1):'',vs:[]}; o.push(k[s]); } k[s].vs.push(v); }); o.forEach(x=>{ if(!x.naam) x.naam=x.vs.length===1&&x.vs[0].uitv&&!/^[bhd] \d/i.test(x.vs[0].uitv)?ovUitv(x.vs[0]):'Standaard'; });
+function ovKeuzes(g){ const o=[], k={}, N=ovGroepen(g.basis,g.vs); g.vs.forEach((v,i)=>{ const n=N[i], s=n.toLowerCase(); if(!k[s]){ k[s]={key:g.basis+'|'+s,naam:n?n[0].toUpperCase()+n.slice(1):'',vs:[]}; o.push(k[s]); } k[s].vs.push(v); }); o.forEach(x=>{ if(!x.naam) x.naam=x.vs.length===1&&x.vs[0].uitv&&!/^[bhd] \d/i.test(x.vs[0].uitv)?ovUitv(x.vs[0]):'Standaard'; });
   if(o.some(x=>ovMaatNr(x.naam)!=null)&&o.filter(x=>ovMaatNr(x.naam)==null).length<=1) o.sort((a,b)=>(ovMaatNr(a.naam)??99)-(ovMaatNr(b.naam)??99)); return o; }
 function ovFam(b){ const s=b.toLowerCase(); return /lamp/.test(s)?'lamp':/stoel|kruk|fauteuil|bank|poef|sofa|chaise|lounge/.test(s)?'zit':/kast|dressoir|wand/.test(s)?'kast':/tafel|bureau/.test(s)?'tafel':''; }
 function ovBlokken(m){ const G=alleModellen(m).map(g=>({basis:g.basis,vs:g.vs,ks:ovKeuzes(g)})), eigen=G.filter(g=>g.vs.some(v=>ovFoto(m,v)));
@@ -2555,7 +2540,7 @@ function ovBlokken(m){ const G=alleModellen(m).map(g=>({basis:g.basis,vs:g.vs,ks
 // de planning bepaalt (kolom Q, veld collectioneren in suppliers.json): alleen bij 'obv Beeldbank' kan het nieuwe scherm komen.
 // Daar is vaak één foto voor meer uitvoeringen; hebben alle keuzes een eigen foto, dan blijft het gewone scherm.
 const ovBeeldbank=()=>!!SUP&&SUP.collectioneren==='beeldbank';
-function ovNieuw(m,b){ if(optB()) return true; if(!ovBeeldbank()) return false; if(b.sf) return true; if(!b.G.some(g=>g.vs.some(v=>ovFoto(m,v)))) return false;
+function ovNieuw(m,b){ if(!ovBeeldbank()) return false; if(b.sf) return true; if(!b.G.some(g=>g.vs.some(v=>ovFoto(m,v)))) return false;
   if(b.G.reduce((n,g)=>n+g.vs.length,0)===1) return true;   // één artikel: niets te kiezen, dus het rustige scherm (gebruiker, 22 december 2026)
   const K=b.G.flatMap(g=>g.ks); return K.length>1&&K.some(k=>!k.vs.some(v=>ovFoto(m,v))); }
 function ovKies(m){ const B=ovBlokken(m), heeft=k=>k==null?null:B.find(b=>b.key===k||b.G.some(g=>g.basis===k));
@@ -2568,14 +2553,13 @@ function ovStart(m,oud){ const B=ovBlokken(m), wil=oud?oud.key:OVKEY, blok=B.fin
   if(oud&&oud.key!==key) oud=null;
   const kop=blok.sf?(groot.vs.find(v=>v.online)||groot.vs[0]):V.find(v=>v.online&&ovFoto(m,v))||V.find(v=>ovFoto(m,v))||V[0];
   // deelt de foto zich over meer keuzes (één beeldbankfoto voor 2-zits, 3-zits …), dan is niet bekend welke erop staat: niets claimen, alles kiesbaar
-  const deel=ovDeel(m,kop), sf=blok.sf||(optB()&&!V.some(v=>fotoVan(m,v)))||G.flatMap(g=>g.ks).filter(k=>k.vs.some(v=>deel.includes(v))).length>1;
-  const fotos=optB()?V.filter((v,i,a)=>{ const k=ovFk(v); return k&&ovFoto(m,v)&&a.findIndex(x=>ovFk(x)===k&&ovFoto(m,x))===i; }):[], vrij=fotos.length>1;   // vrij: elke uitvoering met eigen foto is los te kiezen
-  if(oud){ oud.B=B; oud.G=G; oud.fotos=fotos; oud.vrij=vrij; if(!oud.vuil){ oud.kop=kop; oud.sf=sf; oud.deel=deel; } OV=oud; return; }
+  const deel=ovDeel(m,kop), sf=blok.sf||G.flatMap(g=>g.ks).filter(k=>k.vs.some(v=>deel.includes(v))).length>1;
+  if(oud){ oud.B=B; oud.G=G; if(!oud.vuil){ oud.kop=kop; oud.sf=sf; oud.deel=deel; } OV=oud; return; }
   const r=soortRec(D[m.id],soortVan(m,kop)), eer=G.some(g=>{ const x=soortRec(D[m.id],g.basis); return x&&x.s==='wel'; }), aan={}; let oc=null, lab=[0,0,0,0,0];
-  G.forEach(g=>g.ks.forEach(k=>{ aan[k.key]=eer?k.vs.some(v=>vStatus(soortRec(D[m.id],g.basis),v)==='wel')||(!sf&&!vrij&&k.vs.includes(kop)):true; }));
+  G.forEach(g=>g.ks.forEach(k=>{ aan[k.key]=eer?k.vs.some(v=>vStatus(soortRec(D[m.id],g.basis),v)==='wel')||(!sf&&k.vs.includes(kop)):true; }));
   if(r&&r.s==='wel'){ const v=m.v.find(x=>vStatus(r,x)==='wel'&&soortVan(m,x)===soortVan(m,kop)), e=v?effOf(r,v.id):{}; oc=e.oc||null; if(e.lab) lab=e.lab.map(y=>y?1:0); }
   else { const c={}; m.v.filter(v=>v.inA&&soortVan(m,v)===soortVan(m,kop)).forEach(v=>{ const k=sigOf(afasOc(v),labOf(v)); c[k]=(c[k]||0)+1; }); const top=Object.keys(c).sort((a,b)=>c[b]-c[a])[0]; if(top){ const [o,l]=top.split('|'); oc=o; lab=[...l].map(Number); } }
-  OV={m,B,key,G,kop,sf,deel,fotos,vrij,aan,oc,lab,op:{},twee:false,vuil:false};
+  OV={m,B,key,G,kop,sf,deel,aan,oc,lab,op:{},twee:false,vuil:false};
   const nk=G.flatMap(g=>g.ks).length; if(nk>1&&nk<=6) OV.op['*']=true;   // prijzen per keuze op scherm 1 standaard open als het past (gebruiker, 23 december 2026)
   if(OVPAS===m.id){ OVPAS=OVPASB=null; OV.vanRes=true; if(G.flatMap(g=>g.ks).length>1&&r&&r.s==='wel') OV.twee=OV.vuil=true; } }
 // verkoopprijs van een productsoort: laagste tot hoogste vanaf-prijs
@@ -2607,25 +2591,24 @@ function ovUitleg(vs){ const M2=[...new Set(vs.map(v=>v.dim&&v.dim[0]!=null?Stri
 const ovZicht=()=>'<div class="ovz"><span class="eye">'+(OV.G.reduce((n,g)=>n+g.vs.length,0)===1?'Zichtbaarheid en labels':'Alle uitvoeringen van '+esc(ovNaam()))+'</span>'
   +'<div class="dseg" role="group" aria-label="Zichtbaarheid">'+[['niet','Niet online'],['intern','Intern'],['klant','Klanten']].map(([o,l])=>'<button type="button" class="'+(OV.oc===o?'on':'')+'" data-ovoc="'+o+'" data-ovk="'+o+'" aria-pressed="'+(OV.oc===o)+'">'+l+'</button>').join('')+'</div>'
   +'<div class="dlbs" role="group" aria-label="Labels">'+LABELS.map(([n,c],j)=>{ const on=OV.lab[j]===1; return '<button type="button" class="dlb'+(on?' on':'')+'" style="--lc:'+c+'" data-ovlab="'+j+'" data-ovk="l'+j+'" aria-pressed="'+on+'">'+(on?'<span class="ck">'+CK+'</span>':'<span class="dot"></span>')+n+'</button>'; }).join('')+'</div></div>';
-const ovBlader=()=>OV.vrij?'<div class="ovbl"><button type="button" data-ovf="-1" data-ovk="fv" aria-label="Vorige uitvoering">‹</button><span>'+(OV.fotos.findIndex(v=>ovFk(v)===ovFk(OV.kop))+1)+' van '+OV.fotos.length+'</span><button type="button" data-ovf="1" data-ovk="fn" aria-label="Volgende uitvoering">›</button></div>':'';
 // onder de naam: welke uitvoering op de foto staat; is dat niet zeker, dan staat dat er ook
 function ovOpFoto(){ const {m,kop,deel,sf}=OV; if(!fotoVan(m,kop)) return ''; const V=OV.G.flatMap(g=>g.vs), k=ovAlleK().filter(k=>k.vs.some(v=>deel.includes(v)));
   const een=!sf&&deel.length===1, nm=een?(kop.uitv&&kop.uitv!=='Standaard'?ovUitv(kop):''):!sf&&k.length===1&&ovAlleK().length>1?k[0].naam:'';
   if(nm&&nm!=='Standaard') return '<p class="ovopf">Op de foto: <b>'+esc(nm[0].toLowerCase()+nm.slice(1))+'</b></p>';
   return een?(V.length>1&&OV.G.length>1?'<p class="ovopf">Op de foto: <b>'+esc(ovSoort(soortVan(m,kop)).toLowerCase())+'</b></p>':''):V.length>1?'<p class="ovopf">Op de foto: uitvoering nog niet bekend</p>':''; }
 function ovScherm1(){ const {m,kop,G}=OV, src=fotoVan(m,kop)?sideImg(kop):null, een=ovAlleK().length===1, V=G.flatMap(g=>g.vs), n=V.length;
-  return '<div class="ovk"><div class="ovfoto" id="ovfoto">'+(!fotoVan(m,kop)?NOFOTO_K(kop):src?'<img src="'+src+'" alt="'+esc(m.fam)+'" draggable="false">':'<span class="wait">foto laden…</span>')+ovBlader()+(src?'<button type="button" class="dzoom" aria-label="Foto vergroten" title="Foto vergroten">'+ZOOMICO+'</button>':'')+'</div>'
+  return '<div class="ovk"><div class="ovfoto" id="ovfoto">'+(!fotoVan(m,kop)?NOFOTO_K(kop):src?'<img src="'+src+'" alt="'+esc(m.fam)+'" draggable="false">':'<span class="wait">foto laden…</span>')+(src?'<button type="button" class="dzoom" aria-label="Foto vergroten" title="Foto vergroten">'+ZOOMICO+'</button>':'')+'</div>'
     +'<div class="ovt"><div class="ovnm">'+esc(ovNaam())+'</div><p>'+esc((SUP.short||SUP.name)+' · '+m.fam)+(een&&n>1?' · alle '+n+' versies':'')+'</p>'+ovOpFoto()+'</div>'+(een?ovPrijsblok(V,n>1?'Prijs van alle '+n+' versies':'Prijs'):OV.sf?ovPrijsblok(V,'Prijs van alle uitvoeringen',true):OV.deel.length>1?ovPrijsblok(OV.deel,'Prijs '+((ovAlleK().find(k=>k.vs.includes(kop))||{}).naam||ovSoort(soortVan(m,kop))).toLowerCase()+', '+OV.deel.length+' versies',true):ovPrijsblok([kop],'Prijs van de uitvoering op de foto',true))+(een?ovZicht():'')+'</div>'; }
 function ovScherm2(){ const {m,kop,G,sf}=OV, src=sideImg(kop), kanV=vs=>vs.length>1&&PRIJS()&&prState==='ok';
   const vink=(st,wat,sl,nm)=>[[1,'✓','opnemen'],[0,'✕','niet opnemen']].map(([w,x,l])=>'<button type="button" class="'+(st===w?'on':'')+'" '+wat+' data-w="'+w+'" data-ovk="'+sl+w+'" aria-pressed="'+(st===w)+'" aria-label="'+esc(nm)+' '+l+'">'+x+'</button>').join('');
   const tekst=(nm,vs)=>'<b>'+esc(nm)+'</b><small>'+esc([ovUitleg(vs),ovPrijs(vs)].filter(Boolean).join(' · '))+'</small>'+(ovInk(vs)?'<small>'+ovInk(vs)+'</small>':'');
   const prijs=(vs,sl)=>kanV(vs)?ovKnop('data-ovm="'+sl+'"','m'+sl,OV.op[sl],'Prijs per versie','Verberg versies'):vs.length===1&&(ovPr(vs)||{}).vk?ovKnop('data-ovb="'+esc(vs[0].id)+'"','b'+sl,OV.ber===vs[0].id,'Zie prijsberekening','Sluit prijsberekening'):'';
-  const klein=vs=>{ const v=!sf&&!OV.vrij&&vs.includes(kop)?null:vs.find(x=>ovFoto(m,x)), u=v&&sideImg(v); return u?'<button type="button" class="ovft" data-ovft="'+m.v.indexOf(v)+'" aria-label="Foto vergroten"><img src="'+u+'" alt=""></button>':''; };
+  const klein=vs=>{ const v=!sf&&vs.includes(kop)?null:vs.find(x=>ovFoto(m,x)), u=v&&sideImg(v); return u?'<button type="button" class="ovft" data-ovft="'+m.v.indexOf(v)+'" aria-label="Foto vergroten"><img src="'+u+'" alt=""></button>':''; };
   const onder=(vs,sl)=>kanV(vs)?(OV.op[sl]?ovVersies(vs):''):vs.length===1&&OV.ber===vs[0].id?'<div class="ovv">'+ovBerek(vs[0])+'</div>':'';
-  return '<div class="ovk">'+(src?'<div class="ovfoto ovf2" id="ovfoto"><img src="'+src+'" alt="'+esc(m.fam)+'" draggable="false">'+ovBlader()+'<button type="button" class="dzoom" aria-label="Foto vergroten" title="Foto vergroten">'+ZOOMICO+'</button></div>':'')+'<div class="ovt ovt2"><div class="ovnm">'+esc(ovNaam())+' = goed</div>'+ovOpFoto()+'<p>Welke uitvoeringen wil je ook?</p></div>'
-    +G.map((g,i)=>{ const nm=ovSoort(g.basis), foto=!sf&&!OV.vrij&&g.vs.includes(kop), meer=g.ks.length>1, aan=g.ks.filter(k=>OV.aan[k.key]).length, st=aan===g.ks.length?1:aan?null:0, dicht='k'+i, open=meer&&(OV.op[dicht]!==undefined?OV.op[dicht]:G.length===1), vast=foto&&!meer;
+  return '<div class="ovk">'+(src?'<div class="ovfoto ovf2" id="ovfoto"><img src="'+src+'" alt="'+esc(m.fam)+'" draggable="false"><button type="button" class="dzoom" aria-label="Foto vergroten" title="Foto vergroten">'+ZOOMICO+'</button></div>':'')+'<div class="ovt ovt2"><div class="ovnm">'+esc(ovNaam())+' = goed</div>'+ovOpFoto()+'<p>Welke uitvoeringen wil je ook?</p></div>'
+    +G.map((g,i)=>{ const nm=ovSoort(g.basis), foto=!sf&&g.vs.includes(kop), meer=g.ks.length>1, aan=g.ks.filter(k=>OV.aan[k.key]).length, st=aan===g.ks.length?1:aan?null:0, dicht='k'+i, open=meer&&(OV.op[dicht]!==undefined?OV.op[dicht]:G.length===1), vast=foto&&!meer;
       return '<div class="ovr'+(open?' ovo':'')+'"><span>'+tekst(nm,g.vs)+(meer?ovKnop('data-ovd="'+i+'"','d'+i,open,(aan===g.ks.length?'':aan+' van ')+g.ks.length+' keuzes'+(g.ks.map(k=>k.naam).join(', ').length<=36?': '+esc(g.ks.map(k=>k.naam.toLowerCase()).join(', ')):''),'Verberg keuzes'):prijs(g.vs,'s'+i))+'</span>'+(vast?'<em>op de foto</em>':vink(st,'data-ovs="'+i+'"','s'+i,nm))+'</div>'
-        +(meer?(open?g.ks.map((k,n)=>{ const sl=i+'-'+n; return '<div class="ovr ovsub">'+klein(k.vs)+'<span>'+tekst(k.naam,k.vs)+prijs(k.vs,sl)+'</span>'+(!sf&&!OV.vrij&&k.vs.includes(kop)?'<em>op de foto</em>':vink(OV.aan[k.key]?1:0,'data-ovs="'+i+'" data-n="'+n+'"','s'+sl+'-',nm+' '+k.naam))+'</div>'+onder(k.vs,sl); }).join(''):''):onder(g.vs,'s'+i)); }).join('')
+        +(meer?(open?g.ks.map((k,n)=>{ const sl=i+'-'+n; return '<div class="ovr ovsub">'+klein(k.vs)+'<span>'+tekst(k.naam,k.vs)+prijs(k.vs,sl)+'</span>'+(!sf&&k.vs.includes(kop)?'<em>op de foto</em>':vink(OV.aan[k.key]?1:0,'data-ovs="'+i+'" data-n="'+n+'"','s'+sl+'-',nm+' '+k.naam))+'</div>'+onder(k.vs,sl); }).join(''):''):onder(g.vs,'s'+i)); }).join('')
     +ovZicht()+'</div>'; }
 // scherm 2 zonder scrollen (gebruiker, 23 december 2026): eerst de foto kleiner, dan compacter, dan de foto naast de naam
 function ovPas(){ const o=$('sSwipe').querySelector('.ov2'), k=o&&o.querySelector('.ovk'), f=o&&o.querySelector('.ovf2'), mn=$('main'); if(!k) return; const eind=k.querySelector('.ovv')?1:3;   // staat er een prijsberekening open, dan blijven de knoppen zichtbaar (dan mag het langer worden)
@@ -2633,16 +2616,13 @@ function ovPas(){ const o=$('sSwipe').querySelector('.ov2'), k=o&&o.querySelecto
     const vrij=mn.clientHeight-(k.getBoundingClientRect().bottom-mn.getBoundingClientRect().top+mn.scrollTop)-10, min=!f?0:[170,120,90][i];
     if(vrij>=min||i===eind){ if(f) f.style.height=i===3?'':Math.max(90,Math.min(vrij,460))+'px'; return; } } }
 window.addEventListener('resize',()=>{ if(OV&&OV.twee) ovPas(); });
-// oplossing B: volgende of vorige uitvoering met een eigen foto
-function ovToon(m,d,van){ const F=OV.fotos, n=F.findIndex(v=>ovFk(v)===ovFk(van)); OV.kop=F[(n+d+F.length)%F.length]; OV.deel=ovDeel(m,OV.kop); OV.sf=ovAlleK().filter(k=>k.vs.some(v=>OV.deel.includes(v))).length>1; OV.vuil=true; renderOv(m,true); }
 function renderOv(m,soft){ const oud=OV&&OV.m===m?OV:null; if(!oud) soft=false; cur=m; curB=null; ovStart(m,oud); curVi=m.v.indexOf(OV.kop);
   const sec=$('sSwipe'), keep=$('main').scrollTop, foc=document.activeElement&&document.activeElement.dataset?document.activeElement.dataset.ovk:null, c0=counts(D,M), done=c0.w+c0.n, nB=OV.B.length, K=ovAlleK(), n=K.filter(k=>OV.aan[k.key]).length;
   sec.innerHTML=(OV.twee?'':vergelijkHTML())+'<div class="ov'+(OV.twee?' ov2':'')+'"><div class="ovkp">serie '+Math.min(done+1,M.length)+' van '+M.length+(nB>1?' · soort '+(OV.B.findIndex(b=>b.key===OV.key)+1)+' van '+nB:'')+'</div>'+(OV.twee?ovScherm2():ovScherm1())+'</div>';
   $('actions').classList.add('soort','ovk'); $('noTxt').textContent=OV.twee?(OV.vanRes?'Annuleren':'Terug'):'Nee'; $('yesTxt').textContent=OV.twee?n===K.length?'Opslaan':'Opslaan · '+n+' van '+K.length:'Ja';
   $('noIco').innerHTML=OV.twee?'':NO(20); $('yesIco').innerHTML=OK(20); $('bNo').disabled=$('bYes').disabled=false; $('bUndo').disabled=!hist.length||OV.twee; updPbar(null); updMini(); $('main').scrollTop=soft?keep:0;
   const Q=(s,f)=>sec.querySelectorAll(s).forEach(x=>x.onclick=()=>{ f(x); OV.vuil=true; renderOv(m,true); });
-  Q('[data-ovm]',x=>{ OV.op[x.dataset.ovm]=!OV.op[x.dataset.ovm]; }); Q('[data-ovb]',x=>{ OV.ber=OV.ber===x.dataset.ovb?null:x.dataset.ovb; }); Q('[data-ovs]',x=>{ const g=OV.G[+x.dataset.ovs], w=x.dataset.w==='1'; (x.dataset.n!=null?[g.ks[+x.dataset.n]]:g.ks).forEach(k=>{ OV.aan[k.key]=w||(!OV.sf&&!OV.vrij&&k.vs.includes(OV.kop)); }); }); Q('[data-ovd]',x=>{ OV.op['k'+x.dataset.ovd]=x.getAttribute('aria-expanded')!=='true'; }); Q('[data-ovoc]',x=>{ OV.oc=x.dataset.ovoc; }); Q('[data-ovlab]',x=>{ const j=+x.dataset.ovlab; OV.lab[j]=OV.lab[j]?0:1; });
-  sec.querySelectorAll('[data-ovf]').forEach(x=>x.onclick=e=>{ e.stopPropagation(); ovToon(m,+x.dataset.ovf,OV.kop); });
+  Q('[data-ovm]',x=>{ OV.op[x.dataset.ovm]=!OV.op[x.dataset.ovm]; }); Q('[data-ovb]',x=>{ OV.ber=OV.ber===x.dataset.ovb?null:x.dataset.ovb; }); Q('[data-ovs]',x=>{ const g=OV.G[+x.dataset.ovs], w=x.dataset.w==='1'; (x.dataset.n!=null?[g.ks[+x.dataset.n]]:g.ks).forEach(k=>{ OV.aan[k.key]=w||(!OV.sf&&k.vs.includes(OV.kop)); }); }); Q('[data-ovd]',x=>{ OV.op['k'+x.dataset.ovd]=x.getAttribute('aria-expanded')!=='true'; }); Q('[data-ovoc]',x=>{ OV.oc=x.dataset.ovoc; }); Q('[data-ovlab]',x=>{ const j=+x.dataset.ovlab; OV.lab[j]=OV.lab[j]?0:1; });
   sec.querySelectorAll('[data-ovft]').forEach(x=>x.onclick=()=>openZoom(m,+x.dataset.ovft));
   const zf=$('ovfoto'); if(zf&&sideImg(OV.kop)) zf.onclick=()=>openZoom(m,curVi);
   if(OV.twee) ovPas();
@@ -2658,16 +2638,16 @@ function ovSchrijf(houd){ const {m,G,B,oc,lab,vanRes}=OV, naam=ovNaam(), prev=D[
 function ovNee(){ if(OV.twee&&OV.vanRes){ OV=null; forced=null; cur=null; show('res'); return; } if(OV.twee){ OV.twee=false; renderOv(OV.m,false); return; } ovSchrijf(new Set()); }
 function ovJa(){ const {m,kop,G,aan,sf}=OV; if(!OV.twee&&ovAlleK().length>1){ OV.twee=OV.vuil=true; renderOv(m,false); return; }
   if(!OV.oc){ toast('Kies eerst de zichtbaarheid (Niet online, Intern of Klanten)'); const z=$('sSwipe').querySelector('.ovz'); if(z) z.scrollIntoView({block:'center'}); return; }
-  const houd=new Set(sf||OV.vrij?[]:[kop.id]); G.forEach(x=>x.ks.forEach(k=>{ if(aan[k.key]) k.vs.forEach(y=>houd.add(y.id)); }));
+  const houd=new Set(sf?[]:[kop.id]); G.forEach(x=>x.ks.forEach(k=>{ if(aan[k.key]) k.vs.forEach(y=>houd.add(y.id)); }));
   if(!houd.size){ toast('Zet minstens één uitvoering op ✓, of ga terug en kies Nee',3500); return; }
   ovSchrijf(houd); }
 
-// foto groot vanuit het nieuwe scherm: Blom-naam en uitvoering, bladeren alleen als er meer foto's zijn
-function ovZoom(m,v){ const F=OV.vrij?OV.fotos:[], n=F.findIndex(x=>ovFk(x)===ovFk(v)), zeker=!OV.sf||OV.vrij||(!!fotoCodes(v)&&!fotoVanAnder(v)), wat=zeker&&v.uitv&&v.uitv!=='Standaard'?ovUitv(v):'';
+// foto groot vanuit het nieuwe scherm: Blom-naam en de uitvoering op de foto
+function ovZoom(m,v){ const zeker=!OV.sf||(!!fotoCodes(v)&&!fotoVanAnder(v)), wat=zeker&&v.uitv&&v.uitv!=='Standaard'?ovUitv(v):'';
   $('zi').classList.remove('groot'); $('zi').innerHTML='<img src="'+sideImg(v)+'" alt="'+esc(blomNaam(v)||m.fam)+'">';
-  $('zt').innerHTML=esc(blomNaam(v)||ovNaam())+(wat||n>=0?'<small>'+esc([wat,n>=0?(n+1)+' van '+F.length:''].filter(Boolean).join(' · '))+'</small>':'')+sideBtns(v,'data-zzz');
+  $('zt').innerHTML=esc(blomNaam(v)||ovNaam())+(wat?'<small>'+esc(wat)+'</small>':'')+sideBtns(v,'data-zzz');
   $('zt').querySelectorAll('[data-zzz]').forEach(b=>b.onclick=()=>{ SIDE=b.dataset.zzz; renderOv(m,true); ovZoom(m,v); });
-  $('zp').hidden=$('zn').hidden=n<0; const ga=d=>()=>{ ovToon(m,d,v); ovZoom(m,OV.kop); }; $('zp').onclick=ga(-1); $('zn').onclick=ga(1); $('zoom').hidden=false; }
+  $('zp').hidden=$('zn').hidden=true; $('zp').onclick=$('zn').onclick=null; $('zoom').hidden=false; }
 /* ---------------- foto schermvullend ---------------- */
 // vi: het artikel waarvan de foto groot komt (seriekaart met modellen: de foto van de tegel, niet per se het getoonde artikel)
 function openZoom(m,vi){ const i=vi==null?curVi:vi, v=m.v[i], g=grpOf(m,i), pos=g.pk.indexOf(v.p);
