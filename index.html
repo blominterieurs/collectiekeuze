@@ -1583,6 +1583,7 @@ async function loadSup(id){
   // beeldbankregel, alleen als er op basis van de beeldbank gecollectioneerd wordt (planning, veld collectioneren; gebruiker, 23 december 2026)
   M=DATA.models; if(ovAan()&&ovBeeldbank()){ M=ovAlleenOnline(DATA.models); const V=M.flatMap(m=>m.v), eerst=SUP.variants0==null?SUP.variants||0:SUP.variants0; SUP.variants0=eerst; if(SUP.nietOpgenomen0==null&&SUP.nietOpgenomen!=null) SUP.nietOpgenomen0=SUP.nietOpgenomen; if(SUP.nietOpgenomen0!=null) SUP.nietOpgenomen=SUP.nietOpgenomen0+DATA.models.reduce((n,m)=>n+m.v.length,0)-V.length; SUP.models=M.length; SUP.variants=V.length; SUP.inAfas=V.filter(v=>v.inA).length; }
   if(EENSCHERM) uitvAanvullen();
+  if(EENSCHERM&&ovBeeldbank()) alleenBBfoto();
   byId={}; M.forEach((m,i)=>{m.i=i; byId[m.id]=m; zelfdeCode(m); if(HOUTCODE_SUPS[DATA.sup]) afwerkingUitCode(m); zusterFoto(m);});
   // live: geen knop 'Bekijk als productkaart online collectie' op de swipekaart; geen naamvoorstellen tonen, alleen Blom-namen die in AFAS staan (op het testadres blijven de voorstellen zichtbaar)
   pasCorrectiesToe(SUP.id);
@@ -1682,6 +1683,13 @@ let MODEL=null;   // uit Supabase: {artikelnummer: [{model, uit, afas, fin, kort
 // korte uitvoeringsnaam (standaard in de data-repo) per artikel op v zetten: kort = tegeltitel, maatk = maten die de uitvoering
 // onderscheiden, mk = model kenmerken, kc/kr = controleren en reden (alleen beheerder). Zelfde code meer keer (Bree): op AFAS-nummer of afwerking.
 // leverancier zonder uitvoeringsnamen (Infiniti): het productlabel zonder de soort, 'Stoel · 4 poten' wordt '4 poten'; anders komt het oude scherm
+// obv Beeldbank: alleen foto's van de beeldbank, niet van de site of prijslijst van de leverancier (gebruiker, 23 december 2026). De bron staat per foto in bron of why;
+// 'Serie-illustratie' is ook een beeldbankfoto, van dezelfde serie. Zonder beeldbankfoto komt er een tekening.
+const vanBB=e=>!!e&&/collection\.blominteriors\.com|^serie-illustratie|\bserie-illustratie van/i.test([e.bron,...(e.why||[])].filter(Boolean).join(' '));
+function alleenBBfoto(){ M.forEach(m=>m.v.forEach(v=>{ if(v.img==null) return; const Z=v.zijden||{}, goed=Object.keys(Z).filter(z=>Z[z]&&Z[z].img!=null&&vanBB(Z[z])), eigen=vanBB(v)||goed.some(z=>Z[z].img===v.img);
+  if(v.zijden) v.zijden=Object.fromEntries(goed.map(z=>[z,Z[z]])); if(eigen) return;
+  if(goed.length){ const z=goed.includes('voor')?'voor':goed[0]; ['img','imgq','imgc','conf','why'].forEach(k=>{ v[k]=Z[z][k]; }); v.zijde=z; }
+  else ['img','imgq','imgc','conf','why','zijden','zijde','hf','sf'].forEach(k=>{ delete v[k]; }); })); }
 function uitvAanvullen(){ M.forEach(m=>m.v.forEach(v=>{ if(v.uitv&&v.mod) return; const q=m.p[v.p]||{}, t=q.t||v.type||'', n=String(q.l||'').split(' · ').filter(x=>x&&x.toLowerCase()!==t.toLowerCase()).join(' · ');
   if(!v.uitv) v.uitv=n?n[0].toUpperCase()+n.slice(1):'Standaard'; if(!v.mod) v.mod=(m.fam+' '+t.toLowerCase()).trim(); })); }
 function kortToepassen(x){ let n=0;
