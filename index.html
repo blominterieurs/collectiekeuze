@@ -1261,11 +1261,11 @@ body.swv #what{display:none}
 .ov2.k1 .ovr>span>b+small{margin-right:10px}.ov2.k1 .ovkp{display:none}.ov2.k1{padding-top:8px}.ov2.k1 .ovt2{padding:6px 12px}.ov2.k1 .ovt2 .ovnm{font-size:19px}.ov2.k1 .ovt2 p:not(.ovopf){display:none}.ov2.k1 .ovr{padding:2px 12px}.ov2.k1 .ovsub{padding-left:18px}.ov2.k1 .ovr>span>small+small{display:none}.ov2.k1 .ovr em{padding:7px 0}.ov2.k1 .ovr button:not(.ovm):not(.ovft){height:32px}.ov2.k1 .ovz{gap:5px;padding:6px 12px}.ov2.k1 .dseg button{height:30px}.ov2.k1 .ovz .eye{display:none}
 .ov2.k3 .ovf2{position:absolute;top:4px;right:6px;width:104px;height:58px!important}.ov2.k3 .ovf2 img{padding:0}.ov2.k3 .ovf2 .dzoom{display:none}.ov2.k3 .ovt2{border-top:0;min-height:66px;padding-right:118px}.ov2.k2 .ovsub .ovm{display:none}.ov2.k2 .dlb{height:26px;padding:0 6px;font-size:11.5px}
 img[src^="data:image/svg"]{object-position:center!important}
-.schets{display:block;height:104px;margin:2px 0 4px}.schets img{display:block;width:100%;height:100%;object-fit:contain}
-.schets.leeg{display:grid;place-items:center;font-size:11.5px;color:var(--n700,#6e6e6e);border:1px dashed var(--n500)}
+.schets{display:block;width:100%;max-height:118px;margin:4px 0 6px}.schets img{display:block;width:100%;height:100%;object-fit:contain}
+.schets.leeg{display:grid;height:90px;place-items:center;font-size:11.5px;color:var(--n700,#6e6e6e);border:1px dashed var(--n500)}
 .ssoort:has(.schets) .s1foto{height:230px}.ssoort:has(.schets) .s1tiles{gap:6px}.ssoort:has(.schets) .s1c{padding:8px 10px}
 .s2b:has(.schets)>.s1k{flex:none}.s2b:has(.schets)>.s1k>.s2foto{flex:none;height:220px;min-height:0}
-.s2c>.schets{margin-right:-34px;padding:0 30px 0 4px}
+.s2c>.schets{box-sizing:border-box}
 .s1c>.schets{margin-right:0;padding:0}
 .s2tiles:has(.schets){align-items:stretch}.s2kies .s2tiles .s2c:has(.schets){padding-left:9px}
 .fmeld.ftek{color:var(--ink);background:#fff;border-color:var(--n300)}
@@ -1464,7 +1464,7 @@ img[src^="data:image/svg"]{object-position:center!important}
 <script src="js/vendor/supabase-2.118.0.js"></script>
 <script src="js/config.js"></script>
 <script src="js/blom-supabase.js"></script>
-<script src="js/stippellijn.js?v=2"></script>
+<script src="js/stippellijn.js?v=3"></script>
 <script>
 (function(){
 const $=id=>document.getElementById(id);
@@ -1583,9 +1583,10 @@ let SIDE=null;
 const SIDES=['voor','links','rechts','achter'], SIDEL={voor:'Voorzijde',links:'Linkerzijde',rechts:'Rechterzijde',achter:'Achterzijde'};
 const sidesOf=v=>!fotoVan(null,v)?[]:SIDES.filter(z=>v.zijden&&v.zijden[z]&&img(v.zijden[z].img)&&okBron(v,v.zijden[z].imgc));
 const sideKey=v=>{ const zs=sidesOf(v); return SIDE&&zs.includes(SIDE)?SIDE:(v&&v.zijde&&zs.includes(v.zijde)?v.zijde:zs[0]||null); };
+// staan er tekeningen in de keuzeblokjes, dan blijft de foto zonder maten (gebruiker, 23 december 2026)
 // oplossing C: de echte foto met maatlijnen, alleen op de grote foto (kaart, stap 2 en vergroten); kleine foto's, de productkaart en de Excel houden de gewone foto
 const MAATF={}; function maatFoto(u){ return MAATF[u]&&MAATF[u]!==1?MAATF[u]:u; }
-async function maatMaak(v,u){ const o=((window.BLOM_MAATF||{})[SUP.id]||{})[v.code]; if(!OPL_C||!o||MAATF[u]||String(u).split('?')[0].split('/').pop()!==o.foto) return; MAATF[u]=1;
+async function maatMaak(v,u){ const o=((window.BLOM_MAATF||{})[SUP.id]||{})[v.code]; if(!OPL_C||schetsLev()||!o||MAATF[u]||String(u).split('?')[0].split('/').pop()!==o.foto) return; MAATF[u]=1;
   try{ const b=await fetch(u).then(r=>{ if(!r.ok) throw new Error(r.status); return r.blob(); }), url=await new Promise((ok,nee)=>{ const f=new FileReader(); f.onload=()=>ok(f.result); f.onerror=nee; f.readAsDataURL(b); });
     MAATF[u]='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(STIPPELLIJN.foto(Object.assign({},o,{url}))); document.querySelectorAll('#sfoto img,#s2foto img,#zi img').forEach(x=>{ if(x.src===u) x.src=MAATF[u]; }); }
   catch(e){ delete MAATF[u]; console.warn('[maatlijnen]',e); } }
@@ -2391,7 +2392,7 @@ function fitFotoMeld(box){ const n=box&&box.querySelector('.fmeld'), im=box&&box
 function fitFold(fo){ const vk=$('sSwipe').querySelector('.vgl'), mh=$('main').clientHeight-(vk?vk.offsetHeight:0); fo.style.minHeight=''; const ph=fo.querySelector('.photo');
   // seriekaart per soort: de foto krijgt de ruimte die overblijft tot en met de regel onder de foto (190 tot 440 px)
   const sb=fo.classList.contains('ssoort')&&fo.querySelector('.s1foto'), cap=sb&&fo.querySelector('.smods');
-  if(sb&&cap){ sb.style.minHeight='0px'; sb.style.height='0px'; const mn=$('main'), rest=cap.getBoundingClientRect().bottom-mn.getBoundingClientRect().top+mn.scrollTop; const hk=fo.querySelector('.sokop'); if(hk) fo.style.setProperty('--kh',hk.offsetHeight+'px'); const mn0=window.innerWidth>=700?240:200; sb.style.height=Math.max(mn0,Math.min(440,mh-rest-4))+'px'; fitFotoMeld(sb); return; }
+  if(sb&&cap){ sb.style.minHeight='0px'; sb.style.height='0px'; const mn=$('main'), rest=cap.getBoundingClientRect().bottom-mn.getBoundingClientRect().top+mn.scrollTop; const hk=fo.querySelector('.sokop'); if(hk) fo.style.setProperty('--kh',hk.offsetHeight+'px'); const mn0=window.innerWidth>=700?240:200; sb.style.height=Math.max(mn0,Math.min(cap.querySelector('.schets')?290:440,mh-rest-4))+'px'; fitFotoMeld(sb); return; }
   if(!ph) return;   // seriekaart met modellen: eigen fotohoogte, niets oprekken
   ph.style.minHeight='0'; ph.style.height='0px'; const rest=fo.offsetHeight; ph.style.height=Math.max(150,Math.min(380,mh-rest-2))+'px';
   fo.style.minHeight=mh+'px'; }
@@ -2529,8 +2530,9 @@ function schetsMaat(m,v){ const L=window.BLOM_TEKEN[SUP.id], F=(window.BLOM_MAAT
   const z=m.v.map(x=>L[x.code]).filter(Boolean), md=new Set(z.map(x=>x.model)); if(md.size!==1) return null; return {model:z[0].model,b:f.b,d:f.d,h:f.h,zh:f.zh,schaal:z[0].schaal,arm:z[0].model==='damien'?2:undefined,n:z[0].model==='damien'?2:undefined}; }
 function schets(m,g,t){ if(!schetsLev()) return ''; const xs=t.ids.map(id=>mvOf(m,id)).filter(Boolean), v=xs.find(x=>schetsMaat(m,x));
   if(!v) return g.tiles.some(q=>q.ids.some(id=>{ const x=mvOf(m,id); return x&&schetsMaat(m,x); }))?'<span class="schets leeg">Nog geen tekening</span>':'';
-  const k=SUP.id+'|'+v.code; if(!SCHETS[k]){ const A=g.vs.map(x=>schetsMaat(m,x)).filter(Boolean), b=Math.max(...A.map(x=>x.b)); const s=STIPPELLIJN.teken(Object.assign({},schetsMaat(m,v),{kaal:1,schaal:Math.max(b,150),top:Math.max(...A.map(x=>x.h))})); SCHETS[k]=s?'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s):'-'; }
-  return SCHETS[k]==='-'?'':'<span class="schets"><img src="'+SCHETS[k]+'" alt="Schematische tekening" draggable="false"></span>'; }
+  const k=SUP.id+'|'+v.code; if(!SCHETS[k]){ const A=g.vs.map(x=>schetsMaat(m,x)).filter(Boolean), b=Math.max(...A.map(x=>x.b)); const s=STIPPELLIJN.teken(Object.assign({},schetsMaat(m,v),{kaal:1,schaal:Math.max(b,115),top:Math.max(...A.map(x=>x.h))})); SCHETS[k]=s?'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s):'-'; }
+  const vb=/viewBox%3D%22([^%]*(?:%20[^%]*){3})%22/.exec(SCHETS[k]), ma=vb?vb[1].split('%20'):null;
+  return SCHETS[k]==='-'?'':'<span class="schets"'+(ma?' style="aspect-ratio:'+ma[2]+'/'+ma[3]+'"':'')+'><img src="'+SCHETS[k]+'" alt="Schematische tekening" draggable="false"></span>'; }
 // de foto bovenaan: van deze uitvoering, anders de echte foto van de uitvoering die er het meest op lijkt
 function bovenFoto(m,g,ct,pv){ if(!schetsLev()||(fotoVan(m,pv)&&!pv.tek)) return pv; const w=t=>String(g.tl[t.main]||'').split(' · '), wc=w(ct); let best=null, bn=-1;
   g.tiles.forEach(t=>{ const x=tegelFoto(m,t,mvOf(m,t.main)); if(!x||!fotoVan(m,x)||x.tek) return; const n=w(t).filter(a=>wc.includes(a)).length; if(n>bn){ bn=n; best=x; } }); return best||pv; }
