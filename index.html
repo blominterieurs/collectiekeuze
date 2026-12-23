@@ -1256,7 +1256,7 @@ body.swv #what{display:none}
 .movr{display:grid;gap:3px;padding:8px 10px 12px 74px;border-bottom:1px solid var(--n300);font-size:12.5px;line-height:1.4}.movr i{font-style:normal;display:inline-block;width:18px}.movr .movv{color:var(--g400)}.mrow:has(+.movr){border-bottom:0}
 /* scherm 2 past zonder scrollen: de foto vult de ruimte die over is, ovPas() kiest de trap (k1 = compacter, k2 = zonder prijslinks, k3 = foto naast de naam) */
 .ov2{padding-bottom:8px}.ov2 .ovk{position:relative}.ov2 .ovt2{padding:9px 14px}.ov2 .ovt2 .ovnm{font-size:21px}.ov2 .ovt p.ovopf{margin-top:3px;font-size:14px}
-.ov2 .ovr{padding:5px 14px}.ov2 .ovr>span>b{display:inline;margin-right:7px}.ov2 .ovr>span>b+small{display:inline}.ov2 .ovr>span>small+small{display:inline-block;margin-right:10px}.ov2 .ovr .ovm{display:inline-block;padding:0;min-height:0;font-size:12px}.ov2 .ovr em{padding:9px 0}
+.ov2 .ovr{padding:5px 14px}.ov2 .ovr>span>b{display:inline;margin-right:7px}.ov2 .ovr>span>b+small{display:inline;margin-right:10px}.ov2 .ovr>span>small+small{display:inline-block;margin-right:10px}.ov2 .ovr .ovm{display:inline-block;padding:0;min-height:0;font-size:12px}.ov2 .ovr em{padding:9px 0}
 .ov2 .ovsub{padding-left:26px}.ov2 .ovr button:not(.ovm):not(.ovft){width:38px;height:36px;font-size:16px}.ov2 .ovr .ovft{width:38px;height:38px}.ov2 .ovz{gap:6px;padding:8px 14px}
 .ov2.k1 .ovr>span>b+small{margin-right:10px}.ov2.k1 .ovkp{display:none}.ov2.k1{padding-top:8px}.ov2.k1 .ovt2{padding:6px 12px}.ov2.k1 .ovt2 .ovnm{font-size:19px}.ov2.k1 .ovt2 p:not(.ovopf){display:none}.ov2.k1 .ovr{padding:2px 12px}.ov2.k1 .ovsub{padding-left:18px}.ov2.k1 .ovr>span>small+small{display:none}.ov2.k1 .ovr em{padding:7px 0}.ov2.k1 .ovr button:not(.ovm):not(.ovft){height:32px}.ov2.k1 .ovz{gap:5px;padding:6px 12px}.ov2.k1 .dseg button{height:30px}.ov2.k1 .ovz .eye{display:none}
 .ov2.k3 .ovf2{position:absolute;top:4px;right:6px;width:104px;height:58px!important}.ov2.k3 .ovf2 img{padding:0}.ov2.k3 .ovf2 .dzoom{display:none}.ov2.k3 .ovt2{border-top:0;min-height:66px;padding-right:118px}.ov2.k2 .ovsub .ovm{display:none}.ov2.k2 .dlb{height:26px;padding:0 6px;font-size:11.5px}
@@ -2508,7 +2508,7 @@ const OV_LIVE=false;
 var OV=null, OVPAS=null, OVPASB=null, OVKEY=null, OVOUD=null;   // OVPAS en OVPASB = serie en foto die vanuit Resultaten worden aangepast
 function ovAan(){ return OP_LIVE?OV_LIVE:window.BLOM_VOORSTEL!==''; }
 // oplossing C (gebruiker, 23 december 2026): het oude scherm blijft, met een lijntekening op maat bij elke uitvoering zonder foto. Het nieuwe scherm van oplossing A staat hier uit
-const OPL_C=true;
+const OPL_C=!OP_LIVE;   // live blijft zoals het is
 function voorstel(){ return !OPL_C&&ovAan()&&modelAan(); }
 // maakt voor elke uitvoering zonder foto een lijntekening uit js/stippellijn-maten.json en zet die op de plek van de foto; komt er een echte foto, dan verdwijnt de tekening vanzelf
 let TEKEN_P=null; function tekenLijst(){ return TEKEN_P||(TEKEN_P=fetch('js/stippellijn-maten.json',{cache:'no-cache'}).then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); }).then(x=>{ window.BLOM_TEKEN=x.maten||{}; window.BLOM_MAATF=x.fotos||{}; }).catch(e=>{ TEKEN_P=null; console.warn('[lijntekening]',e); })); }
@@ -2660,10 +2660,17 @@ function ovJa(){ const {m,kop,G,aan,sf}=OV; if(!OV.twee&&ovAlleK().length>1){ OV
   if(!houd.size){ toast('Zet minstens één uitvoering op ✓, of ga terug en kies Nee',3500); return; }
   ovSchrijf(houd); }
 
+// foto groot vanuit het nieuwe scherm: Blom-naam en de uitvoering op de foto
+function ovZoom(m,v){ const zeker=!OV.sf||(!!fotoCodes(v)&&!fotoVanAnder(v)), wat=zeker&&v.uitv&&v.uitv!=='Standaard'?ovUitv(v):'';
+  $('zi').classList.remove('groot'); $('zi').innerHTML='<img src="'+sideImg(v)+'" alt="'+esc(blomNaam(v)||m.fam)+'">';
+  $('zt').innerHTML=esc(blomNaam(v)||ovNaam())+(wat?'<small>'+esc(wat)+'</small>':'')+sideBtns(v,'data-zzz');
+  $('zt').querySelectorAll('[data-zzz]').forEach(b=>b.onclick=()=>{ SIDE=b.dataset.zzz; renderOv(m,true); ovZoom(m,v); });
+  $('zp').hidden=$('zn').hidden=true; $('zp').onclick=$('zn').onclick=null; $('zoom').hidden=false; }
 /* ---------------- foto schermvullend ---------------- */
 // vi: het artikel waarvan de foto groot komt (seriekaart met modellen: de foto van de tegel, niet per se het getoonde artikel)
 function openZoom(m,vi){ const i=vi==null?curVi:vi, v=m.v[i], g=grpOf(m,i), pos=g.pk.indexOf(v.p);
   if(!sideImg(v)) return;
+  if(OV&&OV.m===m&&view==='swipe') return ovZoom(m,v);   // nieuw scherm: eigen opmaak, zonder leverancierscode en teller van de oude kaart
   $('zi').classList.remove('groot');
   $('zi').innerHTML='<img src="'+sideImg(v)+'" alt="'+esc(m.fam+' '+v.code)+'">';
   const zm=modelAan()?fotoMelding(m,m.v[curVi],v):null;
