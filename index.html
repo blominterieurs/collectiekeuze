@@ -1071,8 +1071,6 @@ body.swv #what{display:none}
 .s1zij button.on{background:var(--ink);color:#fff;font-weight:600}
 .ssoort .smods .mlh{margin:8px 0 5px}
 .s1tiles .s1c{padding:5px 8px;min-height:0}.s1tiles{gap:4px}
-.s1cr{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0}.s1cr .mmp{justify-self:auto}
-.s1tiles .s1c .s2s{margin-right:0}
 .s1tiles .s2tt{font-size:13.5px}
 .ssoort .snote{margin:4px 0 0}
 .actions.soort{grid-template-columns:52px 1fr 1fr}
@@ -1088,6 +1086,34 @@ body.swv #what{display:none}
 .s2back{width:40px;height:40px;border:0;background:none;font-size:24px;line-height:1;color:var(--ink);flex:none}
 .s2h0 b{font-family:var(--display);font-weight:500;font-size:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .s2h0 b span{font-size:16px}
+.modal ol.uitleg1{display:none}.eenscherm .modal ol.uitleg1{display:grid}.eenscherm .modal ol.uitleg2{display:none}
+/* één scherm: stap 2 staat dan onder de kop van de app in plaats van eroverheen */
+.sheet.s2.een{top:var(--eentop,0px);z-index:5;border-left:1px solid var(--n300);border-right:1px solid var(--n300)}
+.s2.een .s2h0{padding-left:12px}.s2.een .s2h0 .s2n+.sprog{margin-left:0}
+.s2.een .sprog{margin-left:auto;flex:none;display:flex;flex-direction:column;align-items:flex-end;font-size:12.5px;line-height:1.2;color:var(--g400);white-space:nowrap}.s2.een .sprog b{font-family:inherit;font-size:inherit;font-weight:600;color:var(--ink)}
+.s2.een .s2foto .dzoom{bottom:56px;right:8px;width:32px;height:32px}
+.s2l{--tekw:90px;--tekh:46px;display:grid;grid-template-columns:24px calc(var(--tekw) + 6px) minmax(0,1fr) auto auto 40px;column-gap:12px;border-top:1px solid var(--n500)}
+.s2l.gp{grid-template-columns:24px calc(var(--tekw) + 6px) minmax(0,1fr) 40px}
+.s2l>*{display:grid;grid-column:1/-1;grid-template-columns:subgrid;align-items:center;border-bottom:1px solid var(--n500);box-sizing:border-box}
+.s2l .s2rk{height:24px;font-size:11px;color:var(--g400);white-space:nowrap}.s2l .s2rk span{overflow:hidden;text-overflow:ellipsis}
+.s2l .s2r{height:max(52px,calc(var(--tekh) + 6px));background:#fff;cursor:pointer;font-size:12.5px;white-space:nowrap}
+.s2l .s2r.nu{box-shadow:inset 0 0 0 2px var(--ink)}.s2l .s2r:focus-visible{outline:2px solid var(--ink);outline-offset:-4px}
+.s2l .s2r.uzx{opacity:.4}.s2l .s2r.uzk{box-shadow:inset 0 0 0 2px #e8833a}
+.s2l .s2rs{display:grid;place-items:center;height:var(--tekh)}.s2l .s2rs img{display:block;width:var(--tekw);height:var(--tekh);object-fit:contain}
+.s2l .s2rs i{font-style:normal;font-size:10.5px;color:var(--g400)}
+.s2l .s2rn{font-family:var(--display);font-weight:500;font-size:13.5px;line-height:1.15;min-width:0;white-space:normal;overflow-wrap:anywhere;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}
+.s2l .s2rp{text-align:right;font-variant-numeric:tabular-nums}.s2l .s2r b.s2rp{font-weight:600}
+.s2l .s2kb{position:static;width:40px;height:48px}.s2l .s2k{width:26px;height:26px}.s2l .s2k svg{width:18px;height:18px}
+.s2l .s2x{width:24px;height:100%;min-height:46px;padding:0;border:0;border-right:1px solid var(--n300);background:none;color:var(--ink);font-size:20px;line-height:1;cursor:pointer;display:grid;place-items:center}.s2l .s2x i{font-style:normal;transition:transform .15s}.s2l .s2x[aria-expanded="true"]{background:var(--ink);color:#fff}.s2l .s2x[aria-expanded="true"] i{transform:rotate(90deg)}.s2l .s2x:focus-visible{outline:2px solid var(--ink);outline-offset:-4px}
+.s2l>.s2pn{display:block;padding:0 12px 14px;border:1px solid var(--ink);border-top:0;background:#fff;min-width:0}
+.s2pt{display:flex;border-bottom:1px solid var(--ink);margin:0 -12px 10px}.s2pt button{flex:1;height:36px;border:0;border-right:1px solid var(--n500);background:var(--grijs);font:500 12.5px/1 var(--body);color:var(--ink);cursor:pointer}.s2pt button:last-child{border-right:0}.s2pt button.on{background:#fff;font-weight:600;box-shadow:inset 0 -3px 0 var(--ink)}
+.s2pn h4{margin:12px 0 4px;font-family:var(--display);font-weight:500;font-size:13.5px}.s2pn h4:first-of-type{margin-top:0}.s2pn p{margin:0 0 10px;font-size:12.5px;line-height:1.45}.s2pn .kv{font-size:12.5px}.s2pn .kv div{padding:5px 0}.s2pn .kv span{overflow-wrap:anywhere}
+.s2pn .tablewrap{overflow-x:auto}.s2ut{width:100%;border-collapse:collapse;font-size:12.5px;font-variant-numeric:tabular-nums}.s2ut th{font-weight:400;font-size:11px;color:var(--g400);text-align:left;border-bottom:1px solid var(--ink);padding:3px 0}.s2ut td{border-bottom:1px solid var(--n500);padding:6px 0}.s2ut td small{display:block;font-size:11px;color:var(--g400)}.s2ut .r{text-align:right;white-space:nowrap;padding-left:12px}.s2ut b{font-weight:600}
+.s2wv{display:flex;border:1px solid var(--ink);flex:none}.s2wv button{height:24px;padding:0 9px;border:0;background:#fff;font:500 11.5px/1 var(--body);color:var(--ink);cursor:pointer}.s2wv button.on{background:var(--ink);color:#fff}
+@media (max-width:560px){.s2l{grid-template-columns:22px calc(var(--tekw) + 6px) minmax(0,1fr) auto 38px;column-gap:6px}.s2l.gp{grid-template-columns:22px calc(var(--tekw) + 6px) minmax(0,1fr) 38px}.s2l .s2ri{display:none}.s2l .s2x{width:22px}.s2l .s2r{font-size:12px;height:auto;min-height:max(52px,calc(var(--tekh) + 6px));padding-top:3px;padding-bottom:3px}.s2l .s2rn{font-size:12.5px;display:block;overflow:visible;overflow-wrap:break-word;hyphens:auto}.s2l .s2rk{height:auto;min-height:24px;padding-top:4px;padding-bottom:4px}.s2l .s2rk span{white-space:normal}.s2l .s2kb{width:38px}}
+.s2.een .s2h0{height:auto;min-height:54px;padding-top:6px;padding-bottom:6px}.s2hk{display:grid;gap:1px;min-width:0}.s2hk small{font-size:12.5px;line-height:1.3;color:var(--ink)}
+.mweer{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:52px;border:1px solid var(--ink);padding:0 14px;font-family:var(--display);font-weight:500;font-size:15px;box-sizing:border-box}.mweer[hidden]{display:none}.mweer .s2wv button{height:34px;padding:0 12px;font-size:13px}
+.s2.een .below{padding:0 12px 12px;gap:0;margin-top:6px}.s2.een .s2spec{margin:0}.s2.een .below>*{min-width:0}.s2.een .below summary{white-space:nowrap}.s2.een .below summary span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .s2n{margin-left:auto;flex:none;font-size:12px;color:var(--g400);white-space:nowrap}
 .s2b{display:flex;flex-direction:column;overflow-y:auto;min-height:0;overscroll-behavior:contain}
 .s2b>*{flex:none}
@@ -1114,10 +1140,9 @@ body.swv #what{display:none}
 .s2c1>span:first-child{min-width:0;overflow-wrap:anywhere}
 .s2c1 b{color:var(--ink);font-weight:600}
 .s2bk{font-family:var(--display);font-weight:500;font-size:19px;line-height:1.15;color:var(--ink);min-width:0;overflow-wrap:anywhere}
-.s2c0{font-size:12px;color:var(--g400);overflow-wrap:anywhere}.s2c0 b{color:var(--ink);font-weight:600}.s2c0 i{font-style:italic}
 .s2bn{font-size:11.5px;font-weight:600;color:var(--ink);line-height:1.25}
 .s2c1 .sst{flex:none;height:20px;padding:0 6px;font-size:11px}
-.s2c2{font-size:11.5px;color:var(--ink)}.s2c2 .eye{margin-right:4px}
+.s2c2{font-size:13.5px;line-height:1.35;font-weight:600;color:var(--ink)}.s2c2 .eye{margin-right:6px;font-size:10.5px;color:var(--ink)}
 .s2kies{padding:6px 8px 2px}
 .s2kies .mlh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:0 4px 6px}
 .s2kies .mcap{margin:5px 4px 0}
@@ -1138,7 +1163,6 @@ body.swv #what{display:none}
 .s2kb[aria-checked="true"] .s2k{border:2px solid var(--ink)}
 .s2k svg{width:22px;height:22px}.s2k path{stroke:var(--ink);stroke-width:2.4}
 .s2kb:focus-visible{outline:2px solid var(--ink);outline-offset:-4px}
-.s2c .s2s{margin-right:-34px}
 
 .s2tt{font-family:var(--display);font-weight:500;font-size:12.5px;line-height:1.2;overflow-wrap:anywhere}
 .s2code{font-size:11px;line-height:1.3;font-variant-numeric:tabular-nums;white-space:normal;overflow-wrap:anywhere;min-width:0}
@@ -1146,12 +1170,10 @@ body.swv #what{display:none}
 /* rastercel: het bedrag mag onder ink. vanaf; zo bepaalt het bedrag nooit de breedte van de cel en wordt niets afgekapt */
 .s2g .s2c .mmp{white-space:normal;max-width:100%}.s2g .s2c .mmp span{white-space:nowrap}
 .s2g .s2c{min-width:0;overflow:hidden}
-.s2hf{font-size:10.5px;color:var(--g400)}
 .s2fr{font-size:10.5px;color:var(--g400)}
 /* maat onder de code op de tegel */
 .s2mt{font-size:10.5px;line-height:1.25;color:var(--g400);white-space:normal;overflow-wrap:anywhere;min-width:0;padding-right:2px}
 .s2c .frb.st{justify-self:start;font-size:9.5px;padding:0 4px}
-.s2s{display:flex;align-items:center;gap:3px;font-size:9.5px;color:var(--g400);white-space:nowrap;border-top:1px solid var(--n300);padding-top:3px;margin-top:1px}
 .s2d{display:inline-flex;gap:1.5px;flex:none}
 .s2d i{width:8px;height:8px;border-radius:50%;background:var(--lc);display:block}
 .s2spec{margin:0 12px 0}
@@ -1373,6 +1395,7 @@ img[src^="data:image/svg"]{object-position:center!important}
     <button class="item" type="button" id="mName">Naam wijzigen</button>
     <button class="item" type="button" id="mUsers" hidden>Gebruikers</button>
     <button class="item" type="button" id="mReset" hidden>Mijn keuzes wissen</button>
+    <div class="mweer" id="mWeer" hidden><span>Uitvoeringen tonen als</span><div class="s2wv" role="group" aria-label="Uitvoeringen tonen als"><button type="button" data-s2w="1">Lijst</button><button type="button" data-s2w="0">Blokjes</button></div></div>
     <button class="item" type="button" id="mHelp">Hoe werkt het?</button>
     <button class="item" type="button" id="mNieuw">Wat is er nieuw?</button>
     <p class="note" id="mInfo"></p>
@@ -1443,7 +1466,18 @@ img[src^="data:image/svg"]{object-position:center!important}
       <h2 id="helpT">Hoe werkt het?</h2>
       <p class="note">Je beoordeelt een leverancier serie voor serie. Binnen een serie kijk je per soort: eerst de banken van Mamy, dan de fauteuils, dan de stoelen. Per soort kies je wat Blom houdt.</p>
       <!-- de voorbeelden tekent de app zelf met de echte schermdelen en de data van Piaval (Mamy bank); zonder Piaval alleen de tekst -->
-      <ol class="uitleg">
+      <ol class="uitleg uitleg1">
+        <li><b>Eén soort tegelijk.</b> Bovenin zie je de serie, de soort en hoe ver je bent. Na de laatste soort komt de volgende serie.</li>
+        <li><b>Bekijk de uitvoeringen.</b> Elke uitvoering staat op een eigen regel<span class="metprijs"> met de inkoop- en verkoopprijs</span>. Tik op een regel om die uitvoering op de foto te zien.</li>
+        <li><b>Meer weten?</b> Met <b>›</b> links van de regel open je <span class="metprijs">alle prijzen, </span>de specificaties en, als er iets te kiezen is, de uitvoeringen van dat artikel, zoals beuken of eiken.</li>
+        <li><b>Vink uit wat Blom niet houdt.</b> Alle uitvoeringen staan vooraf aangevinkt. Is de hele soort niets voor Blom? Tik dan op <b>niet houden</b>.</li>
+        <li><b>Kies wie het mag zien en de labels.</b> Dat geldt voor alles wat aangevinkt is. Vaak is het al ingevuld met wat nu in AFAS staat; pas het alleen aan als het anders moet.</li>
+        <li><b>Opslaan.</b> Daarna komt meteen de volgende soort of serie. Vergist? Met <b>↶</b> zet je je laatste keuze terug.</li>
+        <li><b>Lijst of blokjes.</b> In het menu kies je bij <b>Uitvoeringen tonen als</b> wat je prettig vindt.</li>
+        <li class="alleenpc"><b>Op de computer gaat het sneller met het toetsenbord.</b> De toetsen staan onder de knoppen.</li>
+        <li class="alleenbeheer"><b>Beheerders</b> zien bij <b>Resultaten</b> de keuzes van iedereen en downloaden daar de Excel.</li>
+      </ol>
+      <ol class="uitleg uitleg2">
         <li><b>Eén soort tegelijk.</b> Bovenin zie je de serie en de soort, en hoe ver je bent. Na de laatste soort komt de volgende serie.<div class="uvb" data-uv="kop" hidden></div></li>
         <li><b>Bekijk de uitvoeringen.</b> Tik op een tegel om die uitvoering op de foto te zien. Met ‹ › blader je, met de tabs onder de foto wissel je van zijde. Onder de foto staat wat er nu in AFAS staat.<span class="metprijs"> Onderin staan de prijzen van de uitvoering op de foto.</span><div class="uvb" data-uv="stap1" hidden></div></li>
         <li><b>Beslis.</b> Zijn alle banken niets voor Blom? Tik op <b>Banken niet houden</b>. Zijn sommige of alle banken wel iets voor Blom? Tik op het vinkje: <b>Banken houden</b>.<div class="uvb" data-uv="knoppen" hidden></div></li>
@@ -1464,7 +1498,7 @@ img[src^="data:image/svg"]{object-position:center!important}
 <script src="js/vendor/supabase-2.118.0.js"></script>
 <script src="js/config.js"></script>
 <script src="js/blom-supabase.js"></script>
-<script src="js/stippellijn.js?v=3"></script>
+<script src="js/stippellijn.js?v=5"></script>
 <script>
 (function(){
 const $=id=>document.getElementById(id);
@@ -1482,6 +1516,8 @@ document.addEventListener('toggle',e=>{ if(e.target&&e.target.classList&&e.targe
 function toast(t,ms){const e=$('toast');e.textContent=t;e.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>e.hidden=true,ms||2600)}
 const OP_LIVE=!!(window.BLOM_CONFIG&&BLOM_CONFIG.omgeving==='live');   // live adres (niet de testversie)
 document.documentElement.classList.toggle('op-live',OP_LIVE);
+const EENSCHERM=!OP_LIVE&&window.BLOM_EENSCHERM!==false;   // beoordelen en uitvoeringen kiezen op één scherm, met lijstweergave
+document.documentElement.classList.toggle('eenscherm',EENSCHERM);
 const keyOf=n=>'p-'+n.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,60);
 const LABELS=[['Hospitality','var(--rood)'],['Care','var(--roze)'],['Student housing','var(--geel)'],['Leisure','var(--groen)'],['Smart living','var(--blauw)']];
 const OC=[['niet','Niet<br>online'],['intern','Online,<br>alleen intern'],['klant','Online,<br>voor klanten']];
@@ -1650,7 +1686,6 @@ function herteken(){ if(view!=='swipe'||!cur) return;
     if(S2&&!$('s2').hidden){ const g=alleModellen(S2.m).find(x=>x.basis===S2.b); if(g) S2.g=g; renderS2(); return; }
     if(F&&F.view==='deck'&&!$('form').hidden) renderDeck(); else renderCard(true); }catch(_){} }
 const tegelMaat=(m,t)=>{ const a=tegelArt(m,t)||mvOf(m,t.main); return a&&a.maatk?a.maatk:''; };
-const tegelCodeMaat=(m,t)=>{ const mk=tegelMaat(m,t); return tegelCode(m,t)+(mk?' · '+mk:''); };
 // model kenmerken één keer per model, voor het frame in de kop: 'greep in rug · frame beuken'
 const modelKenm=g=>{ const v=g.vs.find(x=>x.mk); return v?v.mk:''; };
 const kopKenm=(g,fz)=>{ const mk=modelKenm(g), fr=(fz.kop||'').replace(/^Alle [^:]+:\s*/,''); return mk?[mk,fr].filter(Boolean).join(' · '):''; };
@@ -1788,6 +1823,7 @@ function render(soft){
   if(sw) renderCard(soft);
 }
 function show(v){
+  if(v!=='swipe') eenDicht();
   if(v!=='swipe') OVOUD=null;
   if(v==='res'&&!BEH()) v='home';
   if(v==='verd'&&!BEH()) v='home';
@@ -1923,7 +1959,7 @@ function renderHome(){
 }
 
 /* ---------------- card ---------------- */
-const PL={Hocker:'hockers',Kussen:'kussens',Kamerscherm:'kamerschermen',Stoel:'stoelen',Armstoel:'armstoelen',Fauteuil:'fauteuils',Loungefauteuil:'loungefauteuils',Bank:'banken',Barkruk:'barkrukken',Poef:'poefs',Tafel:'tafels',Lamp:'lampen',Wandlamp:'wandlampen',Hanglamp:'hanglampen',Tafellamp:'tafellampen',Vloerlamp:'vloerlampen',Plafondlamp:'plafondlampen',Kroonluchter:'kroonluchters',Spiegel:'spiegels',Tafelblad:'tafelbladen',Onderstel:'onderstellen',Salontafel:'salontafels',Bijzettafel:'bijzettafels',Eetkamerbank:'eetkamerbanken',Voetenbank:'voetenbanken',Kast:'kasten','':'overige'};
+const PL={Hocker:'hockers',Kussen:'kussens',Kamerscherm:'kamerschermen',Stoel:'stoelen',Armstoel:'armstoelen',Fauteuil:'fauteuils',Loungefauteuil:'loungefauteuils',Bank:'banken',Barkruk:'barkrukken',Poef:'poefs',Tafel:'tafels',Lamp:'lampen',Wandlamp:'wandlampen',Hanglamp:'hanglampen',Tafellamp:'tafellampen',Vloerlamp:'vloerlampen',Plafondlamp:'plafondlampen',Kroonluchter:'kroonluchters',Spiegel:'spiegels',Tafelblad:'tafelbladen',Onderstel:'onderstellen',Salontafel:'salontafels',Bijzettafel:'bijzettafels',Eetkamerbank:'eetkamerbanken',Voetenbank:'voetenbanken',Kast:'kasten',Slaapbank:'slaapbanken',Bureau:'bureaus',Bureauwand:'bureauwanden',Dressoir:'dressoirs',Barkast:'barkasten',Bergkast:'bergkasten',Hangkast:'hangkasten',Vitrinekast:'vitrinekasten','TV-kast':'tv-kasten',Kofferrek:'kofferrekken',Kruk:'krukken',Accessoire:'accessoires',Armleuning:'armleuningen',Element:'elementen','Chaise longue':'chaises longues','':'overige'};
 const plural=(t,n)=>n===1?(t?t.toLowerCase():'artikel'):(PL[t]||'artikelen');
 // laagste verkoopprijs (Excel) van een product; COM-regels alleen als er niets anders is
 // eigen materiaal van de klant, geen stofgroep van de leverancier: COM en COF (eigen stof), COL (eigen leer). Nooit de goedkoopste.
@@ -1945,7 +1981,7 @@ const pIn=(m,k)=>m.p[k].idx.filter(i=>m.v[i].inA).length;
 function variantName(v){ return [v.type,v.code].filter(Boolean).join(' ') }
 function renderCard(soft){
   updPbar(null);
-  const q=queue(), sec=$('sSwipe');
+  const q=queue(), sec=$('sSwipe'); if(!q.length||!eenAan()) eenDicht();
   $('bUndo').disabled=!hist.length;
   if(!q.length&&!BEH()){
     const nm=(window.BLOM_ROL&&window.BLOM_ROL.naam)||(me&&me.name)||'';
@@ -1976,8 +2012,8 @@ function renderCard(soft){
   $('what').innerHTML='Je beoordeelt de <b>hele serie '+esc(m.fam)+'</b><span class="kh"> · <kbd>Enter</kbd> '+(has?'houden':'opnemen')+' · <kbd>Del</kbd> niet · <kbd>⌫</kbd> vorige · <kbd>← →</kbd> artikel</span>';
   $('noIco').innerHTML=NO(20); $('yesIco').innerHTML=OK(20);
   const keepScroll=$('main').scrollTop, stripEl=sec.querySelector('.strip'), keepStrip=stripEl?stripEl.scrollLeft:0;
-  sec.innerHTML=vergelijkHTML()+cardHTML(m);
-  bindCard(m);
+  if(eenAan()&&curB!=null){ sec.innerHTML=''; updMini(); eenOpen(m); }
+  else { eenDicht(); sec.innerHTML=vergelijkHTML()+cardHTML(m); bindCard(m); }
   if(soft){ $('main').scrollTop=keepScroll; }
   const need=q.slice(0,3);
   if(need.some(x=>x.ch.some(c=>!loadedChunks[c]))) ensureImgs(need).then(()=>{ if(view==='swipe'&&cur===m) renderCard(true) });
@@ -2099,9 +2135,12 @@ const statusArtikel=(m,v)=>v.inA?v:(tegelArtikelen(m,v).find(x=>x.inA)||v);
 /* onderschrift fotokaart (versie A, Sietze 9 december 2026): Blom-naam uit AFAS groot bovenaan, daaronder leverancier en
    artikel; zonder Blom-naam de artikelnaam bovenaan en 'Nog geen Blom-naam' eronder. Er wordt niets verzonnen. */
 const blomNaam=v=>v&&v.inA&&v.blom?v.blom:'';
-function capKop(art,tl,z,st){ const bn=blomNaam(art), lev=SUP?(SUP.short||SUP.name):'';
-  return '<div class="s2c1"><span class="s2bk">'+esc(bn||art.code)+'</span><span class="sst '+st.k+'">'+STAND[st.k]+'</span></div>'
-    +'<div class="s2c0">'+(bn?(lev?esc(lev)+' · ':'')+'<b>'+esc(art.code)+'</b>':'<i>Nog geen Blom-naam</i>')+(tl?' · '+esc(tl):'')+(z?' · '+ZK[z]:'')+'</div>'; }
+// de regel met leverancier, artikel en uitvoering is weg (23 december 2026, ruis): de uitvoering staat in het blokje, het artikel in de prijsbalk
+function capKop(art,st){ const bn=blomNaam(art);
+  return '<div class="s2c1"><span class="s2bk">'+esc(bn||art.code)+'</span><span class="sst '+st.k+'">'+STAND[st.k]+'</span></div>'; }
+// keuzeblokje: code, hoofdartikel, inkoop en stand staan al bij de foto en in de prijsbalk (23 december 2026: dubbel, dus weg).
+// De maat blijft alleen staan als er geen tekening met maten in het blokje staat.
+const tegelMaatRegel=(m,g,t)=>{ const mt=schets(m,g,t)?'':tegelMaat(m,t); return mt?'<span class="s2mt">'+esc(mt)+'</span>':''; };
 function cardSoortHTML(m){
   const v=m.v[curVi], G=soortModellen(m), g=G.find(x=>x.vs.includes(v))||G[0], S=soortenVan(m), si=S.indexOf(curB);
   const c0=counts(D,M), done=c0.w+c0.n, pctd=Math.floor(done/(M.length||1)*100);
@@ -2118,7 +2157,6 @@ function cardSoortHTML(m){
   const fm=leen?{code:art.code, html:'<div class="fmeld" role="note">'+FMELD_ICO+'<span><b>Let op:</b> dit is de foto van uitvoering '+esc(leen)+'. Van deze uitvoering is nog geen foto.</span></div>'}:bovenMeld(m,g,ct,pv,art,fotoMelding(m,art,pv));
   const zs=sidesOf(pv), z=sideKey(pv), src=sideImg(pv), st=tegelStand(m,ct);
   const ht=T.find(t=>t.ids.includes(g.hoofd.id))||T[0], rh=modelPrijs(m,tegelArt(m,ht)||g.hoofd);
-  const dots=s2=>'<span class="s2d">'+LABELS.map(([n,c],i)=>s2.lab[i]===1?'<i style="--lc:'+c+'" title="'+esc(n)+'"></i>':'').join('')+'</span>';
   const foto='<div class="s1k"><div class="s1foto'+((frAlle||(frDeel&&frT(ct)))?' fr':'')+(fm.html?' fm':'')+(zs.length>1?' zij':'')+'" id="sfoto">'
       +(!fotoVan(m,pv)?NOFOTO_K(pv):src?'<img src="'+src+'" alt="'+esc(m.fam+' '+art.code)+'" draggable="false">':'<span class="wait">foto laden…</span>')
       +((frAlle||(frDeel&&frT(ct)))?'<span class="frb">'+FLAM+'Brandvertragend</span>':'')
@@ -2128,16 +2166,15 @@ function cardSoortHTML(m){
       +(zs.length>1?'<div class="s1zij" role="group" aria-label="Zijde">'+zs.map(x=>'<button type="button" class="'+(x===z?'on':'')+'" data-czz="'+x+'" aria-pressed="'+(x===z)+'">'+ZK[x]+'</button>').join('')+'</div>':'')
       +fm.html
     +'</div>'
-    +'<div class="s2cap">'+capKop(art,g.tl[ct.main]||'',z,st)
+    +'<div class="s2cap">'+capKop(art,st)
       +'<div class="s2c2"><span class="eye">Labels nu</span>'+labelsNu(st.lab)+'</div></div></div>';
-  const its=T.map(t=>{ const s2=tegelStand(m,t), fr=fz.tegel[t.main], x=mvOf(m,t.main);
-    const mpx=inkTag(m,t);
+  const its=T.map(t=>{ const fr=fz.tegel[t.main], x=mvOf(m,t.main);
     return '<button type="button" class="s2c s1c'+(t===ct?' nu':'')+'" data-vi="'+m.v.indexOf(x)+'" aria-pressed="'+(t===ct)+'" title="Kies deze uitvoering">'
-      +schets(m,g,t)+'<b class="s2tt">'+esc(g.tl[t.main]||'')+'</b>'+(blomNaam(x)?'<span class="s2bn">'+esc(blomNaam(x))+'</span>':'')
-      +(T.length>4?'<span class="s1cr"><span class="s2code">'+esc(tegelCodeMaat(m,t))+(t===ht?' · Hoofdartikel':'')+'</span>'+mpx+'</span>':'<span class="s2code">'+esc(tegelCodeMaat(m,t))+(t===ht?' · Hoofdartikel':'')+'</span>'+mpx)
+      +schets(m,g,t)+'<b class="s2tt">'+esc(g.tl[t.main]||tegelCode(m,t))+'</b>'+(blomNaam(x)?'<span class="s2bn">'+esc(blomNaam(x))+'</span>':'')
+      +tegelMaatRegel(m,g,t)
       +(fr?'<span class="s2fr">'+esc(fr)+'</span>':'')
       +(frDeel&&frT(t)?'<span class="frb st">'+FLAM+'Brandvertragend</span>':'')
-      +'<span class="s2s">'+S2STAND[s2.k]+dots(s2)+'</span></button>'; }).join('');
+      +'</button>'; }).join('');
   return '<div class="fold sfold ssoort">'
     +'<div class="stitle sokop"><span class="sok"><span class="disp sn">'+esc(m.fam)+'</span> <span class="sks">'+esc(soortNaam(curB))+'</span></span>'
       +(soortTel(m,S[si],S)[1]>1?'<span class="skn">soort '+soortTel(m,S[si],S).join(' van ')+'</span>':'')
@@ -2325,7 +2362,7 @@ function belowHTML(m,v,full,opt){
     const kapA=KAPAAN&&m.sup==='artinox'?kapLos(m,v):null;   // Artinox met kap: elke regel lamp + kap, opnieuw doorgerekend
     const rows=priceRows(pk(v)).map(r=>kapA?metKap(r,kapA.ink):r).map(r=>calcRow(pk(v),r)).sort((a,b)=>((bc(a.cat)??99)-(bc(b.cat)??99))||a.b-b.b);
     const kinds=['Frame','Maat','Afwerking','Stof'];
-    const val=(p,k)=>{ const x=uParts(p.u).find(q=>q[0]===k); return x?x[1]:''; };
+    const val=(p,k)=>{ const x=uParts(p.u).find(q=>q[0]===k); return x?(opt.delen?matNl(x[1]):x[1]):''; };
     const vary=kinds.filter(k=>new Set(rows.map(p=>val(p,k))).size>1), fixed=kinds.filter(k=>!vary.includes(k)&&rows.length&&val(rows[0],k));
     const com=p=>p.cat==='COM'?((PR.m&&PR.m[v.code])||0)*PR.com:0;
     // zelfde stofgroep en precies dezelfde bedragen: één regel, met de uitvoeringen bij elkaar
@@ -2341,6 +2378,7 @@ function belowHTML(m,v,full,opt){
       +(rows.some(p=>p.cat&&bc(p.cat)==null)?'<div><span>Gestippeld</span>Blom stofgroep nog te bepalen</div>':'')
       +(PR.bcNote&&rows.some(p=>[6,7,8].includes(bc(p.cat)))?'<div><span>Let op</span>'+esc(PR.bcNote)+'</div>':'')
       +'</div></p></details>'; }
+  if(opt.delen) return {kv,ptab};
   const ps=people(); const team=ps.length?ps.map(p=>{const r=opt.soort!=null?soortRec(p.c[m.id],opt.soort):p.c[m.id]; const s=r&&r.s; const vs=s==='wel'&&r.v?m.v.filter(x=>(opt.soort==null||soortVan(m,x)===opt.soort)&&r.v[x.id]).map(x=>x.code):[];
     return '<div><span>'+esc(p.naam)+'</span>'+(s==='wel'?'<span class="tag wel">'+(anyIn(m)?'HOUDEN':'OPNEMEN')+(vs.length?' · '+esc(vs.slice(0,3).join(', '))+(vs.length>3?' +'+(vs.length-3):''):'')+'</span>':s==='niet'?'<span class="tag niet">NIET</span>':'<span class="tag open">nog geen keuze</span>')+'</div>'}).join(''):'<div class="leeg">Nog niemand heeft deze serie beoordeeld.</div>';
   // seriekaart met modellen: eerst de prijzen van de getoonde uitvoering, dan de specificaties, daarna de hele berekening
@@ -2351,10 +2389,10 @@ function belowHTML(m,v,full,opt){
     ${opt.prijsBox||''}
     ${opt.prijsBox?spec:''}
     ${full?'<details class="box" id="hbBox"'+(prOpen?' open':'')+'><summary>Hele berekening <span>bruto · condities · transport</span></summary>'+full+'</details>':''}
-    ${opt.prijsBox?'':spec}
-    ${ptab}
-    ${opt.soort!=null?'<details class="box steam2"><summary>Keuzes van het team <span>'+(ps.filter(p=>{ const r=soortRec(p.c[m.id],opt.soort); return r&&r.s; }).length||'nog geen')+' keuze'+(ps.filter(p=>{ const r=soortRec(p.c[m.id],opt.soort); return r&&r.s; }).length===1?'':'s')+'</span></summary><div class="team">'+team+'</div></details>':'<section class="steam"><span class="eye">Keuzes van het team</span><div class="team">'+team+'</div></section>'}
-    ${v.url?'<section class="links"><a href="'+esc(v.url)+'" target="_blank" rel="noopener"><b>Productpagina '+esc(SUP.short||SUP.name)+'</b><span>'+esc((v.url.match(/^https?:\/\/(?:www\.)?([^\/]+)/)||[])[1]||'')+' <i aria-hidden="true">↗</i></span></a></section>':''}
+    ${opt.prijsBox||opt.inRegel?'':spec}
+    ${opt.inRegel?'':ptab}
+    ${opt.geenTeam?'':opt.soort!=null?'<details class="box steam2"><summary>Keuzes van het team <span>'+(ps.filter(p=>{ const r=soortRec(p.c[m.id],opt.soort); return r&&r.s; }).length||'nog geen')+' keuze'+(ps.filter(p=>{ const r=soortRec(p.c[m.id],opt.soort); return r&&r.s; }).length===1?'':'s')+'</span></summary><div class="team">'+team+'</div></details>':'<section class="steam"><span class="eye">Keuzes van het team</span><div class="team">'+team+'</div></section>'}
+    ${v.url&&!(window.BLOM_LINK_UIT&&window.BLOM_LINK_UIT.has(v.url))?'<section class="links"><a href="'+esc(v.url)+'" target="_blank" rel="noopener"><b>Productpagina '+esc(SUP.short||SUP.name)+'</b><span>'+esc((v.url.match(/^https?:\/\/(?:www\.)?([^\/]+)/)||[])[1]||'')+' <i aria-hidden="true">↗</i></span></a></section>':''}
   </div>`;
 }
 // seriekaart met modellen: naar de vorige of volgende uitvoering (tegel) van de serie
@@ -2533,6 +2571,11 @@ const SCHETS={};
 function schetsLev(){ return !!(OPL_C&&SUP&&window.STIPPELLIJN&&(window.BLOM_TEKEN||{})[SUP.id]); }
 function schetsMaat(m,v){ const L=window.BLOM_TEKEN[SUP.id], F=(window.BLOM_MAATF||{})[SUP.id]||{}; if(L[v.code]) return L[v.code]; const f=F[v.code]; if(!f||!f.b||!f.h) return null;
   const z=m.v.map(x=>L[x.code]).filter(Boolean), md=new Set(z.map(x=>x.model)); if(md.size!==1) return null; return {model:z[0].model,b:f.b,d:f.d,h:f.h,zh:f.zh,schaal:z[0].schaal,arm:z[0].model==='damien'?2:undefined,n:z[0].model==='damien'?2:undefined}; }
+// kleine tekening zonder maten voor de lijst; zonder tekening de foto van de uitvoering zelf
+function schetsKlein(m,g,t){ const xs=t.ids.map(id=>mvOf(m,id)).filter(Boolean), v=schetsLev()?xs.find(x=>schetsMaat(m,x)):null;
+  if(v){ const k=SUP.id+'|klein|'+v.code; if(!SCHETS[k]){ const A=g.vs.map(x=>schetsMaat(m,x)).filter(Boolean), sv=STIPPELLIJN.teken(Object.assign({},schetsMaat(m,v),{kaal:1,maten:false,schaal:Math.max(...A.map(x=>x.b)),top:Math.max(...A.map(x=>x.h))})); SCHETS[k]=sv?'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(sv):'-'; }
+    if(SCHETS[k]!=='-') return '<img src="'+SCHETS[k]+'" alt="Schematische tekening" draggable="false">'; }
+  const f=xs.find(x=>fotoVan(m,x)&&!x.tek&&img(x.img)); return f?'<img src="'+img(f.img)+'" alt="'+esc(f.code)+'" draggable="false">':''; }
 function schets(m,g,t){ if(!schetsLev()) return ''; const xs=t.ids.map(id=>mvOf(m,id)).filter(Boolean), v=xs.find(x=>schetsMaat(m,x));
   if(!v) return g.tiles.some(q=>q.ids.some(id=>{ const x=mvOf(m,id); return x&&schetsMaat(m,x); }))?'<span class="schets leeg">Nog geen tekening</span>':'';
   const k=SUP.id+'|'+v.code; if(!SCHETS[k]){ const A=g.vs.map(x=>schetsMaat(m,x)).filter(Boolean), b=Math.max(...A.map(x=>x.b)); const s=STIPPELLIJN.teken(Object.assign({},schetsMaat(m,v),{kaal:1,schaal:Math.max(b,115),top:Math.max(...A.map(x=>x.h))})); SCHETS[k]=s?'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s):'-'; }
@@ -2544,7 +2587,7 @@ function bovenFoto(m,g,ct,pv){ if(!schetsLev()||(fotoVan(m,pv)&&!pv.tek)) return
 function bovenMeld(m,g,ct,pv,art,fm){ const t=g.tiles.find(x=>x.ids.includes(pv.id)); if(!schetsLev()||pv.tek||!t||t===ct) return fm;
   return {code:art.code, html:'<div class="fmeld ftek" role="note"><span>Op de foto: <b>'+esc(g.tl[t.main]||pv.code)+'</b>. Gekozen: <b>'+esc(g.tl[ct.main]||art.code)+'</b></span></div>'}; }
 let ovWoordenP=null;
-function ovWoorden(){ return ovWoordenP||(ovWoordenP=fetch('js/woordenlijst-keuzes.json',{cache:'no-cache'}).then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); }).then(x=>{ window.BLOM_WOORDEN=x; return fetch('js/niet-op-beeldbank.json',{cache:'no-cache'}).then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); }); }).then(x=>{ window.BLOM_NIET_BB=x.niet||{}; return fetch('js/foto-bij-uitvoering.json',{cache:'no-cache'}).then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); }); }).then(x=>{ window.BLOM_FOTO_BIJ=x.foto||{}; }).catch(e=>{ ovWoordenP=null; console.warn('[woordenlijst]',e); })); }
+function ovWoorden(){ return ovWoordenP||(ovWoordenP=fetch('js/woordenlijst-keuzes.json',{cache:'no-cache'}).then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); }).then(x=>{ window.BLOM_WOORDEN=x; return fetch('js/niet-op-beeldbank.json',{cache:'no-cache'}).then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); }); }).then(x=>{ window.BLOM_NIET_BB=x.niet||{}; return fetch('js/links-werken-niet.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}); }).then(x=>{ window.BLOM_LINK_UIT=new Set(x.links||[]); return fetch('js/foto-bij-uitvoering.json',{cache:'no-cache'}).then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); }); }).then(x=>{ window.BLOM_FOTO_BIJ=x.foto||{}; }).catch(e=>{ ovWoordenP=null; console.warn('[woordenlijst]',e); })); }
 if(ovAan()) ovWoorden();   // alvast ophalen, dan is de lijst er als een leverancier opent
 // kopie van de series met alleen de artikelen die online staan; m.weg = de rest (id en soort), zodat eerdere keuzes daarop bewaard blijven
 function ovAlleenOnline(ms){ const niet=new Set((window.BLOM_NIET_BB||{})[SUP.id]||[]);   // online in AFAS, maar niet op de beeldbank (js/niet-op-beeldbank.json)
@@ -2772,6 +2815,7 @@ function skipSerie(m){ const S=soortenVan(m); if(!S) return; if(!confirm('Alle '
 document.addEventListener('keydown',e=>{ if(e.target.closest('input,select,textarea')||!$('zoom').hidden||!$('nameModal').hidden||!$('resetModal').hidden||!$('form').hidden||!$('menu').hidden) return; if(view!=='swipe'||!cur) return;
   if(e.metaKey||e.ctrlKey||e.altKey) return;
   if(OV&&e.key==='Enter'&&e.target.closest('#sSwipe button')) return;
+  if(S2&&eenAan()) return;   // één scherm: stap 2 heeft zijn eigen sneltoetsen
   // sneltoetsen op het beginscherm van een serie: Enter = houden/opnemen, Delete = niet, Backspace = vorige
   if(e.key==='Enter'){ e.preventDefault(); e.stopImmediatePropagation(); if(!$('bYes').disabled) $('bYes').click(); return; }   // niet doorgeven: anders keurt het swipescherm meteen de eerste kaart goed
   if(e.key==='Delete'){ e.preventDefault(); if(!$('bNo').disabled) $('bNo').click(); return; }
@@ -3001,8 +3045,6 @@ function modelZet(mu,id){ modelTegel(mu,id).ids.forEach(i=>{ const x=F.vs[i]||(F
 const mpTxt2=x=>(x<-0.004?'− ':'+ ')+eur(Math.abs(x));
 // op de tegel: de goedkoopste netto inkoop van die tegel, de laagste vanaf-inkoop over alle afwerkingen in de tegel (57-92/1 beuken en 57-92/1N walnoot)
 // zelfde bron en regel als het prijslint (modelPrijs): de vanaf-regel uit de prijslijst, zonder eigen stof of leder (COM, COL, COF)
-const tegelInk=(m,t)=>{ if(!PRIJS()||prState!=='ok') return null; let b=null; t.ids.forEach(id=>{ const x=mvOf(m,id), r=x&&modelPrijs(m,x); if(r&&r[3]!=null&&(b==null||r[3]<b)) b=r[3]; }); return b; };
-const inkTag=(m,t)=>{ const x=tegelInk(m,t); return x!=null?'<em class="mmp"><span>ink. vanaf</span> <span>'+eur(x).replace(' ','\u00a0')+'</span></em>':''; };
 // de foto van een tegel: het artikel uit die tegel met de beste foto (eigen foto gaat voor een foto van internet of van een ander artikel)
 const FOTO_RANK={exact:4,fin:3,base:2,bekl:2,web:1};
 function tegelFoto(m,t,cur){ const rk=v=>fotoVan(m,v)?(FOTO_RANK[v.imgq]||0):-1; let best=cur; (t?t.ids:[]).forEach(id=>{ const v=mvOf(m,id); if(v&&rk(v)>rk(best)) best=v; }); return best; }
@@ -3555,9 +3597,43 @@ $('fSave').onclick=()=>{ if(!F) return; const m=F.m;
    Eigen scherm dat zonder scrollen past: foto met prijsblok, uitvoeringen als raster (twee kenmerken) of tegels,
    en onderin één zichtbaarheid en vijf labels voor alle gekozen uitvoeringen van de soort (g:[]). */
 var S2=null;
+let S2LIJST=ls.get('blom-ck-s2lijst')!=='0';   // één scherm: uitvoeringen als lijst (standaard) of als blokjes
+// breedte × diepte × hoogte uit de prijslijst: alleen in de tooltip van een regel, geen eigen kolom
+// materiaal uit de prijslijst in gewoon Nederlands (js/woordenlijst-keuzes.json, lijst materialen); onbekend blijft zoals de leverancier het noemt
+const matNl=x=>cap(ovWoord(HOUT_NL[x]||String(x||''),'materialen'));
+// uitklap van een regel in de lijst: prijzen, specificaties en de uitvoeringen (frame, afwerking, maat, artikelen) van deze ene uitvoering
+function s2Opties(m,t){ const vs=t.ids.map(id=>mvOf(m,id)).filter(Boolean), uit=[], een={};
+  if(vs.length>1) uit.push({kop:'Artikelen',rijen:vs.map(x=>({n:x.fin?matNl(x.fin):x.code,sub:x.fin?x.code:'',r:modelPrijs(m,x)}))});
+  if(prState==='ok') ['Frame','Afwerking','Maat'].forEach(k=>{ const per=new Map(); vs.forEach(x=>priceRows(pk(x)).forEach(q=>{ const u=uParts(PR.u?PR.u[q[1]]:'').find(z=>z[0]===k); if(!u) return; const n=matNl(u[1]); if(!per.has(n)) per.set(n,[]); per.get(n).push(q); }));
+    if(per.size===1) een[k]=[...per.keys()][0];
+    if(per.size>1) uit.push({kop:k,rijen:[...per].map(([n,rs])=>{ const nc=rs.filter(q=>!EIGEN(q[0])), L=(nc.length?nc:rs).filter(q=>q[5]!=null); return {n,sub:'',r:L.length?L.reduce((a,b)=>b[5]<a[5]?b:a):null}; })}); });
+  return {uit,een}; }
+function s2Paneel(m,g,t){ const v=tegelArt(m,t)||mvOf(m,t.main), D=belowHTML(m,v,'',{zonderOmschrijving:true,delen:true}), O=s2Opties(m,t), tabs=[PRIJS()?['prijs','Prijzen']:null,['spec','Specificaties'],O.uit.length?['uitv','Uitvoeringen']:null].filter(Boolean);
+  const tab=tabs.some(x=>x[0]===S2.tab)?S2.tab:tabs[0][0]; let h='';
+  if(tab==='prijs') h=D.ptab?D.ptab.replace(/^<details[^>]*><summary>[\s\S]*?<\/summary>/,'').replace(/<\/details>$/,''):'<p>'+(prState==='wait'?'Prijzen laden…':'De prijslijst geeft geen prijs voor deze uitvoering.')+'</p>';
+  else if(tab==='uitv') h=O.uit.map(o=>'<h4>'+o.kop+'</h4><table class="s2ut"><thead><tr><th>'+(o.kop==='Artikelen'?'Artikel':'Keuze')+'</th>'+(PRIJS()?'<th class="r">Inkoop vanaf</th><th class="r">Verkoop vanaf</th>':'')+'</tr></thead><tbody>'+o.rijen.map(x=>'<tr><td>'+esc(x.n)+(x.sub?'<small>'+esc(x.sub)+'</small>':'')+'</td>'+(PRIJS()?'<td class="r">'+(x.r&&x.r[3]?eur(x.r[3]):'–')+'</td><td class="r"><b>'+(x.r&&x.r[5]?eur(x.r[5]):'–')+'</b></td>':'')+'</tr>').join('')+'</tbody></table>').join('');
+  else { const MT=['Maten','Breedte','Zitbreedte','Diepte','Zitdiepte','Zithoogte','Armleuninghoogte','Hoogte','Herkomst maten','Stofmetrage','Gewicht'], AR=['AFAS-nummer','Naam bij Blom','Prijslijst','Bron omschrijving','Opmerking prijslijst'];
+    const kv=D.kv.filter(x=>!['Artikelen in de serie','Afwerkingen'].includes(x[0])&&!(x[0]==='Opmerking prijslijst'&&/^Met AI gezocht/.test(x[1]))).map(x=>x[0]==='Afwerking'&&v.fin?['Afwerking',esc(matNl(v.fin))]:x[0]==='Product'?['Soort',x[1]]:x);
+    Object.entries(O.een).forEach(([k,n])=>{ if(!kv.some(x=>x[0]===k)) kv.push([k,esc(n)]); });
+    const blok=(kop,L)=>L.length?'<h4>'+kop+'</h4><div class="kv">'+L.map(([a,b])=>'<div><span>'+a+'</span><span>'+b+'</span></div>').join('')+'</div>':'';
+    h=(v.desc?'<p>'+esc(v.desc)+'</p>':'')+blok('Product',kv.filter(x=>!MT.includes(x[0])&&!AR.includes(x[0])))+blok('Afmetingen',kv.filter(x=>MT.includes(x[0])))+blok('Artikel',[['Code leverancier',esc(v.code)],...kv.filter(x=>AR.includes(x[0]))]); }
+  return '<div class="s2pn" id="s2pn" role="region" aria-label="Details '+esc(g.tl[t.main]||v.code)+'"><div class="s2pt" role="tablist">'+tabs.map(([k,n])=>'<button type="button" role="tab" data-s2pt="'+k+'" aria-selected="'+(k===tab)+'" class="'+(k===tab?'on':'')+'">'+n+'</button>').join('')+'</div>'+h+'</div>'; }
+// lijst: vak van de tekening, zo dat ook de laagste uitvoering minstens TEK_MIN pixels hoog is (afspraak 23 december 2026); alle tekeningen van een soort op dezelfde schaal
+const TEK_MIN=42;
+function s2Vak(m,g){ const A=schetsLev()?g.vs.map(x=>schetsMaat(m,x)).filter(x=>x&&x.b&&x.h):[]; if(!A.length) return '';
+  const b=Math.max(...A.map(x=>x.b)), hs=A.map(x=>x.h), k=TEK_MIN/Math.min(...hs); return ' style="--tekw:'+Math.ceil(b*1.03*k)+'px;--tekh:'+Math.ceil((Math.max(...hs)+b*.03)*k)+'px"'; }
+function s2Maten(m,v){ const d=v.dim||[], sm=schetsLev()?schetsMaat(m,v):null, a=[d[0]!=null?d[0]:sm&&sm.b,d[2],d[6]!=null?d[6]:sm&&sm.h]; return a.some(x=>x!=null)?a.map(x=>x!=null?fmt(x):'–').join(' × '):(v.maatk||'–'); }
+// één scherm: het kiezen van uitvoeringen (stap 2) is meteen het beoordeelscherm, zonder aparte stap 1 ervoor. Aan in test sinds 23 december 2026 (akkoord gebruiker), in live uit; de lokale testkopie kan het uitzetten met BLOM_EENSCHERM false.
+const eenAan=()=>EENSCHERM&&modelAan();
+function eenTop(){ $('s2').style.setProperty('--eentop',Math.round($('main').getBoundingClientRect().top)+'px'); }
+function eenOpen(m){ $('s2').classList.add('een'); $('s2').inert=false; eenTop(); if(S2&&S2.m===m&&S2.b===curB){ $('s2').hidden=false; renderS2(); return; } eenConcept(); openS2(m,curB); }
+function eenConcept(){ if(!S2||!S2.start) return; const k=s2cKey(S2.m,S2.b), nu=s2Stand(); if(nu!==S2.start) S2C[k]=Object.assign(JSON.parse(nu),{t:new Date().toISOString()}); else delete S2C[k]; saveS2c(); }
+function eenDicht(){ const s=$('s2'); if(!s.classList.contains('een')) return; eenConcept(); S2=null; s.hidden=true; s.inert=false; s.classList.remove('een'); }
+window.addEventListener('resize',()=>{ if($('s2').classList.contains('een')) eenTop(); });
 function openS2(m,b){ const g=alleModellen(m).find(x=>x.basis===b); if(!g) return openForm(m,b);
   const SR=soortRec(D[m.id],b), prev=SR&&SR.s==='wel'?SR:null, sel={};
-  g.tiles.forEach(t=>{ sel[t.main]=!!prev&&t.ids.some(id=>vStatus(prev,{id})==='wel'); });
+  const allesAan=eenAan()&&!(SR&&SR.s);   // één scherm: nog geen keuze, dan staat alles aan en vink je uit wat weg kan (gebruiker, 23 december 2026)
+  g.tiles.forEach(t=>{ sel[t.main]=allesAan||!!prev&&t.ids.some(id=>vStatus(prev,{id})==='wel'); });
   let oc=null, lab=[0,0,0,0,0];
   if(prev){ const k=g.tiles.flatMap(t=>t.ids).find(id=>vStatus(prev,{id})==='wel'), e=prev.oc?{oc:prev.oc,lab:prev.lab}:(k?effOf(prev,k):{}); oc=e.oc||null; if(e.lab) lab=e.lab.map(x=>x?1:0); }
   else { const cnt={}; g.vs.filter(v=>v.inA).forEach(v=>{ const k=sigOf(afasOc(v),labOf(v)); cnt[k]=(cnt[k]||0)+1; }); const top=Object.keys(cnt).sort((a,c)=>cnt[c]-cnt[a])[0]; if(top){ const [o,l]=top.split('|'); oc=o; lab=[...l].map(Number); } }
@@ -3581,7 +3657,7 @@ function s2Raster(g){ const P=g.tiles.map(t=>({t,p:String(g.tl[t.main]||'').spli
   if(P.length*2<rows.length*cols.length) return null;
   return {rows, cols, cell, rk:s2Koppen(rows), ck:s2Koppen(cols)}; }
 const S2STAND={klant:'Klanten',intern:'Intern',niet:'Niet online',geen:'Niet in AFAS'};
-function renderS2(alleenHtml){ if(!S2) return; if(!S2.uz) S2.uz=[]; const {m,b,g}=S2, S=soortenVan(m), si=S.indexOf(b), pl=soortPl(b), plk=pl.toLowerCase(), T=g.tiles;
+function renderS2(alleenHtml){ if(!S2) return; if(!S2.uz) S2.uz=[]; const een=!alleenHtml&&eenAan(), {m,b,g}=S2, S=soortenVan(m), si=S.indexOf(b), pl=soortPl(b), plk=pl.toLowerCase(), T=g.tiles;
   const ct=T.find(t=>t.main===S2.cur)||T[0], art=tegelArt(m,ct)||mvOf(m,ct.main), pv=bovenFoto(m,g,ct,tegelFoto(m,ct,art)), fm=bovenMeld(m,g,ct,pv,art,fotoMelding(m,art,pv)), src=sideImg(pv), z=sideKey(pv);
   const frT=t=>!!frLabel(t.ids.map(id=>mvOf(m,id)).filter(Boolean)), frN=T.filter(frT).length, frAlle=frN>0&&frN===T.length, frDeel=frN>0&&!frAlle;
   const fz=frameRegels(m,g), ht=T.find(t=>t.ids.includes(g.hoofd.id))||T[0], rh=modelPrijs(m,tegelArt(m,ht)||g.hoofd);
@@ -3590,21 +3666,35 @@ function renderS2(alleenHtml){ if(!S2) return; if(!S2.uz) S2.uz=[]; const {m,b,g
   const st=tegelStand(m,ct), labNu=LABELS.filter((x,i)=>st.lab[i]===1).map(x=>x[0]);
   const dots=s2=>'<span class="s2d">'+LABELS.map(([n,c],i)=>s2.lab[i]===1?'<i style="--lc:'+c+'" title="'+esc(n)+'"></i>':'').join('')+'</span>';
   // uitzonderingsstand (S2.um): het vinkvak kiest voor de uitzondering (oranje vak met U); alleen aangevinkte uitvoeringen kunnen
-  const cel=(t,titel)=>{ const on=!!S2.sel[t.main], s2=tegelStand(m,t), fr=fz.tegel[t.main], um=S2.um, inU=!!(um&&um.sel[t.main]), ui=S2.uz.findIndex(u=>u.tiles.includes(t.main)), uz=ui>=0?S2.uz[ui]:null;
+  const cel=(t,titel)=>{ const on=!!S2.sel[t.main], fr=fz.tegel[t.main], um=S2.um, inU=!!(um&&um.sel[t.main]), ui=S2.uz.findIndex(u=>u.tiles.includes(t.main)), uz=ui>=0?S2.uz[ui]:null;
     const tl2=g.tl[t.main]||'';
     return '<div class="s2c'+(t===ct?' nu':'')+(um&&!on?' uzx':'')+(inU?' uzk':'')+'" data-s2t="'+esc(t.main)+'" role="button" tabindex="0" aria-pressed="'+(t===ct)+'" title="Op de foto: '+esc(tl2)+'">'
       +(um?'<button type="button" class="s2kb uzb" data-s2k="'+esc(t.main)+'" role="checkbox" aria-checked="'+inU+'"'+(on?'':' disabled')+' aria-label="'+esc(tl2+' '+tegelCode(m,t))+' in de uitzondering"><i class="s2k">'+(inU?'U':'')+'</i></button>'
         :'<button type="button" class="s2kb" data-s2k="'+esc(t.main)+'" role="checkbox" aria-checked="'+on+'" aria-label="'+esc(tl2+' '+tegelCode(m,t))+' houden"><i class="s2k">'+(on?CK:'')+'</i></button>')
       +schets(m,g,t)
-      +(titel?'<b class="s2tt">'+esc(tl2)+'</b>'+(blomNaam(mvOf(m,t.main))?'<span class="s2bn">'+esc(blomNaam(mvOf(m,t.main)))+'</span>':'')+'<span class="s2code">'+esc(tegelCodeMaat(m,t))+(t===ht?' · Hoofdartikel':'')+'</span>'
-        :'<span class="s2code">'+esc(tegelCode(m,t))+'</span>'+(tegelMaat(m,t)?'<span class="s2mt">'+esc(tegelMaat(m,t))+'</span>':'')+(t===ht?'<span class="s2hf">Hoofdartikel</span>':''))
-      +inkTag(m,t)
+      +(titel?'<b class="s2tt">'+esc(tl2||tegelCode(m,t))+'</b>'+(blomNaam(mvOf(m,t.main))?'<span class="s2bn">'+esc(blomNaam(mvOf(m,t.main)))+'</span>':'')
+        :R?'':'<span class="s2code">'+esc(tegelCode(m,t))+'</span>')
+      +tegelMaatRegel(m,g,t)
       +(fr&&(titel||R)?'<span class="s2fr">'+esc(fr)+'</span>':'')
       +(frDeel&&frT(t)?'<span class="frb st">'+FLAM+(titel||R?'Brandvertragend':'')+'</span>':'')
-      +'<span class="s2s">'+S2STAND[s2.k]+dots(s2)+'</span>'
       +(uz?'<span class="s2uz" title="Uitzondering: eigen zichtbaarheid en labels">afwijkend · '+(S2STAND[uz.oc]||'')+dots(uz)+'</span>':'')+'</div>'; };
-  const R=s2Raster(g);
-  const keuze=R?'<div class="s2g" style="grid-template-columns:auto repeat('+R.cols.length+',minmax(0,1fr))">'
+  // lijst: alles van een uitvoering op één regel. Wat bij alle uitvoeringen gelijk is (bijvoorbeeld 'Met armleuningen') staat in de kop, niet op elke regel
+  const nmD=T.map(t=>String(g.tl[t.main]||tegelCode(m,t)).split(' · ')), alg=T.length>1?nmD[0].filter(x=>nmD.every(p=>p.includes(x))&&nmD.every(p=>p.length>1)):[], algOk=nmD.every(p=>p.some(x=>!alg.includes(x)));
+  // afmetingen (b 61 cm) uit de naam, behalve als uitvoeringen daardoor gelijk worden: dan is de maat juist het verschil
+  const kn=nmD.map(p=>algOk?p.filter(x=>!alg.includes(x)):p), zm=kn.map(p=>p.filter(x=>!/^(b|h|d|zithoogte) [\d.,–-]+ cm$/i.test(x))), kn2=zm.every(p=>p.length)&&new Set(zm.map(p=>p.join('·'))).size===new Set(kn.map(p=>p.join('·'))).size?zm:kn;
+  const vA=t=>tegelArt(m,t)||mvOf(m,t.main);
+  const rij=(t,ti)=>{ const on=!!S2.sel[t.main], um=S2.um, inU=!!(um&&um.sel[t.main]), uz=S2.uz.find(u=>u.tiles.includes(t.main)), v=vA(t), nm=nmD[ti].join(' · '), kort=cap(kn2[ti].join(' · ')), fr=fz.tegel[t.main];
+    const extra=[fr||'',frDeel&&frT(t)?'brandvertragend':'',uz?'uitzondering: '+(S2STAND[uz.oc]||'').toLowerCase():''].filter(Boolean).join(' · '), vol=[nm,extra,blomNaam(v),v.code,s2Maten(m,v),v.desc].filter(Boolean).join(' · ');
+    const pr=PRIJS()&&prState==='ok'?modelPrijs(m,v):null, vk=pr&&pr[5]?eur(pr[5]):'–', ink=pr&&pr[3]?eur(pr[3]):'–';
+    return '<div class="s2r'+(t===ct?' nu':'')+(um&&!on?' uzx':'')+(inU?' uzk':'')+'" data-s2t="'+esc(t.main)+'" role="button" tabindex="0" aria-pressed="'+(t===ct)+'" title="'+esc(vol)+'">'
+      +'<button type="button" class="s2x" data-s2x="'+esc(t.main)+'" aria-expanded="'+(S2.open===t.main)+'" aria-label="Prijzen en specificaties van '+esc(nm)+'" title="Prijzen, specificaties en uitvoeringen"><i>›</i></button>'
+      +'<span class="s2rs">'+(schetsKlein(m,g,t)||'<i>Geen foto</i>')+'</span><span class="s2rn">'+esc(kort+(extra?' · '+extra:''))+'</span>'
+      +(PRIJS()?'<span class="s2rp s2ri">'+ink+'</span><b class="s2rp">'+vk+'</b>':'')
+      +(um?'<button type="button" class="s2kb uzb" data-s2k="'+esc(t.main)+'" role="checkbox" aria-checked="'+inU+'"'+(on?'':' disabled')+' aria-label="'+esc(nm)+' in de uitzondering"><i class="s2k">'+(inU?'U':'')+'</i></button>'
+        :'<button type="button" class="s2kb" data-s2k="'+esc(t.main)+'" role="checkbox" aria-checked="'+on+'" aria-label="'+esc(nm)+' houden"><i class="s2k">'+(on?CK:'')+'</i></button>')+'</div>'+(S2.open===t.main?s2Paneel(m,g,t):''); };
+  const rijKop='<div class="s2rk"><span></span><span></span><span>'+(algOk&&alg.length?esc(cap(alg.join(' · '))):'Uitvoering')+'</span>'+(PRIJS()?'<span class="s2rp s2ri">Inkoop</span><span class="s2rp">Verkoop</span>':'')+'<span></span></div>';
+  const lijst=een&&S2LIJST, R=s2Raster(g);
+  const keuze=lijst?'<div class="s2l'+(PRIJS()?'':' gp')+'"'+s2Vak(m,g)+'>'+rijKop+T.map(rij).join('')+'</div>':R?'<div class="s2g" style="grid-template-columns:auto repeat('+R.cols.length+',minmax(0,1fr))">'
       +(R.ck.kop?'<span></span><span class="s2gkop" style="grid-column:span '+R.cols.length+'">'+esc(R.ck.kop)+'</span>':'')
       +'<span class="s2h s2hr">'+esc(R.rk.kop)+'</span>'+R.ck.ks.map(k=>'<span class="s2h">'+esc(k)+'</span>').join('')
       +R.rows.map((rw,i)=>'<span class="s2h s2hr">'+esc(R.rk.ks[i])+'</span>'+R.cols.map(c=>{ const t=R.cell[rw+'\u0001'+c]; return t?cel(t,false):'<span class="s2c leeg" aria-hidden="true"></span>'; }).join('')).join('')+'</div>'
@@ -3615,16 +3705,21 @@ function renderS2(alleenHtml){ if(!S2) return; if(!S2.uz) S2.uz=[]; const {m,b,g
   const UZBTN='<div class="s2btn uzk2"><button type="button" class="dno" id="s2UzNee">Annuleren</button><button type="button" class="dyes" id="s2UzOk"'+(un?'':' disabled')+'>'+(un?OK(18):'')+'Uitzondering klaar · '+un+'</button></div>';
   const UZL=!S2.um&&S2.uz.length?'<div class="s2uzl">'+S2.uz.map((u,i)=>{ const ls=LABELS.filter((x,j)=>u.lab[j]===1).map(x=>x[0]).join(', ');
       return '<span><b>Uitzondering</b> · '+esc(u.tiles.map(mn=>{ const tt=T.find(x=>x.main===mn); return tt?tegelCode(m,tt):mn; }).join(', '))+' · '+(S2STAND[u.oc]||'')+(ls?' · '+esc(ls):'')+'<button type="button" data-s2uzx="'+i+'" aria-label="Uitzondering weghalen" title="Uitzondering weghalen">✕</button></span>'; }).join('')+'</div>':'';
-  const spec=belowHTML(m,art,'',{zonderOmschrijving:true,alleenSpec:true}).replace('<details class="box">','<details class="box s2spec"'+(S2.spec?' open':'')+'>');
-  const H='<div class="s2h0"><button type="button" class="s2back" id="s2Back" aria-label="Terug naar stap 1">‹</button><b>'+esc(m.fam)+' <span>'+esc(soortNaam(b))+'</span></b>'+(soortTel(m,S[si],S)[1]>1?'<span class="s2n">soort '+soortTel(m,S[si],S).join(' van ')+'</span>':'')+'</div>'
-    +'<div class="s2b" id="s2b">'
+  const spec=belowHTML(m,art,'',een?{zonderOmschrijving:true,prijsBox:'',soort:b,inRegel:S2LIJST,geenTeam:true}:{zonderOmschrijving:true,alleenSpec:true}).replace('<details class="box">','<details class="box s2spec"'+(S2.spec?' open':'')+'>');
+  const c0=een?counts(D,M):null, done=c0?c0.w+c0.n:0, zs=een?sidesOf(pv):[], terug=S2.hist.length||(een&&hist.length);
+  const kiesTxt=S2.um?'Kies de '+esc(plk)+' voor de uitzondering':'Kies de '+esc(plk)+' die je houdt', fzk=kopKenm(g,fz)||fz.kop;   // één scherm: deze opdracht staat bovenaan in de kop
+  const H='<div class="s2h0">'+(een?'':'<button type="button" class="s2back" id="s2Back" aria-label="Terug naar stap 1">‹</button>')+(een?'<div class="s2hk">':'')+'<b>'+esc(m.fam)+' <span>'+esc(soortNaam(b))+'</span></b>'+(een?'<small>'+kiesTxt+'</small></div>':'')+(soortTel(m,S[si],S)[1]>1?'<span class="s2n">soort '+soortTel(m,S[si],S).join(' van ')+'</span>':'')
+      +(een?'<span class="sprog"><span>serie '+Math.min(done+1,M.length)+'/'+M.length+' · <b>'+Math.floor(done/(M.length||1)*100)+'%</b></span>'+(S.length>1?'<button type="button" class="sskip" id="s2Skip">Hele serie overslaan</button>':'')+'</span>':'')+'</div>'
+    +'<div class="s2b" id="s2b">'+(een?vergelijkHTML():'')
       +'<div class="s1k"><div class="s2foto'+((frAlle||(frDeel&&frT(ct)))?' fr':'')+(fm.html?' fm':'')+'" id="s2foto">'+(!fotoVan(m,pv)?NOFOTO_K(pv):src?'<img src="'+src+'" alt="'+esc(m.fam+' '+art.code)+'" draggable="false">':'<span class="wait">foto laden…</span>')+kapKnop(m)
         +((frAlle||(frDeel&&frT(ct)))?'<span class="frb">'+FLAM+'Brandvertragend</span>':'')
-        +(T.length>1?'<button type="button" class="mar l" data-s2n="-1" aria-label="Vorige uitvoering">‹</button><button type="button" class="mar r" data-s2n="1" aria-label="Volgende uitvoering">›</button>':'')+fm.html+'</div>'
-      +'<div class="s2cap">'+capKop(art,g.tl[ct.main]||'',z,st)
+        +(T.length>1?'<button type="button" class="mar l" data-s2n="-1" aria-label="Vorige uitvoering">‹</button><button type="button" class="mar r" data-s2n="1" aria-label="Volgende uitvoering">›</button>':'')
+        +(een&&src?'<button type="button" class="dzoom" id="s2Groot" aria-label="Foto vergroten" title="Foto vergroten">'+ZOOMICO+'</button>':'')
+        +(zs.length>1?'<div class="s1zij" role="group" aria-label="Zijde">'+zs.map(x=>'<button type="button" class="'+(x===z?'on':'')+'" data-s2z="'+x+'" aria-pressed="'+(x===z)+'">'+ZK[x]+'</button>').join('')+'</div>':'')+fm.html+'</div>'
+      +'<div class="s2cap">'+capKop(art,st)
         +'<div class="s2c2"><span class="eye">Labels nu</span>'+(labNu.length?esc(labNu.join(', ')):'geen')+'</div></div></div>'
-      +'<div class="s2kies"><div class="mlh"><span class="eye">'+(S2.um?'Kies de '+esc(plk)+' voor de uitzondering':'Kies de '+esc(plk)+' die je houdt')+'</span>'+((kopKenm(g,fz)||fz.kop)?'<span class="sfz">'+esc(kopKenm(g,fz)||fz.kop)+'</span>':'')+'</div>'+keuze
-        +'<p class="mcap">'+(keuze.includes('<img src="data:image/svg')?'Vink rechtsboven aan wat je houdt. De tekeningen zijn schematisch: maten kloppen, details zijn geschat.':'Vink rechtsboven aan wat je houdt; tik op een tegel om die '+esc(soortNaam(b))+' op de foto te zien.')+'</p></div>'
+      +'<div class="s2kies">'+(een&&!fzk?'':'<div class="mlh"><span class="eye">'+(een?'Uitvoeringen':kiesTxt)+'</span>'+(fzk?'<span class="sfz">'+esc(fzk)+'</span>':'')+'</div>')+keuze
+        +'<p class="mcap">'+(keuze.includes('<img src="data:image/svg')?(een?'Vink '+(lijst?'rechts':'rechtsboven')+' uit wat je niet houdt':'Vink rechtsboven aan wat je houdt')+'. '+(lijst?'De tekeningen zijn schematisch en onderling op schaal.':'De tekeningen zijn schematisch: maten kloppen, details zijn geschat.'):(een?'Vink '+(lijst?'rechts':'rechtsboven')+' uit wat je niet houdt':'Vink rechtsboven aan wat je houdt')+'; tik op een '+(lijst?'regel':'tegel')+' om die '+esc(soortNaam(b))+' op de foto te zien.')+'</p></div>'
       +spec
     +'</div>'
     +'<div class="s2f'+(S2.um?' uzm':'')+'">'+(PRIJS()&&!S2.um?'<div class="pbar s2lint">'+lintHTML(m,art)+'</div>':'')
@@ -3633,7 +3728,7 @@ function renderS2(alleenHtml){ if(!S2) return; if(!S2.uz) S2.uz=[]; const {m,b,g
       +'<div class="dseg" role="group" aria-label="Zichtbaarheid">'+[['niet','Niet online'],['intern','Intern'],['klant','Klanten']].map(([o,l])=>'<button type="button" class="'+(VO.oc===o?'on':'')+'" data-s2oc="'+o+'" aria-pressed="'+(VO.oc===o)+'">'+l+'</button>').join('')+'</div>'
       +'<div class="dlbs" role="group" aria-label="Labels">'+LABELS.map(([nm,c],j)=>{ const on=VO.lab[j]===1; return '<button type="button" class="dlb'+(on?' on':'')+'" style="--lc:'+c+'" data-s2lab="'+j+'" aria-pressed="'+on+'">'+(on?'<span class="ck">'+CK+'</span>':'<span class="dot"></span>')+nm+'</button>'; }).join('')+'</div>'
       +UZL
-      +(S2.um?UZBTN:'<div class="s2btn"><button type="button" class="s2u" id="s2Undo" aria-label="Laatste wijziging terug"'+(S2.hist.length?'':' disabled')+'>↶</button><button type="button" class="dno" id="s2No">'+NO(18)+esc(pl)+' niet houden</button>'
+      +(S2.um?UZBTN:'<div class="s2btn"><button type="button" class="s2u" id="s2Undo" aria-label="'+(een&&!S2.hist.length?'Vorige: laatste keuze terugzetten':'Laatste wijziging terug')+'"'+(terug?'':' disabled')+'>↶</button><button type="button" class="dno" id="s2No">'+NO(18)+esc(pl)+' niet houden</button>'
         +'<button type="button" class="dyes" id="s2Yes"'+(n?'':' disabled')+'>'+(n?OK(18)+'Opslaan · '+n+' van de '+T.length:'Kies '+esc(plk))+'</button></div>')
       +(pc&&S2.um?'<div class="dkeys"><span><kbd>spatie</kbd> in of uit de uitzondering</span><span><kbd>Enter</kbd> uitzondering klaar</span><span><kbd>Esc</kbd> annuleren</span></div>':pc?'<div class="dkeys"><span><kbd>Enter</kbd> opslaan</span><span><kbd>Del</kbd> '+esc(plk)+' niet houden</span><span><kbd>⌫</kbd> laatste wijziging terug</span><span><kbd>spatie</kbd> vinkje</span><span><kbd>← →</kbd> uitvoering</span></div>':'')
     +'</div>';
@@ -3644,19 +3739,25 @@ function renderS2(alleenHtml){ if(!S2) return; if(!S2.uz) S2.uz=[]; const {m,b,g
   const B=$('s2'), snap=s2Snap;
   B.querySelectorAll('[data-s2k]').forEach(x=>x.onclick=e=>{ e.stopPropagation(); const id=x.dataset.s2k; s2Vink(id); const k=$('s2').querySelector('[data-s2k="'+CSS.escape(id)+'"]'); if(k) k.focus({preventScroll:true}); });
   B.querySelectorAll('[data-s2t]').forEach(x=>{ x.onclick=()=>{ if(S2.cur===x.dataset.s2t) return; S2.cur=x.dataset.s2t; renderS2(); }; });
+  B.querySelectorAll('[data-s2x]').forEach(x=>x.onclick=e=>{ e.stopPropagation(); const id=x.dataset.s2x; if(S2.open===id) S2.open=null; else { S2.open=id; S2.cur=id; } renderS2(); const k=$('s2').querySelector('[data-s2x="'+CSS.escape(id)+'"]'); if(k) k.focus({preventScroll:true}); });
+  B.querySelectorAll('[data-s2pt]').forEach(x=>x.onclick=()=>{ S2.tab=x.dataset.s2pt; renderS2(); const k=$('s2').querySelector('[data-s2pt="'+S2.tab+'"]'); if(k) k.focus({preventScroll:true}); });
   B.querySelectorAll('[data-s2n]').forEach(x=>x.onclick=e=>{ e.stopPropagation(); s2Stap(+x.dataset.s2n); });
   B.querySelectorAll('[data-s2oc]').forEach(x=>x.onclick=()=>{ if(S2.um) S2.um.oc=x.dataset.s2oc; else { snap(); S2.oc=x.dataset.s2oc; } renderS2(); });
   B.querySelectorAll('[data-s2lab]').forEach(x=>x.onclick=()=>{ const j=+x.dataset.s2lab; let L; if(S2.um) L=S2.um.lab; else { snap(); L=S2.lab; } L[j]=L[j]===1?0:1; renderS2(); });
   if(S2.um){ $('s2UzNee').onclick=s2UzNee; $('s2UzOk').onclick=s2UzOk; }
   else { $('s2Undo').onclick=s2Undo; $('s2No').onclick=()=>s2Opslaan(true); $('s2Yes').onclick=()=>s2Opslaan(false); $('s2Uz').onclick=s2UzStart;
     B.querySelectorAll('[data-s2uzx]').forEach(x=>x.onclick=()=>{ snap(); S2.uz.splice(+x.dataset.s2uzx,1); renderS2(); }); }
-  $('s2Back').onclick=s2Sluit;
+  if($('s2Back')) $('s2Back').onclick=s2Sluit;
+  if(een){ if($('s2Skip')) $('s2Skip').onclick=()=>skipSerie(m); if($('s2Groot')) $('s2Groot').onclick=e=>{ e.stopPropagation(); s2Zoom(); };
+    B.querySelectorAll('[data-s2z]').forEach(x=>x.onclick=e=>{ e.stopPropagation(); SIDE=x.dataset.s2z; renderS2(); });
+    B.querySelectorAll('[data-frsel]').forEach(x=>x.onclick=()=>{ FRSEL=+x.dataset.frsel; ls.set('blom-ck-frsel',String(FRSEL)); apOpen=true; renderS2(); });
+    const ap=B.querySelector('#apBox'); if(ap) ap.addEventListener('toggle',()=>{ apOpen=ap.open; }); }
   $('s2foto').onclick=e=>{ if(!e.target.closest('button')) s2Zoom(); };
   bindLint(B,renderS2); fitFotoMeld($('s2foto'));
   const sp=B.querySelector('.s2spec'); if(sp) sp.addEventListener('toggle',()=>{ S2.spec=sp.open; });
 }
 function s2Stap(d){ const T=S2.g.tiles, i=Math.max(0,T.findIndex(t=>t.main===S2.cur)); S2.cur=T[(i+d+T.length)%T.length].main; renderS2(); }
-function s2Undo(){ if(S2&&S2.um) return; const h=S2&&S2.hist.pop(); if(!h) return; Object.assign(S2,h); renderS2(); }
+function s2Undo(){ if(S2&&S2.um) return; const h=S2&&S2.hist.pop(); if(!h){ if(S2&&eenAan()&&hist.length) $('bUndo').click(); return; } Object.assign(S2,h); renderS2(); }
 // uitzonderingen: S2.uz = [{tiles:[hoofdartikel van de tegel …], oc, lab}]; S2.um = de uitzondering die je nu kiest ({sel, oc, lab}) of null
 function s2Snap(){ S2.hist.push({sel:Object.assign({},S2.sel),oc:S2.oc,lab:S2.lab.slice(),cur:S2.cur,uz:(S2.uz||[]).map(u=>({tiles:u.tiles.slice(),oc:u.oc,lab:u.lab.slice()}))}); if(S2.hist.length>60) S2.hist.shift(); }
 // tegels uit hun uitzondering halen; een lege uitzondering verdwijnt
@@ -3670,7 +3771,7 @@ function s2UzNee(){ S2.um=null; renderS2(); }
 function s2UzOk(){ const u=S2.um, tiles=S2.g.tiles.filter(t=>S2.sel[t.main]&&u.sel[t.main]).map(t=>t.main); if(!tiles.length) return;
   if(!u.oc){ toast('Kies eerst de zichtbaarheid van de uitzondering (Niet online, Intern of Klanten)'); return; }
   s2Snap(); s2UzWeg(tiles); S2.uz.push({tiles,oc:u.oc,lab:u.lab.slice()}); S2.um=null; renderS2(); }
-function s2Sluit(){ if(S2&&S2.start){ const k=s2cKey(S2.m,S2.b), nu=s2Stand(); if(nu!==S2.start) S2C[k]=Object.assign(JSON.parse(nu),{t:new Date().toISOString()}); else delete S2C[k]; saveS2c(); }
+function s2Sluit(){ if(eenAan()) return; eenConcept();
   $('s2').hidden=true; S2=null; render(); }
 function s2Opslaan(niet){ if(!S2) return; const {m,b,g}=S2, prev=D[m.id], t=new Date().toISOString(); if(S2C[s2cKey(m,b)]){ delete S2C[s2cKey(m,b)]; saveS2c(); }
   if(!niet){ if(!g.tiles.some(x=>S2.sel[x.main])) return; if(!S2.oc){ toast('Kies eerst de zichtbaarheid (Niet online, Intern of Klanten)'); return; } }
@@ -3678,14 +3779,16 @@ function s2Opslaan(niet){ if(!S2) return; const {m,b,g}=S2, prev=D[m.id], t=new 
   else { const v={}; g.tiles.forEach(x=>x.ids.forEach(id=>{ v[id]=S2.sel[x.main]?1:0; })); soortIds(m,b).forEach(id=>{ if(v[id]==null) v[id]=0; });
     const gr=(S2.uz||[]).map(u=>({oc:u.oc,lab:u.lab.slice(),ids:u.tiles.filter(mn=>S2.sel[mn]).flatMap(mn=>{ const tt=g.tiles.find(x=>x.main===mn); return tt?tt.ids:[]; })})).filter(x=>x.ids.length);
     zetSoort(m,b,{s:'wel',t,v,oc:S2.oc,lab:S2.lab.slice(),g:gr}); }
-  $('s2').hidden=true; S2=null; stamp(niet?'niet':'wel'); toast(m.fam+' '+soortNaam(b)+(niet?' niet gehouden':' opgeslagen')); after(m,b,prev); }
+  if(eenAan()) $('s2').inert=true; else $('s2').hidden=true; S2=null; stamp(niet?'niet':'wel'); toast(m.fam+' '+soortNaam(b)+(niet?' niet gehouden':' opgeslagen')); after(m,b,prev); }
 function s2Zoom(){ if(!S2) return; const {m,g}=S2, ct=g.tiles.find(t=>t.main===S2.cur)||g.tiles[0], art=tegelArt(m,ct)||mvOf(m,ct.main), pv=bovenFoto(m,g,ct,tegelFoto(m,ct,art)), src=sideImg(pv); if(!src) return;
   const fm=bovenMeld(m,g,ct,pv,art,fotoMelding(m,art,pv)), z=sideKey(pv);
   $('zi').classList.remove('groot'); $('zi').innerHTML='<img src="'+src+'" alt="'+esc(m.fam+' '+art.code)+'">';
   $('zt').innerHTML=esc(m.fam+' '+soortNaam(S2.b))+' · '+esc(g.tl[ct.main]||'')+'<small>'+esc(art.code)+(z?' · '+ZK[z]:'')+'</small>'+fm.html;
   $('zp').hidden=$('zn').hidden=true; $('zoom').hidden=false; }
 // sneltoetsen in stap 2 (computer): Enter = opslaan, Delete = niet houden, Backspace = laatste wijziging terug, ← → = uitvoering, Escape = terug
-document.addEventListener('keydown',e=>{ if(!S2||$('s2').hidden||!$('zoom').hidden) return; if((e.target.closest&&e.target.closest('input,select,textarea'))||e.metaKey||e.ctrlKey||e.altKey) return;
+document.addEventListener('keydown',e=>{ if(!S2||$('s2').hidden||!$('zoom').hidden) return;
+  // één scherm: de kop en het menu blijven bereikbaar, dus daar geen sneltoetsen
+  if(eenAan()&&(!$('menu').hidden||!$('form').hidden||document.querySelector('.modal:not([hidden])')||(!e.target.closest('#s2')&&e.target.closest('button,a,summary'))||((e.key==='Enter'||e.key===' ')&&e.target.closest('.s2x,.s2pn')))) return; if((e.target.closest&&e.target.closest('input,select,textarea'))||e.metaKey||e.ctrlKey||e.altKey) return;
   const k=e.key; let ok=true;
   // uitzonderingsstand: spatie = uitvoering op de foto in of uit de uitzondering, Enter = klaar, Escape = annuleren
   if(S2.um){ if(k==='Enter') s2UzOk(); else if(k==='Escape') s2UzNee(); else if(k===' ') s2Vink(S2.cur); else if(k==='ArrowRight') s2Stap(1); else if(k==='ArrowLeft') s2Stap(-1); else if(k==='Backspace'||k==='Delete'){} else ok=false;
@@ -3824,6 +3927,10 @@ $('xlsx').onclick=async()=>{
 
 /* ---------------- menu, naam, uitleg ---------------- */
 $('menuBtn').onclick=()=>{ $('mInfo').textContent=(me?'Ingelogd als '+me.name+'. ':'')+(canShare===false?'Keuzes worden alleen op dit apparaat bewaard.':'Keuzes worden gedeeld met het team.'); $('menu').hidden=false; };
+// weergave van de uitvoeringen (één scherm): lijst is standaard, blokjes kan via het menu
+function menuWeer(){ const w=$('mWeer'); w.hidden=!EENSCHERM; w.querySelectorAll('[data-s2w]').forEach(b=>{ const on=(b.dataset.s2w==='1')===S2LIJST; b.classList.toggle('on',on); b.setAttribute('aria-pressed',String(on)); }); }
+$('mWeer').querySelectorAll('[data-s2w]').forEach(b=>b.onclick=()=>{ S2LIJST=b.dataset.s2w==='1'; ls.set('blom-ck-s2lijst',S2LIJST?'1':'0'); menuWeer(); if(S2&&!$('s2').hidden) renderS2(); });
+menuWeer();
 $('mClose').onclick=()=>$('menu').hidden=true;
 $('menu').querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{ $('menu').hidden=true; go(b.dataset.go); });
 $('mName').hidden=true;   // de naam komt van het inlogaccount
