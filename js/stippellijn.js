@@ -78,6 +78,8 @@
     algpoef(W, D, H, Z, o) { const z = Math.min(8, H * .25), m = W / 2; if (o.voet === 'vloer') return [blok(0, W, 0, D, 0, H, 5)];
       if (/kruis|spin/.test(o.voet)) return [blok(m - 2.4, m + 2.4, 20, 24, 6, H - 12), poot([m - 2, 12, 9], [W * .12, 8, 0], 3.4, 2.6), poot([m + 2, 12, 9], [W * .88, 8, 0], 3.4, 2.6), blok(0, W, 0, D, H - 13, H, 5)];
       return [...vier(W, D, 7, 7, z, 0, 3), blok(0, W, 0, D, z, H, Math.min(5, H * .3))]; },
+    // los zitkussen van boven gezien: omtrek en bies
+    algzitkussen(W, D, H) { const i = 2.6; return [voor(rond([[0, 0], [W, 0], [W - 2, H], [2, H]], 7), 0, 4), voor(rond([[i + .4, i], [W - i - .4, i], [W - 2 - i, H - i], [2 + i, H - i]], 5.4), -1, 0)]; },
     algkussen(W, D, H) { return [blok(0, W, 0, D, 0, H, Math.min(7, H * .45))]; },
     // rechte bank aan tafel: doorlopende zitting en rug, zonder of met smalle armleuningen
     algeetbank(W, D, H, Z, o) { const a = o.arm ? 5 : 0, u = Z - 9, x = a + 6, L = [], bij = W > 210 ? [W / 2] : [];
