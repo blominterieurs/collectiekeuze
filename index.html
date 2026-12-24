@@ -1500,7 +1500,7 @@ img[src^="data:image/svg"]{object-position:center!important}
 <script src="js/vendor/supabase-2.118.0.js"></script>
 <script src="js/config.js"></script>
 <script src="js/blom-supabase.js"></script>
-<script src="js/stippellijn.js?v=10"></script>
+<script src="js/stippellijn.js?v=11"></script>
 <script>
 (function(){
 const $=id=>document.getElementById(id);
@@ -2662,7 +2662,8 @@ function algVorm(m,v){ const sl=SUP.id+'|'+v.id; if(sl in VORM) return VORM[sl];
   if(/bureauwand/.test(t)) return o('algkast',150,130,{rij:1,kol:2});
   if(/kast|dressoir|rolblok|anrichte|tv-meubel|highboard/.test(t)) return o('algkast',120,/dressoir|tv/.test(t)?80:140,{rij:Math.max(1,Math.min(8,n(/(\d) (?:ordnerhoog|oh\b|lades)/)||(/ladekast/.test(t)?n(/type (\d)/):null)||(/rolblok/.test((t+x0+' '+m.fam).toLowerCase())?n(/\bl[a-z]{1,2}-(\d)\//)||3:Math.round((h||120)/42)))),kol:/rolblok/.test(t)?1:Math.max(1,Math.min(5,Math.round((b||120)/70)))});
   if(/zitzak/.test(t)) return o('algzitzak',90,75);
-  if(/kussen/.test(t)) return o('algkussen',45,45);
+  // een plat zitkussen is van voren alleen een streep: dan van boven getekend, breedte bij diepte
+  if(/kussen/.test(t)){ if(h&&h<12){ h=dp||Math.round((b||45)*.86); return o('algzitkussen',45,40,{geschat:1}); } return o('algkussen',45,45); }
   const zonderRug=K.rug===0||/zonder rug/.test(x), wacht=K.rug!==0&&/wachtbank|\bbench\b/.test(x);
   if(/poef|hocker|voetenbank|swing/.test(t)&&!/barkruk/.test(t)||(/bank/.test(t)&&zonderRug&&!wacht)) return o('algpoef',55,45,{voet:/vloer|kruis|spin/.test(voet)?voet:undefined});
   if(/element/.test(t)&&h&&h<=50) return o('algpoef',55,45,{voet:voet==='vloer'?voet:undefined,geschat:1});
