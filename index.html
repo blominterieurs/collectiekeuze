@@ -1727,7 +1727,8 @@ function calcRow(code,row){
   // alle bedragen komen rechtstreeks uit de Excel (Dimensies K, L, M, N); alleen het percentage verkoopconditie wordt afgeleid
   const [cat,u,b,net,ver,vk,err,care]=row;
   const lk=(PR.lak&&PR.lak[code]&&PR.lak[code][cat+'|'+u])||null;
-  return {cat,u:(PR.u&&PR.u[u])||['','',''],lak:lk,b,net,ver,vk,care:care??null,vcp:(vk!=null&&ver)?vk/ver-1:null,err:err||'',n:priceRows(code).filter(r=>r[0]===cat).length};
+  const st=stofRij({code},row);
+  return {stof:st?st.s:0,cat,u:(PR.u&&PR.u[u])||['','',''],lak:lk,b,net,ver,vk,care:care??null,vcp:(vk!=null&&ver)?vk/ver-1:null,err:err||'',n:priceRows(code).filter(r=>r[0]===cat).length};
 }
 
 /* ---------------- persistence ---------------- */
@@ -2318,7 +2319,7 @@ function pricesSum(v){
     +row('Verkoop',p=>p.vk!=null?eur(p.vk):'—','vk')
     +(hasCare?row('Blom Care verkoop',p=>careOk(p)?eur(p.care):'—','vk care'):'')
     +row('Netto inkoop',p=>eur(p.net))
-    +row('Marge',p=>p.vk!=null&&p.ver?pct((p.vk-p.ver)/p.vk):'—')
+    +row('Marge',p=>p.vk!=null&&p.ver?pct((p.vk-p.ver-p.stof)/p.vk):'—')
     +(P.some(p=>p.err)?'<p class="pfn" style="color:#C0392B">! Fout in de Excel bij deze prijs: zie Hele berekening.</p>':'')+'</div>'; }
 function pricesHTML(v){
   if(!PRIJS()) return '';
@@ -2361,7 +2362,7 @@ function pricesHTML(v){
     <div class="pr vk" style="grid-template-columns:${cols}"><div style="line-height:1">${(hasCare?'Verkoopprijs':'Verkoopprijs')+'<br><small>'+(hasCare?'Interieurs · ':'')+'excl. btw'+(PR.o!=null?' · ×'+fmt(PR.o):'')+'</small>'}</div>${P.map(p=>'<div style="grid-column:span '+(narrow?1:2)+(p.isCare?';color:var(--roze)':'')+'">'+(p.vk!=null?eur(p.vk)+(p.err?' <span style="color:var(--no,#C0392B)">!</span>':''):'—')+'</div>').join('')}</div>
     ${P.some(p=>p&&p.lak)?['Gelakt','Goud'].map((t,i)=>'<div class="pr vk" style="grid-template-columns:'+cols+'"><div style="line-height:1">Verkoopprijs '+t.toLowerCase()+'<br><small>'+(i?'framekleur CFP81':'8 lakkleuren')+' · uit AFAS</small></div>'+P.map(p=>'<div style="grid-column:span '+(narrow?1:2)+'">'+(p&&p.lak?eur(p.lak[i]):'—')+'</div>').join('')+'</div>').join(''):''}
     ${hasCare?'<div class="pr vk care" style="grid-template-columns:'+cols+'"><div style="line-height:1">Blom Care prijs<br><small>excl. btw · marge ×'+fmt(PR.oc)+'</small></div>'+P.map(p=>'<div style="grid-column:span '+(narrow?1:2)+'">'+(careOk(p)?eur(p.care):'—')+'</div>').join('')+'</div>':''}
-    ${row('Marge',p=>p.vk!=null&&p.ver?pct((p.vk-p.ver)/p.vk):'—','b')}
+    ${row('Marge',p=>p.vk!=null&&p.ver?pct((p.vk-p.ver-p.stof)/p.vk):'—','b')}
     ${P.filter(p=>p.err).map(p=>'<div class="xerr px" style="margin-top:8px;padding:8px 10px;border-left:3px solid #C0392B;background:#FBEDEB;font-size:11.5px;line-height:1.35"><b style="font-weight:500">'+esc(lab(p))+': </b>'+esc(p.err)+' Het bedrag staat zoals in de Excel.</div>').join('')}
     ${P.some(p=>p.err)?'<div class="pxs" style="margin-top:6px;font-size:11px;color:#C0392B">! Fout in de Excel bij deze prijs: open Hele berekening.</div>':''}
     ${forRows?'<div class="pfor px"><b>Deze prijzen gelden voor</b>'+forRows+'</div>':''}
@@ -2487,15 +2488,21 @@ function metKap(r,kap){ // dezelfde berekening als de prijslijst: (lamp + kap) �
 // tekst bij een vanaf-prijs (prijslint, productkaart, oude formulier): geen stofcode van de leverancier; die staat alleen in Hele berekening bij Bruto
 const vanafTxt=r=>r&&String(r[0]||'').trim()?'vanaf goedkoopste stof':'vanaf-prijs';
 // de rekenregels van bruto tot verkoop; ook gebruikt in het nieuwe scherm (ovBerek)
-function berekRijen(r0,r,kp,kapL,care){ const cat=r&&String(r[0]||'').trim();
+function berekRijen(r0,r,kp,kapL,care,v){ const st=v&&!kapL?stofRij(v,r):null; const cat=r&&String(r[0]||'').trim();
   const rij=(a,b,x,vet)=>'<div class="hbr'+(vet?' vet':'')+'"><span>'+a+'</span><span>'+b+'</span><b>'+(x!=null?eur(x):'–')+'</b></div>';
   return (kapL?rij('Lamp','prijslijst, zonder kap',r0[2])+rij('Kap '+esc(kapL.naam),'prijslijst, losse kap',kapL.ink)+rij('Bruto','lamp + kap',r[2],1)
         :kp.incl?rij('Lamp','prijslijst, zonder kap',Math.round((r[2]-kp.incl.ink)*100)/100)+rij('Kap '+esc(kp.incl.naam),'zit in de prijs (zoals AFAS)',kp.incl.ink)+rij('Bruto','lamp + kap',r[2],1)
         :rij('Bruto','prijslijst'+(cat?' · stof cat. '+esc(catNaam(r[0])):'')+(kp.los.length?', zonder kap':''),r[2]))
-      +rij('Netto inkoop',kTxt(r),r[3])
+      +rij('Netto inkoop',kTxt(r)+(SUP&&SUP.id==='top-line'&&PR.k!=null&&Math.abs(r[3]-r[2]*(1-PR.k)-1)<0.011?', + € 1 pootdop':''),r[3])
       +rij('Verreken',PR.t!=null?'+ transport '+pct(PR.t):'',r[4])
+      +(st?rij('Eigen stof',fmt(st.mt)+' m × '+eur(PR.com),st.s)+rij('Verreken met stof','',Math.round((r[4]+st.s)*100)/100):'')
       +rij('Verkoop',(PR.o!=null?'× '+fmt(PR.o)+', ':'')+'afgerond op € 5',r[5],1)
       +(care?rij('Blom Care',PR.oc!=null?'× '+fmt(PR.oc):'',r[7],1):''); }
+// eigen stof (COM): de leverancier rekent geen stof, dus komt er een bedrag per meter bij de verrekenprijs. Alleen tonen als de verkoopprijs er echt mee uitkomt
+function stofRij(v,r){ const mt=PR.m&&PR.m[v.code], s=mt&&PR.com?Math.round(mt*PR.com*100)/100:0; if(!s||PR.o==null||r[4]==null||!r[5]) return null;
+  return Math.abs((r[4]+s)*PR.o-r[5])<=5.01&&Math.abs(r[4]*PR.o-r[5])>5.01?{mt,s}:null; }
+// marge: (verkoop - verrekenprijs - eigen stof) / verkoop; de stof per meter is inkoop (gebruiker, 23 december 2026)
+function margeVan(v,r){ if(!r||!r[5]||r[4]==null) return null; const st=v?stofRij(v,r):null; return (r[5]-r[4]-(st?st.s:0))/r[5]; }
 function lintHTML(m,v){ const r0=prState==='ok'?modelPrijs0(m,v):null, kp=kappenVan(m,v), kapL=r0&&KAPAAN?kapLos(m,v):null, r=kapL?metKap(r0,kapL.ink):r0, care=r&&careOn()&&r[7]!=null, leeg=prState==='wait'?'laden…':'–';
   const vak=(lbl,x,cls)=>'<div'+(cls?' class="'+cls+'"':'')+'><span>'+lbl+'</span><b>'+(r?x:leeg)+'</b></div>';
   // boven het lint geen stofcode van de leverancier: 'vanaf goedkoopste stof' als de vanaf-regel een stofgroep heeft, anders (niet gestoffeerd) 'vanaf-prijs';
@@ -2503,11 +2510,11 @@ function lintHTML(m,v){ const r0=prState==='ok'?modelPrijs0(m,v):null, kp=kappen
   const kop0=(r?' · '+vanafTxt(r):'')+' · excl. btw', kop='<b>'+esc(v.code)+'</b>'+kop0;
   const open=hbOpen&&!!r;
   return (open?'<div class="hbp" id="hbp" role="region" aria-label="Hele berekening '+esc(v.code)+'"><div class="hbk"><span class="eye">Hele berekening · '+esc(v.code)+'</span><button type="button" class="hbx" id="hbx" aria-label="Berekening sluiten">×</button></div>'
-      +berekRijen(r0,r,kp,kapL,care)
+      +berekRijen(r0,r,kp,kapL,care,v)
       +(kp.los.length&&!kapL?'<p class="hbn">Exclusief kap. '+kp.los.map(k=>'Kap '+esc(k.naam)+': '+eur(k.ink)+' inkoop').join(' · ')+'. Kies Met kap op de foto voor de prijs inclusief kap.</p>':'')
       +'<p class="hbn">Bron: prijslijst (Excel)'+(kapL?', lamp en kap opgeteld en opnieuw doorgerekend':', bedragen ongewijzigd')+'. Andere stofgroepen onder Alle prijzen.</p></div>':'')
     +'<div class="pbk"><span class="pbl" title="'+esc(v.code)+kop0+'">'+kop+'</span>'+(r0&&kp.los.length?'<span class="kapi">'+(kapL?'met kap '+esc(kapL.naam):'zonder kap')+'</span>':(r0&&kp.incl?'<span class="kapi">incl. kap</span>':''))+'<button type="button" class="pbt" id="pbt" aria-expanded="'+open+'"'+(r?'':' disabled')+'>'+(open?'Berekening sluiten':'Hele berekening ›')+'</button></div>'
-    +'<div class="pbv">'+vak('Inkoop',r&&r[3]!=null?eur(r[3]):'–')+vak('Verkoop',r&&r[5]!=null?eur(r[5]):'–','vk')+vak('Blom Care',care?eur(r[7]):'–','vk care')+vak('Marge',r&&r[5]&&r[4]!=null?pct((r[5]-r[4])/r[5]):'–')+'</div>'; }
+    +'<div class="pbv">'+vak('Inkoop',r&&r[3]!=null?eur(r[3]):'–')+vak('Verkoop',r&&r[5]!=null?eur(r[5]):'–','vk')+vak('Blom Care',care?eur(r[7]):'–','vk care')+vak('Marge',margeVan(v,r)!=null?pct(margeVan(v,r)):'–')+'</div>'; }
 function bindLint(root,opnieuw){ const pt=root.querySelector('#pbt'); if(pt) pt.onclick=()=>{ hbOpen=pt.getAttribute('aria-expanded')!=='true'; opnieuw(); }; const x=root.querySelector('#hbx'); if(x) x.onclick=()=>{ hbOpen=false; opnieuw(); }; }
 function updPbar(m){ const pb=$('pbar'), ac=$('actions'); if(!pb) return;
   const aan=!!m&&modelAan()&&PRIJS()&&view==='swipe'&&!(S2&&!$('s2').hidden);
@@ -2740,7 +2747,7 @@ const ovTot=(L,f)=>{ const a=f(Math.min(...L)), b=f(Math.max(...L)); return a===
 const ovPct=n=>(n*100).toFixed(1).replace('.',',')+'%';
 // verkoop, netto inkoop en marge; [3] = netto inkoop, [4] = verrekenprijs (inkoop plus toeslag, daar rekent de app de marge op), [5] = verkoop
 function ovPr(vs){ if(!PRIJS()||prState!=='ok') return null; const P=vs.map(v=>modelPrijs(OV.m,v)).filter(q=>q&&q[5]!=null); if(!P.length) return {};
-  const I=P.filter(q=>q[3]!=null).map(q=>q[3]), G=P.filter(q=>q[5]&&q[4]!=null).map(q=>(q[5]-q[4])/q[5]);
+  const I=P.filter(q=>q[3]!=null).map(q=>q[3]), G=vs.map(v=>margeVan(v,modelPrijs(OV.m,v))).filter(x=>x!=null);
   return {vk:ovTot(P.map(q=>q[5]),ovEur),ink:I.length?ovTot(I,ovEur):'–',mg:G.length?ovPct(G.reduce((a,b)=>a+b,0)/G.length):'–',gem:G.length>1}; }
 const ovWacht=()=>!PRIJS()?'':prState==='wait'?'Prijzen laden…':'Geen prijs gevonden';
 function ovPrijs(vs){ const p=ovPr(vs); return !PRIJS()?'':p&&p.vk?'Verkoop '+p.vk:ovWacht(); }
@@ -2750,7 +2757,7 @@ function ovPrijsblok(vs,bij,cats){ if(!PRIJS()) return ''; const p=ovPr(vs), een
     +(een?ovKnop('data-ovb="'+esc(vs[0].id)+'"','b1',op,'Zie prijsberekening','Sluit prijsberekening')+(op?ovBerek(vs[0]):''):cats?'':ovKnop('data-ovm="*"','m*',op,'Prijs per versie','Verberg versies')):'<p>'+ovWacht()+'</p>')+'</div>'+(cats?ovCats():!een&&op&&p&&p.vk?ovVersies(vs):''); }
 const ovVs=v=>v.uitv&&v.uitv!=='Standaard'?ovUitv(v):v.code;
 function ovBerek(v){ const m=OV.m, r0=modelPrijs0(m,v); if(!r0) return ''; const kp=kappenVan(m,v), kapL=KAPAAN?kapLos(m,v):null, r=kapL?metKap(r0,kapL.ink):r0, p=ovPr([v])||{};
-  return '<div class="ovb"><span class="eye">Prijsberekening · '+esc(v.code)+' · '+vanafTxt(r)+' · excl. btw</span>'+berekRijen(r0,r,kp,kapL,careOn()&&r[7]!=null)+(p.mg&&p.mg!=='–'?'<div class="hbr"><span>Marge</span><span>(verkoop − verreken) ÷ verkoop</span><b>'+p.mg+'</b></div>':'')+(r[2]==null||r[4]==null?'<p class="hbn">Niet compleet: '+[r[2]==null?'bruto prijs':'',r[4]==null?'verrekenprijs':''].filter(Boolean).join(' en ')+' ontbreekt in de gegevens.</p>':'')+(kp.los.length&&!kapL?'<p class="hbn">Exclusief kap.</p>':'')+'</div>'; }
+  return '<div class="ovb"><span class="eye">Prijsberekening · '+esc(v.code)+' · '+vanafTxt(r)+' · excl. btw</span>'+berekRijen(r0,r,kp,kapL,careOn()&&r[7]!=null,v)+(p.mg&&p.mg!=='–'?'<div class="hbr"><span>Marge</span><span>(verkoop − verreken'+(!kapL&&stofRij(v,r)?' met stof':'')+') ÷ verkoop</span><b>'+p.mg+'</b></div>':'')+(r[2]==null||r[4]==null?'<p class="hbn">Niet compleet: '+[r[2]==null?'bruto prijs':'',r[4]==null?'verrekenprijs':''].filter(Boolean).join(' en ')+' ontbreekt in de gegevens.</p>':'')+(kp.los.length&&!kapL?'<p class="hbn">Exclusief kap.</p>':'')+'</div>'; }
 const ovKnop=(attr,sl,open,dicht,opn)=>'<button type="button" class="ovm" '+attr+' data-ovk="'+sl+'" aria-expanded="'+!!open+'">'+(open?opn:dicht)+'</button>';
 function ovVersies(vs){ const R=[], K={}; vs.forEach(v=>{ const p=ovPr([v])||{}, q=modelPrijs(OV.m,v), s=[ovVs(v),p.vk,p.ink].join('|'); if(K[s]) K[s].codes.push(v.code); else R.push(K[s]={v,p,codes:[v.code],n:q&&q[5]!=null?q[5]:Infinity}); });
   return '<div class="ovv"><table><thead><tr><th>Versie</th><th>Verkoop</th><th>Netto inkoop</th><th>Marge</th></tr></thead><tbody>'+R.sort((a,b)=>a.n-b.n).map(({v,p,codes})=>{ const op=OV.ber===v.id; return '<tr><td>'+esc(ovVs(v))+'<small>'+(ovVs(v)!==v.code?esc(codes.join(' en ')):'')+(p.vk?ovKnop('data-ovb="'+esc(v.id)+'"','b'+esc(v.id),op,'Prijsberekening','Sluit berekening'):'')+'</small></td><td>'+(p.vk||'–')+'</td><td>'+(p.ink||'–')+'</td><td>'+(p.mg||'–')+'</td></tr>'+(op?'<tr><td colspan="4" class="ovbc">'+ovBerek(v)+'</td></tr>':''); }).join('')+'</tbody></table></div>'; }
@@ -3234,7 +3241,7 @@ function modelCard(k0,top){
       +'<div class="dpr'+(care?'':' nocare')+'"><div class="big"><span>Verkoop</span><b>'+eur(r[5])+'</b></div>'+(care?'<div class="big care"><span>Blom Care</span><b>'+eur(r[7])+'</b></div>':'')
       +'<div class="sm"><span>Inkoop</span><b>'+eur(r[3])+'</b></div><div class="sm mpc"><span>Meerprijs inkoop</span><b>'+(cur.id===mu.hoofd?'Basisprijs':xc!=null?mpTxt2(xc):'–')+'</b></div></div>'
       +'<p class="mcap mrow"><span>Meerprijs = inkoop uitvoering min inkoop '+esc(h.code)+' · '+vanafTxt(r)+' · excl. btw</span>'
-      +(r[4]!=null&&r[5]?'<span class="mmg">Marge '+pct((r[5]-r[4])/r[5])+'</span>':'')+'</p>':'';
+      +(margeVan(cur,r)!=null?'<span class="mmg">Marge '+pct(margeVan(cur,r))+'</span>':'')+'</p>':'';
   // zichtbaarheid en labels: één keer per model, voor alle gekozen uitvoeringen
   const aan=vs.filter(v=>!d.ex[v.id]), ocs=aan.map(v=>effV(v.id).oc), ocAll=aan.length?(ocs.every(o=>o===ocs[0])?ocs[0]:null):mu.oc;
   const labAll=j=>aan.length?aan.every(v=>(effV(v.id).lab||[])[j]===1):!!(mu.lab&&mu.lab[j]===1), labSome=j=>aan.some(v=>(effV(v.id).lab||[])[j]===1);
@@ -3258,7 +3265,7 @@ function deckCard(k,top){
   const best=opties.reduce((x,o)=>!x||o.r[5]<x.r[5]?o:x,null), r=best&&best.r, rv=best?m.v[best.i]:a;
   const care=r&&careOn()&&r[7]!=null;
   const price=r?'<div class="dpr'+(care?'':' nocare')+'"><div class="big"><span>Verkoop</span><b>'+eur(r[5])+'</b></div>'+(care?'<div class="big care"><span>Blom Care</span><b>'+eur(r[7])+'</b></div>':'')
-      +'<div class="sm"><span>Inkoop</span><b>'+eur(r[3])+'</b></div><div class="sm"><span>Marge</span><b>'+(r[4]!=null&&r[5]?pct((r[5]-r[4])/r[5]):'–')+'</b></div></div>'
+      +'<div class="sm"><span>Inkoop</span><b>'+eur(r[3])+'</b></div><div class="sm"><span>Marge</span><b>'+(margeVan(rv,r)!=null?pct(margeVan(rv,r)):'–')+'</b></div></div>'
       +'<p class="dcap">'+cap(vanafTxt(r))+(rv.fin?' · '+esc(cap(rv.fin)):'')+' · excl. btw</p>':'';
   const fins=p.idx.length>1?'<div class="eye dfh"'+(fp?' title="Meerprijs o.b.v. '+esc(fp.lbl)+'"':'')+'>Afwerking</div><div class="dfins">'+p.idx.map(i=>{ const v=m.v[i], mp=mpTxt(fp,v.id), on=!d.ex[v.id];
       const sub=[mp?mp:fp&&fp.p[v.id]!=null?'Basisprijs':'', v.inA?'in AFAS':''].filter(Boolean).join(' · ');
@@ -3356,7 +3363,7 @@ function pkPrijs(v){ if(!PRIJS()) return ''; if(prState!=='ok') return '<div><b>
   const vn='<small style="display:block;font-size:11px;color:#666">'+vanafTxt(r)+', excl. btw</small>';
   return '<div><b>Verkoopprijs</b><span>'+eur(r[5])+vn+'</span></div>'+(careOn()&&r[7]!=null?'<div><b>Blom Care prijs</b><span>'+eur(r[7])+'</span></div>':'')+'<div><b>Inkoopprijs</b><span>'+eur(r[3])+'</span></div>'
     // marge zoals in de prijslijst: (verkoopprijs - verrekenprijs) / verkoopprijs
-    +(r[4]!=null&&r[5]?'<div><b style="font-size:11px;font-weight:400">Marge</b><span style="font-size:11px;color:#666">'+pct((r[5]-r[4])/r[5])+'</span></div>':''); }
+    +(margeVan(v,r)!=null?'<div><b style="font-size:11px;font-weight:400">Marge</b><span style="font-size:11px;color:#666">'+pct(margeVan(v,r))+'</span></div>':''); }
 function closePk(){ $('pkaart').hidden=true; }
 function renderPk(){
   const m=PK.m, k=PK.k, p=m.p[k], vs=pkVar(m,k), v=vs[Math.min(PK.vi,vs.length-1)], G=pkGroup(m,k);
@@ -3761,7 +3768,7 @@ function renderS2(alleenHtml){ if(!S2) return; if(!S2.uz) S2.uz=[]; const een=!a
   const frT=t=>!!frLabel(t.ids.map(id=>mvOf(m,id)).filter(Boolean)), frN=T.filter(frT).length, frAlle=frN>0&&frN===T.length, frDeel=frN>0&&!frAlle;
   const fz=frameRegels(m,g), ht=T.find(t=>t.ids.includes(g.hoofd.id))||T[0], rh=modelPrijs(m,tegelArt(m,ht)||g.hoofd);
   const r=PRIJS()&&prState==='ok'?modelPrijs(m,art):null, care=r&&careOn()&&r[7]!=null, leeg=prState==='wait'?'laden…':'–';
-  const pblok0=PRIJS()?'<div class="s2p" aria-label="Prijzen '+esc(art.code)+'">'+[['Verkoop',r&&r[5]!=null?eur(r[5]):leeg,'vk'],['Blom Care',care?eur(r[7]):leeg,'vk care'],['Inkoop',r&&r[3]!=null?eur(r[3]):leeg,''],['Marge',r&&r[5]&&r[4]!=null?pct((r[5]-r[4])/r[5]):leeg,'']].map(([a,x,c])=>'<span class="'+c+'">'+a+'</span><b class="'+c+'">'+x+'</b>').join('')+'</div>':'';
+  const pblok0=PRIJS()?'<div class="s2p" aria-label="Prijzen '+esc(art.code)+'">'+[['Verkoop',r&&r[5]!=null?eur(r[5]):leeg,'vk'],['Blom Care',care?eur(r[7]):leeg,'vk care'],['Inkoop',r&&r[3]!=null?eur(r[3]):leeg,''],['Marge',margeVan(art,r)!=null?pct(margeVan(art,r)):leeg,'']].map(([a,x,c])=>'<span class="'+c+'">'+a+'</span><b class="'+c+'">'+x+'</b>').join('')+'</div>':'';
   const st=tegelStand(m,ct), labNu=LABELS.filter((x,i)=>st.lab[i]===1).map(x=>x[0]);
   const dots=s2=>'<span class="s2d">'+LABELS.map(([n,c],i)=>s2.lab[i]===1?'<i style="--lc:'+c+'" title="'+esc(n)+'"></i>':'').join('')+'</span>';
   // uitzonderingsstand (S2.um): het vinkvak kiest voor de uitzondering (oranje vak met U); alleen aangevinkte uitvoeringen kunnen
