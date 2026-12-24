@@ -1500,7 +1500,7 @@ img[src^="data:image/svg"]{object-position:center!important}
 <script src="js/vendor/supabase-2.118.0.js"></script>
 <script src="js/config.js"></script>
 <script src="js/blom-supabase.js"></script>
-<script src="js/stippellijn.js?v=9"></script>
+<script src="js/stippellijn.js?v=10"></script>
 <script>
 (function(){
 const $=id=>document.getElementById(id);
@@ -2589,38 +2589,92 @@ function ovAan(){ return OP_LIVE?OV_LIVE:window.BLOM_VOORSTEL!==''; }
 const OPL_C=true;   // tekeningen op maat, ook in live
 function voorstel(){ return !OPL_C&&ovAan()&&modelAan(); }
 // maakt voor elke uitvoering zonder foto een lijntekening uit js/stippellijn-maten.json en zet die op de plek van de foto; komt er een echte foto, dan verdwijnt de tekening vanzelf
-let TEKEN_P=null; function tekenLijst(){ return TEKEN_P||(TEKEN_P=fetch('js/stippellijn-maten.json',{cache:'no-cache'}).then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); }).then(x=>{ window.BLOM_TEKEN=x.maten||{}; window.BLOM_MAATF=x.fotos||{}; }).catch(e=>{ TEKEN_P=null; console.warn('[lijntekening]',e); })); }
+let TEKEN_P=null; function tekenLijst(){ return TEKEN_P||(TEKEN_P=fetch('js/stippellijn-maten.json',{cache:'no-cache'}).then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); }).then(x=>{ window.BLOM_TEKEN=x.maten||{}; window.BLOM_MAATF=x.fotos||{}; window.BLOM_KENMERK=x.kenmerken||{}; }).catch(e=>{ TEKEN_P=null; console.warn('[lijntekening]',e); })); }
 // standaardregel (gebruiker, 23 december 2026): een artikel zonder foto krijgt een tekening op maat. Geen vorm in stippellijn-maten.json, dan een algemene vorm per productsoort;
 // ontbreken de maten of is de vorm niet af te leiden (hoekdeel, element), dan geen tekening
 const TEKEN_ALG={};
 const VORM={};
+// wat op de foto te zien is maar niet in de tekst staat (stippellijn-maten.json, kenmerken): serie, serie/soort en artikelcode, de laatste gaat voor
+function kenmerk(m,v,srt){ const k=(window.BLOM_KENMERK||{})[SUP.id.replace(/^piaval-.*/,'piaval')]; return k?Object.assign({},k['*/'+srt],k[m.fam],k[m.fam+'/'+srt],k[v.code]):{}; }
+// onderstel van een tafel uit de tekst; null = staat er niet
+const ONDER=x=>/dubbele kolom|kolom 2 x/.test(x)?'kolom2':/\bt-po(?:o)?t|h-frame|comfort-click/.test(x)?'t':/drieteen|vierster|kruisvoet|tenen/.test(x)?'kruis':/drie (?:[a-z]+ )*poten|\b3 poten/.test(x)?'drie':/kolom|zuil|cilindervoet|centrale voet|trompet|piramide|voetplaat|grondplaat|(?:ijzeren|stalen|betonnen|aluminium|metalen|houten) voet|voet (?:ø|en |van |\d)/.test(x)?'kolom':/poten|-poots|frame/.test(x)?'poten':null;
+// onderstel van een zitmeubel uit de tekst; null = staat er niet
+const VOET=x=>/parketwiel/.test(x)?'potenwiel':/wiel|bureaustoel/.test(x)?'wiel':/poot draaivoet|draaibaar \S*pootonderstel|draaibare kuip[^.]* op poten/.test(x)?'spin':/slede|freischwing|vrijdragend/.test(x)?'slede':/sokkel|plint/.test(x)?'vloer':/schotelvoet|trompetvoet|voetplaat|grondplaat|voet ø/.test(x)?'schijf':/kruisvoet|draai(?!baar kussen)|teens|stervoet|vijfteenvoet|kolom/.test(x)&&!/vast onderstel|vaste stand/.test(x)?'kruis':/poten|poot\b|-poots/.test(x)?'poten':null;
 // algemene vorm per productsoort. geschat = maat of vorm niet uit de gegevens af te leiden: wel een tekening in de lijst, geen maattekening bovenaan
-function algVorm(m,v){ const sl=SUP.id+'|'+v.id; if(sl in VORM) return VORM[sl]; const d=v.dim||[], q=m.p[v.p]||{}, x0=[v.uitv,v.title,q.l].filter(Boolean).join(' ').toLowerCase().replace(/(\d),(\d)/g,'$1.$2').replace(/½/g,'.5').replace(/(\d) \.5/g,'$1.5'), x=x0+' '+String(v.desc||'').toLowerCase();
-  let t=(q.t||v.type||'').toLowerCase(); const soortLamp=/(wand|hang|tafel|vloer|plafond)lamp/.exec(x0); if(t==='lamp'&&soortLamp) t=soortLamp[0]; if(t==='tafel'&&/bureau/.test(x0)) t='bureau'; if(!t){ const c=String(m.cat||'').toLowerCase(); t=/tafel/.test(c+x0)?'tafel':/kruk/.test(c+x0)?'barkruk':/bank/.test(x0)?'bank':/fauteuil/.test(c)?'fauteuil':/stoel/.test(c)?'stoel':/kast/.test(c)?'kast':/lamp|verlicht/.test(c)?'lamp':''; }
-  const n=re=>{ const y=re.exec(x0); return y?+y[1]:null; }, m3=/(\d+(?:\.\d+)?) ?[x×] ?(\d+(?:\.\d+)?)(?: ?[x×] ?(\d+(?:\.\d+)?))?/.exec(x0), plat=/lamp|spiegel/.test(t);
-  let b=d[0]||n(/ø ?(\d+(?:\.\d+)?)/)||(m3?+m3[1]:null)||n(/\bb (\d+(?:\.\d+)?) cm/)||(/tafel|bureau|bank/.test(t)?n(/(\d{2,3}) cm/):null), h=d[6]||n(/(?:hoogte|\bh) (\d+(?:\.\d+)?) cm/)||(m3&&m3[3]?+m3[3]:null)||(m3&&plat?+m3[2]:null), dp=d[2]||(m3&&!plat?+m3[2]:null)||null, zh=d[4]||n(/zithoogte (\d+(?:\.\d+)?)/);
+function algVorm(m,v){ const sl=SUP.id+'|'+v.id; if(sl in VORM) return VORM[sl]; const d=v.dim||[], q=m.p[v.p]||{};
+  let t=(q.t||v.type||'').toLowerCase(); const K=kenmerk(m,v,t);
+  // tekst met punt als komma; millimeters worden centimeters (blad tot 1800 x 900 mm)
+  const x0=[v.uitv,v.title,q.l].filter(Boolean).join(' · ').toLowerCase().replace(/(\d),(\d)/g,'$1.$2').replace(/½/g,'.5').replace(/(\d) \.5/g,'$1.5').replace(/(\d[\d.]*(?: ?[x×\/] ?ø? ?\d[\d.]*)*) ?mm\b/g,(y,a)=>a.replace(/\d+(?:\.\d+)?/g,z=>String(+z/10))+' cm'), x=x0+' '+String(v.desc||'').toLowerCase();
+  const soortLamp=/(wand|hang|tafel|vloer|plafond)lamp/.exec(x0); if(t==='lamp') t=soortLamp?soortLamp[0]:''; if(t==='tafel'&&/bureau/.test(x0)) t='bureau'; if(!t&&!q.t){ const c=String(m.cat||'').toLowerCase(); t=/tafel/.test(c+x0)?'tafel':/kruk/.test(c+x0)?'barkruk':/bank/.test(x0)?'bank':/fauteuil/.test(c)?'fauteuil':/stoel/.test(c)?'stoel':/kast/.test(c)?'kast':/lamp|verlicht/.test(c)?'lamp':''; }
+  if(K.t) t=K.t; if(!t) return VORM[sl]=null;
+  const isTafel=/tafel$|bureau$|onderstel/.test(t);
+  // breedte van een tafel: alleen het blad, niet de hoogte, voet, kolom of wat er hoogstens op past
+  const xc=isTafel?x0.split(/ · | \| |, | ; /).filter(z=>!/hoog|voet|kolom|buis|dienblad|poten|blad tot|\d ?kg/.test(z)).join(' · ')+(SUP.id==='vela'?String(v.code).replace(/^.*(?:cmt|ctr|str)(\d{2,3})$|^.*$/i,(y,a)=>a?' · ø '+a:''):SUP.id==='ezpeleta'?v.code.replace(/^.*~(\d+)(x\d+)?$|^.*$/,(y,a,c)=>a?' · '+(c?a+' '+c:'ø '+a):''):''):x0;
+  const reeks=/(\d)[-–](\d+)(?: ?cm)? ?[x×]/.test(xc), xb=xc.replace(/(\d+)[-–]\d+(?=(?: ?cm)? ?(?:[x×]|cm))/g,'$1');
+  const n=(re,y0)=>{ const y=re.exec(y0==null?xb:y0); return y?+y[1]:null; }, m3=/(\d+(?:\.\d+)?) ?[x×] ?(\d+(?:\.\d+)?)(?: ?[x×] ?(\d+(?:\.\d+)?))?/.exec(xb), plat=/lamp|spiegel/.test(t);
+  let b=d[0]||n(/ø ?(\d+(?:\.\d+)?)/)||(m3?+m3[1]:null)||n(/\bb (\d+(?:\.\d+)?) cm/)||(/tafel|bureau|bank/.test(t)?n(/(\d{2,3}) cm/):null), h=d[6]||n(/\b(?:hoogte|h) (\d+(?:\.\d+)?) cm/,x0)||(m3&&m3[3]?+m3[3]:null)||(m3&&plat?+m3[2]:null), dp=d[2]||(m3&&!plat?+m3[2]:null)||null, zh=d[4]||n(/zithoogte (\d+(?:\.\d+)?)/,x0);
+  let g=reeks?1:0;
+  // fouten in de gegevens: breedte in millimeters (1600), armhoogte in de kolom zithoogte (kruk van 110 cm met zithoogte 36)
+  if(b>800&&!/strekkende/.test(x0)){ b=b/10; g=1; } if(/kruk/.test(t)&&h>=90&&zh&&zh<55) zh=d[5]>55&&d[5]<h?d[5]:null;
+  // kruk met een instelbereik (hoogte 58-80 cm): het midden
+  if(!h&&/kruk/.test(t)){ const y=/\bhoogte (\d+(?:\.\d+)?)[-–](\d+(?:\.\d+)?) cm/.exec(x0); if(y){ h=Math.round((+y[1]+ +y[2])/2); g=1; } }
   // hoogte die bij de soort niet kan (stoel van 26 cm): niet gebruiken, liever de verstelbare hoogte uit de maten, anders geschat
-  const gr=/bar.*kruk/.test(t)?[60,140]:/stoel|fauteuil/.test(t)?[55,145]:/bank$|slaapbank/.test(t)&&!/zonder rug|voetenbank/.test(x0+t)?[45,145]:/kast|dressoir/.test(t)?[30,260]:null; if(gr&&h&&(h<gr[0]||h>gr[1])) h=null;
+  const gr=/bar.*kruk/.test(t)?[60,140]:/stoel|fauteuil/.test(t)?[55,145]:/bank$|slaapbank/.test(t)&&!/zonder rug|voetenbank/.test(x0+t)&&K.rug!==0?[45,145]:/kast|dressoir/.test(t)?[30,260]:isTafel?[8,130]:null; if(gr&&h&&(h<gr[0]||h>gr[1])) h=null;
   if(gr&&!h){ const y=/hoogte (\d+(?:[.,]\d+)?)(?:-(\d+(?:[.,]\d+)?))? cm/.exec((v.sizes||[]).filter(z=>/^hoogte/i.test(z)).join(' ').toLowerCase()), k=z=>+z.replace(',','.'); if(y) h=Math.round((k(y[1])+k(y[2]||y[1]))/2); if(h&&(h<gr[0]||h>gr[1])) h=null; }
-  const hoog=/hoge rug|rug hoog|hoofdsteun/.test(x), geenArm=/zonder arm|armen geen/.test(x), arm=geenArm?0:/armleuning|met arm|armstoel|\barm\b/.test(x+' '+t)?1:null;
-  const voet=/wiel|bureaustoel/.test(x+t)?'wiel':/slede/.test(x)?'slede':/kruisvoet|draai|teens|stervoet|vijfteenvoet|kolom/.test(x)?'kruis':'poten';
-  let g=0; const o=(model,db,dh,e)=>{ if(!b){ b=db; g=1; } if(!h){ h=dh; g=1; } return VORM[sl]=Object.assign({model,b,d:dp||Math.min(b,80),h,alg:1},e,g||(e&&e.geschat)?{geschat:1}:{}); };
+  if(!b&&K.b){ b=K.b; g=1; } if(!h&&K.h){ h=K.h; g=1; }
+  const hoog=/hoge rug|rug hoog|hoofdsteun/.test(x), geenArm=K.arm===0||(K.arm==null&&/zonder arm|armen geen/.test(x)), arm=geenArm?0:K.arm||/armleuning|met arm|armstoel|\barm\b/.test(x+' '+t)?1:null;
+  let voet=K.voet||VOET(x0)||VOET(x+' '+t)||'poten'; if(K.v&&K.v[voet]) voet=K.v[voet];
+  const o=(model,db,dh,e)=>{ if(!b){ b=db; g=1; } if(!h){ h=dh; g=1; } return VORM[sl]=Object.assign({model,b,d:dp||Math.min(b,80),h,alg:1},e,g||(e&&e.geschat)?{geschat:1}:{}); };
+  if(K.model) return o(K.model,60,40);
+  if(/plantenbak/.test(t)) return o('algplantenbak',90,45);
   if(/plant/.test(t)) return o('algplant',Math.round((h||120)*.5),120,{geschat:b?0:1});
   if(/pot$/.test(t)) return o('algpot',40,45);
-  if(/spiegel/.test(t)) return o('algspiegel',60,80,{rond:/rond|ø|ovaal/.test(x0)?1:0});
-  if(/lamp|kroonluchter/.test(t)){ const k=/kroon/.test(t)?'kroon':/hang/.test(t)?'hang':/tafel/.test(t)?'tafel':/vloer/.test(t)?'vloer':/plafond/.test(t)?'plafond':'wand', w={kroon:[80,70],hang:[40,90],tafel:[28,50],vloer:[40,150],plafond:[40,16],wand:[18,28]}[k]; if(k==='hang'&&h&&h<30) h=h*2.2,g=1; if(k==='vloer'&&h&&h<60) h=null; return o('alglamp',w[0],w[1],{soort:k}); }
-  if(/scherm/.test(t)) return o('algscherm',150,170);
-  if(/onderdeel|blad$|legbord/.test(t)) return o('algplank',100,5,{geschat:1});
-  if(/onderstel/.test(t)) return o('algtafel',70,72,{geschat:1});
-  if(/tafel|bureau$/.test(t)){ const laag=/salon|bijzet|hoektafel|banktafel/.test(t+x0); return o('algtafel',laag?80:160,laag?42:75,{rond:/ø|rond|ellips|ovaal/.test(x0)&&!/rechthoek/.test(x0)?1:0}); }
-  if(/bureauwand|^wall$/.test(t)) return o('algkast',150,130,{rij:1,kol:2});
-  if(/kast|dressoir|^rek$|rolblok/.test(t)) return o('algkast',120,/dressoir|tv/.test(t)?80:140,{rij:Math.max(1,Math.min(8,n(/(\d) (?:ordnerhoog|oh\b|lades)/)||Math.round((h||120)/42))),kol:/rolblok/.test(t)?1:Math.max(1,Math.min(5,Math.round((b||120)/70)))});
+  if(/spiegelkast/.test(t)&&!K.rond) return o('algspiegel',60,80);
+  if(/spiegel/.test(t)) return o('algspiegel',60,80,{rond:K.rond||/rond|ø|ovaal/.test(x0)?1:0});
+  if(/lamp|kroonluchter/.test(t)){ const rij=n(/(\d) (?:kappen|bollen)/), k=K.soort||(/kroon/.test(t)?'kroon':/hang/.test(t)?(rij?'hangrij':'hang'):/tafel/.test(t)?'tafel':/vloer/.test(t)?'vloer':/plafond/.test(t)?'plafond':'wand'), w={kroon:[80,70],hang:[40,90],hangrij:[90,80],tafel:[28,50],vloer:[40,150],plafond:[40,16],wandspot:[12,16],wandvlak:[20,20],wandrond:[25,25],wandbalk:[40,10],wand:[18,28],arm:/vloer/.test(t)?[45,150]:[32,48]}[k]; if(/^hang/.test(k)&&h&&h<30) h=Math.round(h*2.2),g=1; if(/vloer/.test(t)&&h&&h<60) h=null; return o('alglamp',w[0],w[1],{soort:k,n:rij||0,bol:/\bbol/.test(x0)?1:0}); }
+  // beddenprogramma
+  if(/boxspring/.test(t)) return o('algbox',90,30);
+  if(/matras|topper/.test(t)) return o('algkussen',90,/topper/.test(t)?7:22);
+  if(/bedombouw/.test(t)) return o('algbedrand',160,35);
+  if(/hoofdbord|voetenbord/.test(t)) return o('algpaneel',160,/voeten/.test(t)?70:120);
+  if(/scheidingswand|vrijstaande wand|^wall$/.test(t)) return o('algpaneel',140,150,{voetjes:1});
+  if(/scherm/.test(t)) return o('algscherm',150,n(/(\d{2,3}) cm hoog/)||170);
+  if(/parasol/.test(t)){ const y=/(\d(?:-\d)?)(?:x\d(?:-\d)?)?-m\b/.exec(v.code); if(y&&!b) b=100*+y[1].replace('-','.'); return o('algparasol',250,250,{geschat:1}); }
+  if(/lounge$/.test(t)) return VORM[sl]=null;
+  if(/onderdeel/.test(t)){ const kast=b&&h&&h>30; return kast?(dp&&dp<10?o('algpaneel',100,100):o('algkast',100,100,{rij:Math.max(1,Math.min(8,Math.round(h/40))),kol:Math.max(1,Math.min(5,Math.round(b/70)))})):/legbord|bodemplaat|blad\b|plank/.test(x0)?o('algplank',100,4,{geschat:1}):(VORM[sl]=null); }
+  if(/wandplank|boekenplank/.test(t)||(/wandrek/.test(t)&&h<30)) return o('algplank',80,4);
+  if(/blad$|legbord/.test(t)) return o('algplank',100,4,{geschat:1});
+  if(/schoenenrek|wandrek|houtopslag|^rek$|boekenrek/.test(t)) return o('algrek',90,h||90,{rij:Math.max(2,Math.min(7,n(/(\d) ?(?:ordnerhoog|oh\b)/)+1>1?n(/(\d) ?(?:ordnerhoog|oh\b)/)+1:Math.round((h||90)/(/schoenen/.test(t)?20:38))))});
+  if(/stoelentrolley/.test(t)) return o('algtrolley',60,110);
+  if(/trolley/.test(t)) return o('algrek',60,80,{rij:2,wiel:1});
+  if(/wandkapstok|spiegelkapstok/.test(t)&&!/spiegel/.test(t)) return b&&h&&h>b*1.4&&b<35?o('algplaat',20,30):o('algkapstok',70,14,{n:n(/type (\d+)\b/)>1&&n(/type (\d+)\b/)<13?n(/type (\d+)\b/):0});
+  if(/kapstok/.test(t)) return /wandmodel/.test(x)?o('algkapstok',100,30,{n:n(/met (\d+) haken/,x)}):o('algstaander',40,170);
+  if(/wandhaak/.test(t)) return o('algplaat',10,14);
+  if(/kledinghanger/.test(t)) return o('alghanger',44,21);
+  if(/parapluhouder|brievenbus|muurverf|afvalscheider/.test(t)) return o('algbak',25,45,{rij:/afval/.test(t)?2:1});
+  if(/klok/.test(t)) return o('algklok',50,50);
+  if(isTafel){ // staat in de gegevens de maat van de voet, dan is dat niet de breedte van het blad
+    const hh=/\bhoogte (\d+(?:\.\d+)?) of (\d+(?:\.\d+)?) cm/.exec(x0), vt=n(/voet ø? ?(\d+(?:\.\d+)?)/,x)||0, st=/statafel/.test(x0); if(!h){ h=n(/(\d{2,3}) cm hoog/,x0)||(hh&&+hh[2]<=130?+hh[2]:null); if(!h&&st){ h=110; g=1; } }
+    if(/onderstel/.test(t)){ if(!d[0]) b=vt||null; return o('algonderstel',45,72,{onder:K.onder||ONDER(x)||'kolom',geschat:1}); }
+    if(vt&&d[0]&&Math.abs(d[0]-vt)<1.5) b=n(/ø ?(\d+(?:\.\d+)?)/)||(m3?+m3[1]:null);
+    const laag=/salon|bijzet|hoektafel|banktafel/.test(t+x0)||(h&&h<56), rond=/ø|\brond|ellips|ovaal/.test(xb)&&!/rechthoek/.test(xb)?1:0, onder=K.onder||(/banktafel/.test(t+x0)&&!(b>=70)?'c':null)||ONDER(x0)||ONDER(x)||(SUP.id==='vela'||rond?'kolom':'poten'), een=/kolom$|kruis|spin/.test(onder);
+    return o('algtafel',Math.max(vt?Math.round(vt*1.15):0,laag?(een?55:80):een&&!/eettafel/.test(x0)?(h>95?70:80):160),laag?42:75,{rond,onder,voet:vt||undefined}); }
+  if(/bureauwand/.test(t)) return o('algkast',150,130,{rij:1,kol:2});
+  if(/kast|dressoir|rolblok|anrichte|tv-meubel|highboard/.test(t)) return o('algkast',120,/dressoir|tv/.test(t)?80:140,{rij:Math.max(1,Math.min(8,n(/(\d) (?:ordnerhoog|oh\b|lades)/)||(/ladekast/.test(t)?n(/type (\d)/):null)||(/rolblok/.test((t+x0+' '+m.fam).toLowerCase())?n(/\bl[a-z]{1,2}-(\d)\//)||3:Math.round((h||120)/42)))),kol:/rolblok/.test(t)?1:Math.max(1,Math.min(5,Math.round((b||120)/70)))});
   if(/zitzak/.test(t)) return o('algzitzak',90,75);
-  if(/poef|hocker|voetenbank|swing|kussen/.test(t)||(/bank/.test(t)&&/zonder rug/.test(x0))) return o('algpoef',55,45);
-  if(/bank|chaise|element/.test(t)){ const hoek=/hoek/.test(x0), los=/hoek|element|chaise|ottomane|\bcl\b|\bsofa\b|ligdeel/.test(x0+' '+t), z=n(/(\d(?:\.\d)?)[- ]?zits?/)||(los?1:2), a2=geenArm||(los&&!/arm/.test(x0))?0:n(/(\d) armleuning/)??n(/armen (\d)/)??(/één arm/.test(x0)?1:2);
-    return o('algbank',Math.round(z*58+a2*16),hoog?102:82,{zh:zh||44,arm:a2,hoek:hoek&&los?1:0,n:Math.max(1,Math.min(4,Math.floor(z))),geschat:los?1:0}); }
-  if(/fauteuil|schommel/.test(t)){ const open=/houten arm|armleuning(en)? met handgreep|houten frame/.test(x), a2=arm==null?1:arm; return open||voet==='slede'?o('algstoel',66,hoog?108:86,{zh:zh||45,arm:a2,voet}):o('algfauteuil',70,hoog?108:84,{zh:zh||44,arm:a2,voet}); }
-  if(/kruk/.test(t)){ const bar=/bar/.test(t), z=zh||(bar?(h&&h>92?Math.min(80,h-24):h||76):(h||46)); return o('algstoel',42,bar?100:46,{zh:z,arm:arm||0,voet,open:/open rug/.test(x)?1:0}); }
+  if(/kussen/.test(t)) return o('algkussen',45,45);
+  const zonderRug=K.rug===0||/zonder rug/.test(x), wacht=K.rug!==0&&/wachtbank|\bbench\b/.test(x);
+  if(/poef|hocker|voetenbank|swing/.test(t)&&!/barkruk/.test(t)||(/bank/.test(t)&&zonderRug&&!wacht)) return o('algpoef',55,45,{voet:/vloer|kruis|spin/.test(voet)?voet:undefined});
+  if(/element/.test(t)&&h&&h<=50) return o('algpoef',55,45,{voet:voet==='vloer'?voet:undefined,geschat:1});
+  // smalle 'bank' met armleuningen is een fauteuil
+  if(/^bank$/.test(t)&&b&&b<75&&arm&&!/zits|module|hoek|element/.test(x)) t='fauteuil';
+  if(/bank|chaise|element/.test(t)){ const hoek=/hoek/.test(x0), los=/hoek|element|chaise|ottomane|\bcl\b|ligdeel|module|modulo|exclusief arm/.test(x0+' '+t), z=n(/(\d(?:\.\d)?)[- ]?zits?/)||(los?1:2), a2=geenArm||((los||wacht||K.std===0||/eetkamer|strekkende/.test(t+x0))&&!arm)?0:n(/(\d) arm(?:leuning|en\b|\b)/)??n(/armen (\d)/)??(/één arm/.test(x0)?1:2);
+    if(wacht){ const y=(re)=>{ const r=re.exec(x0); return r?+r[1]:0; }, tb=y(/(\d) buitentafel/), tt=/tussentafel/.test(x0)?1:0, zz=/dubbelzijdig/.test(x0)?Math.ceil(z/2):Math.floor(z), bt=/dubbelzijdig/.test(x0)?Math.ceil(tb/2):tb; return o('algwacht',Math.round((zz+bt+tt)*56),82,{zh:zh||45,n:Math.max(1,Math.min(6,zz)),tl:bt>1?1:0,tr:bt||/grote tafel/.test(x0)?1:0,tm:tt}); }
+    if(/eetkamer/.test(t)) return o('algeetbank',/zits/.test(x0)?Math.round(z*55):160,hoog?102:82,{zh:zh||47,arm:a2?1:0,voet});
+    return o('algbank',Math.round(z*58+a2*16),hoog?102:82,{zh:zh||44,arm:a2,hoek:hoek&&los?1:0,n:Math.max(1,Math.min(4,Math.floor(z))),voet:voet==='vloer'||voet==='slede'?voet:undefined,geschat:los?1:0}); }
+  if(/fauteuil|schommel/.test(t)){ const open=K.licht||/houten arm|armleuning(en)? met handgreep|houten frame/.test(x), a2=arm==null?1:arm; return open||voet==='slede'?o('algstoel',66,hoog?108:86,{zh:zh||45,arm:a2,voet}):o('algfauteuil',70,hoog?108:84,{zh:zh||44,arm:a2,voet}); }
+  if(/kruk/.test(t)){ const bar=/bar/.test(t)||h>=80||zh>=60, rug=!zonderRug&&(K.rug||/rug|\bkuip|multiplex schaal/.test(x)); if(bar&&voet==='kruis') voet='schijf'; if(K.v&&K.v[voet]) voet=K.v[voet];
+    if(!h&&zh){ h=rug?zh+24:zh; if(rug) g=1; } const z=zh||(!h?(bar?76:46):zonderRug||h<(bar&&!rug?92:70)?h:bar?Math.min(80,h-24):Math.min(46,h)); return o('algstoel',42,bar?(zonderRug?76:100):46,{zh:z,arm:arm||0,voet,open:/open rug/.test(x)?1:0}); }
   if(/stoel/.test(t)) return o('algstoel',arm?57:48,hoog?100:82,{zh:zh||46,arm:arm||0,voet,open:/open rug/.test(x)?1:0});
   return VORM[sl]=null; }
 const algMaat=(m,v)=>{ const o=algVorm(m,v); return o&&!o.geschat?o:null; };
